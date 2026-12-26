@@ -2,9 +2,12 @@
 import argparse
 import hashlib
 from pathlib import Path
+import json
+import http.client
 import shutil
 import tempfile
 import urllib.request
+import urllib.error
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -31,10 +34,41 @@ def verify(archive, expected):
     print("OK", archive.name)
 
 
+def download(url, target):
+    with urllib.request.urlopen(url, timeout=120) as r, target.open("wb") as f:
+        shutil.copyfileobj(r, f)
+
+
+def extract_snapshot(archive, meta, dest):
+    # GitHub creates a different ZIP wrapper for tag downloads. Check every
+    # file inside data/ against a digest made from the original release ZIP.
+    with zipfile.ZipFile(archive) as z:
+        checks = []
+        for entry in z.infolist():
+            fields = entry.filename.split("/", 2)
+            if entry.is_dir() or len(fields) != 3 or fields[1] != "data":
+                continue
+            name = fields[2]
+            path = (dest / name).resolve()
+            if not path.is_relative_to(dest) or path.exists() or entry.file_size > 64 * 1024**2:
+                raise SystemExit(f"Unexpected snapshot member: {name}")
+            payload = z.read(entry)
+            checks.append((name, hashlib.sha256(payload).hexdigest()))
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(payload)
+        manifest = "".join(f"{h}  {n}\n" for n, h in sorted(checks))
+        if (len(checks) != meta["files"] or
+                hashlib.sha256(manifest.encode()).hexdigest() != meta["manifest"]):
+            raise SystemExit("Snapshot content differs from the published dataset")
+        print("OK", meta["tag"], len(checks), "files")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("lab", choices=PACKS)
-    parser.add_argument("--from-dir", type=Path, help="Use existing ZIP files offline")
+    source = parser.add_mutually_exclusive_group()
+    source.add_argument("--snapshot", action="store_true", help="Use GitHub tag snapshots directly")
+    source.add_argument("--from-dir", type=Path, help="Use existing ZIP files offline")
     parser.add_argument("--out", type=Path, help="New destination directory")
     args = parser.parse_args()
     dest = (args.out or ROOT / "datasets" / args.lab).resolve()
@@ -43,6 +77,7 @@ def main():
     hashes = {n: h for h, n in (line.split("  ", 1) for line in
               (ROOT / "SHA256SUMS.txt").read_text(encoding="ascii").splitlines())}
     dest.parent.mkdir(parents=True, exist_ok=True)
+    datasets = json.loads((ROOT / "tools" / "datasets.json").read_text(encoding="utf-8"))
     with tempfile.TemporaryDirectory(dir=dest.parent) as temp:
         tmp = Path(temp)
         data = tmp / "data"
@@ -52,9 +87,24 @@ def main():
                 archive = args.from_dir / name
             else:
                 archive = tmp / name
-                print("Downloading", name, flush=True)
-                with urllib.request.urlopen(BASE + name, timeout=120) as r, archive.open("xb") as f:
-                    shutil.copyfileobj(r, f)
+                snapshot = args.snapshot
+                if not snapshot:
+                    print("Downloading", name, flush=True)
+                    try:
+                        download(BASE + name, archive)
+                    except (urllib.error.URLError, TimeoutError, ConnectionError, http.client.HTTPException):
+                        print("Release download unavailable. Trying the verified GitHub snapshot.")
+                        snapshot = True
+                if snapshot:
+                    meta = datasets[name]
+                    url = "https://codeload.github.com/JDK8u341/zen4-vector-lab/zip/refs/tags/" + meta["tag"]
+                    print("Downloading", meta["tag"], flush=True)
+                    try:
+                        download(url, archive)
+                    except (urllib.error.URLError, TimeoutError, ConnectionError, http.client.HTTPException) as exc:
+                        raise SystemExit("Download failed. See REPRODUCE.md for --from-dir.") from exc
+                    extract_snapshot(archive, meta, data)
+                    continue
             verify(archive, hashes[name])
             with zipfile.ZipFile(archive) as z:
                 for item in z.infolist():

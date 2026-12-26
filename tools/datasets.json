@@ -1,0 +1,42 @@
+{
+  "Zen4-Initial.zip": {
+    "tag": "data-initial-v1",
+    "files": 22,
+    "manifest": "863ed160b4295340b47ff7a0ef9a7fafb22cda0cb445145c583a9cc583e67787"
+  },
+  "Zen4-vs-gol-search.zip": {
+    "tag": "data-gol-v1",
+    "files": 48,
+    "manifest": "8c715f38204fc9074a750531bd386bcb91d5cd7b8790d6e8dce686e26747692f"
+  },
+  "Zen4-Life-Lab.zip": {
+    "tag": "data-life-v1",
+    "files": 433,
+    "manifest": "edee5f448b984699c11e2601a0f1804efeaed974382b84ad8e69f44ff51e96b2"
+  },
+  "offset-data.zip": {
+    "tag": "data-offset-v1",
+    "files": 2,
+    "manifest": "46e0feb9824ed759382cba6ce42beb1ddc99d8fcde99703791e3882980fa4894"
+  },
+  "Zen4-lab.zip": {
+    "tag": "data-width-v1",
+    "files": 194,
+    "manifest": "0ed8ad6a3baacabba8d1030bc4234632623f5685f497381e9f2a700bd18006f1"
+  },
+  "Zen4-Guide-Lab.zip": {
+    "tag": "data-guide-v1",
+    "files": 427,
+    "manifest": "bd851086d56179c0128df7e78e5957c368c60aa7c8b8f44bfed8747f54e1813f"
+  },
+  "Zen4-PMC-Lab.zip": {
+    "tag": "data-pmc-v1",
+    "files": 1603,
+    "manifest": "595ba6d9935ffc1494c42459f73e8ab583fdf147c3a08c27bcf46cd3d083c612"
+  },
+  "Zen4-PMC-Raw.zip": {
+    "tag": "data-raw-v1",
+    "files": 133,
+    "manifest": "87a0b63e59afaf5d799da9f9e52fb8a6812a79fb70044eab02e73539e9d4f77d"
+  }
+}

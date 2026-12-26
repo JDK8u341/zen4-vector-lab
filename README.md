@@ -21,7 +21,7 @@
 | 怎么把这些方法用到完整程序 | [生命游戏案例](REPORT.md) · [密集棋盘交互版](https://github.com/JDK8u341/zen4-vector-lab/releases/download/v1.0.0/Zen4-Life.html) |
 | 我想查实验设计、换自己的数据或重算图表 | [源码与结果索引](experiments) · [复现步骤和数据下载](REPRODUCE.md) |
 
-PDF 可在 GitHub 上预览。HTML 请下载后用浏览器打开，交互图表可以离线使用。
+PDF 可在 GitHub 上预览。HTML 请下载后用浏览器打开，交互图表可以离线使用。如果附件下载失败，可改用[主分支 ZIP](https://github.com/JDK8u341/zen4-vector-lab/archive/refs/heads/main.zip)，解压后打开 `reports` 目录。[原始数据也可按实验浏览和下载](REPRODUCE.md#如果-release-附件下载遇到-502)。
 
 ## 一分钟复算上图
 

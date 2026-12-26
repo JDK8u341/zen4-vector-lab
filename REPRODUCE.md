@@ -15,6 +15,13 @@ python tools/chart.py
 
 ## 下载和校验
 
+只想下载文档、代码和小型结果表，可以直接用[主分支 ZIP](https://github.com/JDK8u341/zen4-vector-lab/archive/refs/heads/main.zip)。使用 Git 时建议只取主分支，先不下载独立的数据标签。
+
+```sh
+git clone --depth 1 --single-branch --no-tags https://github.com/JDK8u341/zen4-vector-lab.git
+cd zen4-vector-lab
+```
+
 全量数据打包在 [GitHub Release](https://github.com/JDK8u341/zen4-vector-lab/releases/tag/v1.0.0)。直接克隆仓库、下载 GitHub 自动生成的 Source code，均可获得文档、源码和部分结果表。大型输入另选一行下载即可。
 
 | 代号 | 实验包 | 主要内容 |
@@ -34,6 +41,23 @@ python tools/fetch.py guide --from-dir downloads --out my-guide
 ```
 
 上例会从 `downloads` 读取现有文件，生成 `my-guide`。完全手工解压时，请进入包含该包 README 的那一层。`pmc-full` 需要合并两个 ZIP，使两个校验清单同级，保留里面的 `.csv.gz` 文件。
+
+### 如果 Release 附件下载遇到 502
+
+主分支的下载工具在网络请求失败时会尝试同仓库的独立数据标签。也可以直接运行 `python tools/fetch.py guide --snapshot`。快照和原 ZIP 的封装不同。工具会校验每个数据文件的相对路径和 SHA-256，再与[发布时保存的清单摘要](tools/datasets.json)比较。校验失败会停止。
+
+下列标签可直接在线浏览。手工下载快照时取 `data/` 里的内容，标签根目录的 README 仅用于说明快照。
+
+| 实验 | 在线浏览数据 | 下载快照 |
+| --- | --- | --- |
+| 主指南 | [data-guide-v1](https://github.com/JDK8u341/zen4-vector-lab/tree/data-guide-v1/data) | [ZIP](https://github.com/JDK8u341/zen4-vector-lab/archive/refs/tags/data-guide-v1.zip) |
+| uProf 实验 | [data-pmc-v1](https://github.com/JDK8u341/zen4-vector-lab/tree/data-pmc-v1/data) | [ZIP](https://github.com/JDK8u341/zen4-vector-lab/archive/refs/tags/data-pmc-v1.zip) |
+| uProf 逐次数据 | [data-raw-v1](https://github.com/JDK8u341/zen4-vector-lab/tree/data-raw-v1/data) | [ZIP](https://github.com/JDK8u341/zen4-vector-lab/archive/refs/tags/data-raw-v1.zip) |
+| 初始位宽实验 | [data-initial-v1](https://github.com/JDK8u341/zen4-vector-lab/tree/data-initial-v1/data) | [ZIP](https://github.com/JDK8u341/zen4-vector-lab/archive/refs/tags/data-initial-v1.zip) |
+| 地址偏移表 | [data-offset-v1](https://github.com/JDK8u341/zen4-vector-lab/tree/data-offset-v1/data) | [ZIP](https://github.com/JDK8u341/zen4-vector-lab/archive/refs/tags/data-offset-v1.zip) |
+| 加载与写回 | [data-width-v1](https://github.com/JDK8u341/zen4-vector-lab/tree/data-width-v1/data) | [ZIP](https://github.com/JDK8u341/zen4-vector-lab/archive/refs/tags/data-width-v1.zip) |
+| 密集演化案例 | [data-life-v1](https://github.com/JDK8u341/zen4-vector-lab/tree/data-life-v1/data) | [ZIP](https://github.com/JDK8u341/zen4-vector-lab/archive/refs/tags/data-life-v1.zip) |
+| 搜索案例 | [data-gol-v1](https://github.com/JDK8u341/zen4-vector-lab/tree/data-gol-v1/data) | [ZIP](https://github.com/JDK8u341/zen4-vector-lab/archive/refs/tags/data-gol-v1.zip) |
 
 ## 主指南
 
