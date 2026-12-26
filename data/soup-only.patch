@@ -1,0 +1,24 @@
+--- a/src/engines/soup_engine.cpp
++++ b/src/engines/soup_engine.cpp
+@@ -1347,13 +1347,14 @@
+ __attribute__((target("avx512f,avx512bw,avx512dq,avx512vl")))
+ inline __m512i b3s23_eval_512(__m512i c, __m512i hsn, __m512i hsc, __m512i hss,
+                               __m512i hcn, __m512i hcc, __m512i hcs) {
+-    const __m512i b0  = fa_sum_512(hsn, hsc, hss);
+-    const __m512i c1a = fa_carry_512(hsn, hsc, hss);
+-    const __m512i s12 = fa_sum_512(hcn, hcc, hcs);
+-    const __m512i c12 = fa_carry_512(hcn, hcc, hcs);
+-    const __m512i eq1 = _mm512_ternarylogic_epi64(c12, s12, c1a, 0x06);
+-    const __m512i eq2 = _mm512_ternarylogic_epi64(c12, s12, c1a, 0x18);
+-    return _mm512_ternarylogic_epi64(b0, eq1, _mm512_and_si512(eq2, c), 0xCA);
++    // Low count parity, mixed low bits, exactly one high bit, outer carry.
++    // The center cell is included in the middle three-cell count.
++    const __m512i p = _mm512_ternarylogic_epi64(hsn, hsc, hss, 0x96);
++    const __m512i u = _mm512_ternarylogic_epi64(hsn, hsc, hss, 0x7e);
++    const __m512i q = _mm512_ternarylogic_epi64(hcn, hcc, hcs, 0x16);
++    const __m512i r = _mm512_ternarylogic_epi64(hcn, hcs, p, 0xe8);
++    const __m512i j = _mm512_ternarylogic_epi64(u, q, r, 0xc1);
++    return _mm512_ternarylogic_epi64(c, p, j, 0xa8);
+ }
+ 
+ __attribute__((target("avx512f,avx512bw,avx512dq,avx512vl")))
