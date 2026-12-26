@@ -1,0 +1,432 @@
+
+gcc   split loads, ZMM popcount and store (final header)
+
+140020679:     	add	rax, 0x100
+14002067f:     	add	rdx, 0x100
+140020686:     	vinserti64x4	zmm0, zmm0, ymm1, 0x1
+14002068d:     	vpopcntb	zmm0, zmm0
+140020693:     	vmovdqu64	zmmword ptr [rdx - 0x100], zmm0
+14002069a:     	vmovdqu	ymm0, ymmword ptr [rax - 0xc0]
+1400206a2:     	vmovdqu	ymm1, ymmword ptr [rax - 0xa0]
+1400206aa:     	vinserti64x4	zmm0, zmm0, ymm1, 0x1
+1400206b1:     	vpopcntb	zmm0, zmm0
+1400206b7:     	vmovdqu64	zmmword ptr [rdx - 0xc0], zmm0
+1400206be:     	vmovdqu	ymm0, ymmword ptr [rax - 0x80]
+1400206c3:     	vmovdqu	ymm1, ymmword ptr [rax - 0x60]
+1400206c8:     	vinserti64x4	zmm0, zmm0, ymm1, 0x1
+1400206cf:     	vpopcntb	zmm0, zmm0
+1400206d5:     	vmovdqu64	zmmword ptr [rdx - 0x80], zmm0
+1400206dc:     	vmovdqu	ymm0, ymmword ptr [rax - 0x40]
+1400206e1:     	vmovdqu	ymm1, ymmword ptr [rax - 0x20]
+1400206e6:     	vinserti64x4	zmm0, zmm0, ymm1, 0x1
+1400206ed:     	vpopcntb	zmm0, zmm0
+
+clang   split loads, ZMM popcount and store (final header)
+
+140009723:     	vmovups	ymm0, ymmword ptr [rcx + 0x40]
+140009728:     	vmovups	ymm1, ymmword ptr [rcx + 0x60]
+14000972d:     	vinserti64x4	zmm0, zmm0, ymm1, 0x1
+140009734:     	vpopcntb	zmm0, zmm0
+14000973a:     	vmovdqu64	zmmword ptr [rdx + 0x40], zmm0
+140009741:     	vmovups	ymm0, ymmword ptr [rcx + 0x80]
+140009749:     	vmovups	ymm1, ymmword ptr [rcx + 0xa0]
+140009751:     	vinserti64x4	zmm0, zmm0, ymm1, 0x1
+140009758:     	vpopcntb	zmm0, zmm0
+14000975e:     	vmovdqu64	zmmword ptr [rdx + 0x80], zmm0
+140009765:     	vmovups	ymm0, ymmword ptr [rcx + 0xc0]
+14000976d:     	vmovups	ymm1, ymmword ptr [rcx + 0xe0]
+140009775:     	vinserti64x4	zmm0, zmm0, ymm1, 0x1
+14000977c:     	add	rcx, 0x100
+140009783:     	vpopcntb	zmm0, zmm0
+140009789:     	vmovdqu64	zmmword ptr [rdx + 0xc0], zmm0
+140009790:     	add	rdx, 0x100
+140009797:     	cmp	r8, 0xff
+14000979e:     	ja	0x140009700 <.text+0x8700>
+
+GCC driver, generated assembly   lead_read_current
+
+000000014000fc40 <lead_read_current>:
+14000fc40: 45 31 d2                    	xor	r10d, r10d
+14000fc43: 31 c0                       	xor	eax, eax
+14000fc45: 0f 1f 40 00                 	nop	dword ptr [rax]
+14000fc49: 66 66 2e 0f 1f 84 00 00 00 00 00    	nop	word ptr cs:[rax + rax]
+14000fc54: 66 66 2e 0f 1f 84 00 00 00 00 00    	nop	word ptr cs:[rax + rax]
+14000fc5f: 66 66 2e 0f 1f 84 00 00 00 00 00    	nop	word ptr cs:[rax + rax]
+14000fc6a: 66 66 2e 0f 1f 84 00 00 00 00 00    	nop	word ptr cs:[rax + rax]
+14000fc75: 66 66 2e 0f 1f 84 00 00 00 00 00    	nop	word ptr cs:[rax + rax]
+14000fc80: 44 0f b6 1c 01              	movzx	r11d, byte ptr [rcx + rax]
+14000fc85: 62 f1 fd 48 6f 04 01        	vmovdqa64	zmm0, zmmword ptr [rcx + rax]
+14000fc8c: 44 0f b6 5c 01 40           	movzx	r11d, byte ptr [rcx + rax + 0x40]
+14000fc92: 62 f1 fd 48 6f 44 01 01     	vmovdqa64	zmm0, zmmword ptr [rcx + rax + 0x40]
+14000fc9a: 44 0f b6 9c 01 80 00 00 00  	movzx	r11d, byte ptr [rcx + rax + 0x80]
+14000fca3: 62 f1 fd 48 6f 44 01 02     	vmovdqa64	zmm0, zmmword ptr [rcx + rax + 0x80]
+14000fcab: 44 0f b6 9c 01 c0 00 00 00  	movzx	r11d, byte ptr [rcx + rax + 0xc0]
+14000fcb4: 62 f1 fd 48 6f 44 01 03     	vmovdqa64	zmm0, zmmword ptr [rcx + rax + 0xc0]
+14000fcbc: 48 05 00 01 00 00           	add	rax, 0x100
+14000fcc2: 4c 39 c0                    	cmp	rax, r8
+14000fcc5: 75 b9                       	jne	0x14000fc80 <lead_read_current+0x40>
+14000fcc7: 49 ff c9                    	dec	r9
+14000fcca: 0f 85 73 ff ff ff           	jne	0x14000fc43 <lead_read_current+0x3>
+14000fcd0: c5 f8 77                    	vzeroupper
+14000fcd3: c3                          	ret
+
+GCC driver, generated assembly   lead_read_hot
+
+000000014000fd00 <lead_read_hot>:
+14000fd00: 45 31 d2                    	xor	r10d, r10d
+14000fd03: 31 c0                       	xor	eax, eax
+14000fd05: 0f 1f 40 00                 	nop	dword ptr [rax]
+14000fd09: 66 66 2e 0f 1f 84 00 00 00 00 00    	nop	word ptr cs:[rax + rax]
+14000fd14: 66 66 2e 0f 1f 84 00 00 00 00 00    	nop	word ptr cs:[rax + rax]
+14000fd1f: 66 66 2e 0f 1f 84 00 00 00 00 00    	nop	word ptr cs:[rax + rax]
+14000fd2a: 66 66 2e 0f 1f 84 00 00 00 00 00    	nop	word ptr cs:[rax + rax]
+14000fd35: 66 66 2e 0f 1f 84 00 00 00 00 00    	nop	word ptr cs:[rax + rax]
+14000fd40: 46 0f b6 1c 11              	movzx	r11d, byte ptr [rcx + r10]
+14000fd45: 62 f1 fd 48 6f 04 01        	vmovdqa64	zmm0, zmmword ptr [rcx + rax]
+14000fd4c: 46 0f b6 5c 11 40           	movzx	r11d, byte ptr [rcx + r10 + 0x40]
+14000fd52: 62 f1 fd 48 6f 44 01 01     	vmovdqa64	zmm0, zmmword ptr [rcx + rax + 0x40]
+14000fd5a: 46 0f b6 9c 11 80 00 00 00  	movzx	r11d, byte ptr [rcx + r10 + 0x80]
+14000fd63: 62 f1 fd 48 6f 44 01 02     	vmovdqa64	zmm0, zmmword ptr [rcx + rax + 0x80]
+14000fd6b: 46 0f b6 9c 11 c0 00 00 00  	movzx	r11d, byte ptr [rcx + r10 + 0xc0]
+14000fd74: 62 f1 fd 48 6f 44 01 03     	vmovdqa64	zmm0, zmmword ptr [rcx + rax + 0xc0]
+14000fd7c: 48 05 00 01 00 00           	add	rax, 0x100
+14000fd82: 4c 39 c0                    	cmp	rax, r8
+14000fd85: 75 b9                       	jne	0x14000fd40 <lead_read_hot+0x40>
+14000fd87: 49 ff c9                    	dec	r9
+14000fd8a: 0f 85 73 ff ff ff           	jne	0x14000fd03 <lead_read_hot+0x3>
+14000fd90: c5 f8 77                    	vzeroupper
+14000fd93: c3                          	ret
+
+GCC driver, generated assembly   lead_pop_current
+
+0000000140010240 <lead_pop_current>:
+140010240: 45 31 d2                    	xor	r10d, r10d
+140010243: 31 c0                       	xor	eax, eax
+140010245: 0f 1f 40 00                 	nop	dword ptr [rax]
+140010249: 66 66 2e 0f 1f 84 00 00 00 00 00    	nop	word ptr cs:[rax + rax]
+140010254: 66 66 2e 0f 1f 84 00 00 00 00 00    	nop	word ptr cs:[rax + rax]
+14001025f: 66 66 2e 0f 1f 84 00 00 00 00 00    	nop	word ptr cs:[rax + rax]
+14001026a: 66 66 2e 0f 1f 84 00 00 00 00 00    	nop	word ptr cs:[rax + rax]
+140010275: 66 66 2e 0f 1f 84 00 00 00 00 00    	nop	word ptr cs:[rax + rax]
+140010280: 44 0f b6 1c 01              	movzx	r11d, byte ptr [rcx + rax]
+140010285: 62 f2 7d 48 54 04 01        	vpopcntb	zmm0, zmmword ptr [rcx + rax]
+14001028c: 62 f1 fd 48 7f 04 02        	vmovdqa64	zmmword ptr [rdx + rax], zmm0
+140010293: 44 0f b6 5c 01 40           	movzx	r11d, byte ptr [rcx + rax + 0x40]
+140010299: 62 f2 7d 48 54 44 01 01     	vpopcntb	zmm0, zmmword ptr [rcx + rax + 0x40]
+1400102a1: 62 f1 fd 48 7f 44 02 01     	vmovdqa64	zmmword ptr [rdx + rax + 0x40], zmm0
+1400102a9: 44 0f b6 9c 01 80 00 00 00  	movzx	r11d, byte ptr [rcx + rax + 0x80]
+1400102b2: 62 f2 7d 48 54 44 01 02     	vpopcntb	zmm0, zmmword ptr [rcx + rax + 0x80]
+1400102ba: 62 f1 fd 48 7f 44 02 02     	vmovdqa64	zmmword ptr [rdx + rax + 0x80], zmm0
+1400102c2: 44 0f b6 9c 01 c0 00 00 00  	movzx	r11d, byte ptr [rcx + rax + 0xc0]
+1400102cb: 62 f2 7d 48 54 44 01 03     	vpopcntb	zmm0, zmmword ptr [rcx + rax + 0xc0]
+1400102d3: 62 f1 fd 48 7f 44 02 03     	vmovdqa64	zmmword ptr [rdx + rax + 0xc0], zmm0
+1400102db: 48 05 00 01 00 00           	add	rax, 0x100
+1400102e1: 4c 39 c0                    	cmp	rax, r8
+1400102e4: 75 9a                       	jne	0x140010280 <lead_pop_current+0x40>
+1400102e6: 49 ff c9                    	dec	r9
+1400102e9: 0f 85 54 ff ff ff           	jne	0x140010243 <lead_pop_current+0x3>
+1400102ef: c5 f8 77                    	vzeroupper
+1400102f2: c3                          	ret
+
+GCC driver, generated assembly   lead_pop_hot
+
+0000000140010300 <lead_pop_hot>:
+140010300: 45 31 d2                    	xor	r10d, r10d
+140010303: 31 c0                       	xor	eax, eax
+140010305: 0f 1f 40 00                 	nop	dword ptr [rax]
+140010309: 66 66 2e 0f 1f 84 00 00 00 00 00    	nop	word ptr cs:[rax + rax]
+140010314: 66 66 2e 0f 1f 84 00 00 00 00 00    	nop	word ptr cs:[rax + rax]
+14001031f: 66 66 2e 0f 1f 84 00 00 00 00 00    	nop	word ptr cs:[rax + rax]
+14001032a: 66 66 2e 0f 1f 84 00 00 00 00 00    	nop	word ptr cs:[rax + rax]
+140010335: 66 66 2e 0f 1f 84 00 00 00 00 00    	nop	word ptr cs:[rax + rax]
+140010340: 46 0f b6 1c 11              	movzx	r11d, byte ptr [rcx + r10]
+140010345: 62 f2 7d 48 54 04 01        	vpopcntb	zmm0, zmmword ptr [rcx + rax]
+14001034c: 62 f1 fd 48 7f 04 02        	vmovdqa64	zmmword ptr [rdx + rax], zmm0
+140010353: 46 0f b6 5c 11 40           	movzx	r11d, byte ptr [rcx + r10 + 0x40]
+140010359: 62 f2 7d 48 54 44 01 01     	vpopcntb	zmm0, zmmword ptr [rcx + rax + 0x40]
+140010361: 62 f1 fd 48 7f 44 02 01     	vmovdqa64	zmmword ptr [rdx + rax + 0x40], zmm0
+140010369: 46 0f b6 9c 11 80 00 00 00  	movzx	r11d, byte ptr [rcx + r10 + 0x80]
+140010372: 62 f2 7d 48 54 44 01 02     	vpopcntb	zmm0, zmmword ptr [rcx + rax + 0x80]
+14001037a: 62 f1 fd 48 7f 44 02 02     	vmovdqa64	zmmword ptr [rdx + rax + 0x80], zmm0
+140010382: 46 0f b6 9c 11 c0 00 00 00  	movzx	r11d, byte ptr [rcx + r10 + 0xc0]
+14001038b: 62 f2 7d 48 54 44 01 03     	vpopcntb	zmm0, zmmword ptr [rcx + rax + 0xc0]
+140010393: 62 f1 fd 48 7f 44 02 03     	vmovdqa64	zmmword ptr [rdx + rax + 0xc0], zmm0
+14001039b: 48 05 00 01 00 00           	add	rax, 0x100
+1400103a1: 4c 39 c0                    	cmp	rax, r8
+1400103a4: 75 9a                       	jne	0x140010340 <lead_pop_hot+0x40>
+1400103a6: 49 ff c9                    	dec	r9
+1400103a9: 0f 85 54 ff ff ff           	jne	0x140010303 <lead_pop_hot+0x3>
+1400103af: c5 f8 77                    	vzeroupper
+1400103b2: c3                          	ret
+
+GCC driver, generated assembly   tiny_zz
+
+000000014000d700 <tiny_zz>:
+14000d700: 4d 0f af c1                 	imul	r8, r9
+14000d704: 49 c1 e8 06                 	shr	r8, 0x6
+14000d708: 49 ba 5a 5a 5a 5a 5a 5a 5a 5a       	movabs	r10, 0x5a5a5a5a5a5a5a5a
+14000d712: 62 d2 7d 48 7c ea           	vpbroadcastd	zmm5, r10d
+14000d718: 0f 1f 80 00 00 00 00        	nop	dword ptr [rax]
+14000d71f: 66 66 2e 0f 1f 84 00 00 00 00 00    	nop	word ptr cs:[rax + rax]
+14000d72a: 66 66 2e 0f 1f 84 00 00 00 00 00    	nop	word ptr cs:[rax + rax]
+14000d735: 66 66 2e 0f 1f 84 00 00 00 00 00    	nop	word ptr cs:[rax + rax]
+14000d740: 62 f1 fd 48 7f 2a           	vmovdqa64	zmmword ptr [rdx], zmm5
+14000d746: 62 f1 fd 48 6f 01           	vmovdqa64	zmm0, zmmword ptr [rcx]
+14000d74c: 49 ff c8                    	dec	r8
+14000d74f: 75 ef                       	jne	0x14000d740 <tiny_zz+0x40>
+14000d751: c5 f8 77                    	vzeroupper
+14000d754: c3                          	ret
+
+GCC driver, generated assembly   zz_copy
+
+00000001400037c0 <zz_copy>:
+1400037c0: 31 c0                       	xor	eax, eax
+1400037c2: 0f 1f 80 00 00 00 00        	nop	dword ptr [rax]
+1400037c9: 66 66 2e 0f 1f 84 00 00 00 00 00    	nop	word ptr cs:[rax + rax]
+1400037d4: 66 66 2e 0f 1f 84 00 00 00 00 00    	nop	word ptr cs:[rax + rax]
+1400037df: 66 66 2e 0f 1f 84 00 00 00 00 00    	nop	word ptr cs:[rax + rax]
+1400037ea: 66 66 2e 0f 1f 84 00 00 00 00 00    	nop	word ptr cs:[rax + rax]
+1400037f5: 66 66 2e 0f 1f 84 00 00 00 00 00    	nop	word ptr cs:[rax + rax]
+140003800: 62 f1 fd 48 6f 04 01        	vmovdqa64	zmm0, zmmword ptr [rcx + rax]
+140003807: 62 f1 fd 48 7f 04 02        	vmovdqa64	zmmword ptr [rdx + rax], zmm0
+14000380e: 62 f1 fd 48 6f 44 01 01     	vmovdqa64	zmm0, zmmword ptr [rcx + rax + 0x40]
+140003816: 62 f1 fd 48 7f 44 02 01     	vmovdqa64	zmmword ptr [rdx + rax + 0x40], zmm0
+14000381e: 62 f1 fd 48 6f 44 01 02     	vmovdqa64	zmm0, zmmword ptr [rcx + rax + 0x80]
+140003826: 62 f1 fd 48 7f 44 02 02     	vmovdqa64	zmmword ptr [rdx + rax + 0x80], zmm0
+14000382e: 62 f1 fd 48 6f 44 01 03     	vmovdqa64	zmm0, zmmword ptr [rcx + rax + 0xc0]
+140003836: 62 f1 fd 48 7f 44 02 03     	vmovdqa64	zmmword ptr [rdx + rax + 0xc0], zmm0
+14000383e: 48 05 00 01 00 00           	add	rax, 0x100
+140003844: 4c 39 c0                    	cmp	rax, r8
+140003847: 75 b7                       	jne	0x140003800 <zz_copy+0x40>
+140003849: 49 ff c9                    	dec	r9
+14000384c: 0f 85 6e ff ff ff           	jne	0x1400037c0 <zz_copy>
+140003852: c5 f8 77                    	vzeroupper
+140003855: c3                          	ret
+
+GCC driver, generated assembly   zy_copy
+
+0000000140003500 <zy_copy>:
+140003500: 31 c0                       	xor	eax, eax
+140003502: 0f 1f 80 00 00 00 00        	nop	dword ptr [rax]
+140003509: 66 66 2e 0f 1f 84 00 00 00 00 00    	nop	word ptr cs:[rax + rax]
+140003514: 66 66 2e 0f 1f 84 00 00 00 00 00    	nop	word ptr cs:[rax + rax]
+14000351f: 66 66 2e 0f 1f 84 00 00 00 00 00    	nop	word ptr cs:[rax + rax]
+14000352a: 66 66 2e 0f 1f 84 00 00 00 00 00    	nop	word ptr cs:[rax + rax]
+140003535: 66 66 2e 0f 1f 84 00 00 00 00 00    	nop	word ptr cs:[rax + rax]
+140003540: 62 f1 fd 48 6f 04 01        	vmovdqa64	zmm0, zmmword ptr [rcx + rax]
+140003547: 62 f3 fd 48 3b c1 01        	vextracti64x4	ymm1, zmm0, 0x1
+14000354e: c5 fd 7f 04 02              	vmovdqa	ymmword ptr [rdx + rax], ymm0
+140003553: c5 fd 7f 4c 02 20           	vmovdqa	ymmword ptr [rdx + rax + 0x20], ymm1
+140003559: 62 f1 fd 48 6f 44 01 01     	vmovdqa64	zmm0, zmmword ptr [rcx + rax + 0x40]
+140003561: 62 f3 fd 48 3b c1 01        	vextracti64x4	ymm1, zmm0, 0x1
+140003568: c5 fd 7f 44 02 40           	vmovdqa	ymmword ptr [rdx + rax + 0x40], ymm0
+14000356e: c5 fd 7f 4c 02 60           	vmovdqa	ymmword ptr [rdx + rax + 0x60], ymm1
+140003574: 62 f1 fd 48 6f 44 01 02     	vmovdqa64	zmm0, zmmword ptr [rcx + rax + 0x80]
+14000357c: 62 f3 fd 48 3b c1 01        	vextracti64x4	ymm1, zmm0, 0x1
+140003583: c5 fd 7f 84 02 80 00 00 00  	vmovdqa	ymmword ptr [rdx + rax + 0x80], ymm0
+14000358c: c5 fd 7f 8c 02 a0 00 00 00  	vmovdqa	ymmword ptr [rdx + rax + 0xa0], ymm1
+140003595: 62 f1 fd 48 6f 44 01 03     	vmovdqa64	zmm0, zmmword ptr [rcx + rax + 0xc0]
+14000359d: 62 f3 fd 48 3b c1 01        	vextracti64x4	ymm1, zmm0, 0x1
+1400035a4: c5 fd 7f 84 02 c0 00 00 00  	vmovdqa	ymmword ptr [rdx + rax + 0xc0], ymm0
+1400035ad: c5 fd 7f 8c 02 e0 00 00 00  	vmovdqa	ymmword ptr [rdx + rax + 0xe0], ymm1
+1400035b6: 48 05 00 01 00 00           	add	rax, 0x100
+1400035bc: 4c 39 c0                    	cmp	rax, r8
+1400035bf: 0f 85 7b ff ff ff           	jne	0x140003540 <zy_copy+0x40>
+1400035c5: 49 ff c9                    	dec	r9
+1400035c8: 0f 85 32 ff ff ff           	jne	0x140003500 <zy_copy>
+1400035ce: c5 f8 77                    	vzeroupper
+1400035d1: c3                          	ret
+
+GCC driver, generated assembly   yz_copy
+
+0000000140003240 <yz_copy>:
+140003240: 31 c0                       	xor	eax, eax
+140003242: 0f 1f 80 00 00 00 00        	nop	dword ptr [rax]
+140003249: 66 66 2e 0f 1f 84 00 00 00 00 00    	nop	word ptr cs:[rax + rax]
+140003254: 66 66 2e 0f 1f 84 00 00 00 00 00    	nop	word ptr cs:[rax + rax]
+14000325f: 66 66 2e 0f 1f 84 00 00 00 00 00    	nop	word ptr cs:[rax + rax]
+14000326a: 66 66 2e 0f 1f 84 00 00 00 00 00    	nop	word ptr cs:[rax + rax]
+140003275: 66 66 2e 0f 1f 84 00 00 00 00 00    	nop	word ptr cs:[rax + rax]
+140003280: c5 fd 6f 04 01              	vmovdqa	ymm0, ymmword ptr [rcx + rax]
+140003285: c5 fd 6f 4c 01 20           	vmovdqa	ymm1, ymmword ptr [rcx + rax + 0x20]
+14000328b: 62 f3 fd 48 3a c1 01        	vinserti64x4	zmm0, zmm0, ymm1, 0x1
+140003292: 62 f1 fd 48 7f 04 02        	vmovdqa64	zmmword ptr [rdx + rax], zmm0
+140003299: c5 fd 6f 44 01 40           	vmovdqa	ymm0, ymmword ptr [rcx + rax + 0x40]
+14000329f: c5 fd 6f 4c 01 60           	vmovdqa	ymm1, ymmword ptr [rcx + rax + 0x60]
+1400032a5: 62 f3 fd 48 3a c1 01        	vinserti64x4	zmm0, zmm0, ymm1, 0x1
+1400032ac: 62 f1 fd 48 7f 44 02 01     	vmovdqa64	zmmword ptr [rdx + rax + 0x40], zmm0
+1400032b4: c5 fd 6f 84 01 80 00 00 00  	vmovdqa	ymm0, ymmword ptr [rcx + rax + 0x80]
+1400032bd: c5 fd 6f 8c 01 a0 00 00 00  	vmovdqa	ymm1, ymmword ptr [rcx + rax + 0xa0]
+1400032c6: 62 f3 fd 48 3a c1 01        	vinserti64x4	zmm0, zmm0, ymm1, 0x1
+1400032cd: 62 f1 fd 48 7f 44 02 02     	vmovdqa64	zmmword ptr [rdx + rax + 0x80], zmm0
+1400032d5: c5 fd 6f 84 01 c0 00 00 00  	vmovdqa	ymm0, ymmword ptr [rcx + rax + 0xc0]
+1400032de: c5 fd 6f 8c 01 e0 00 00 00  	vmovdqa	ymm1, ymmword ptr [rcx + rax + 0xe0]
+1400032e7: 62 f3 fd 48 3a c1 01        	vinserti64x4	zmm0, zmm0, ymm1, 0x1
+1400032ee: 62 f1 fd 48 7f 44 02 03     	vmovdqa64	zmmword ptr [rdx + rax + 0xc0], zmm0
+1400032f6: 48 05 00 01 00 00           	add	rax, 0x100
+1400032fc: 4c 39 c0                    	cmp	rax, r8
+1400032ff: 0f 85 7b ff ff ff           	jne	0x140003280 <yz_copy+0x40>
+140003305: 49 ff c9                    	dec	r9
+140003308: 0f 85 32 ff ff ff           	jne	0x140003240 <yz_copy>
+14000330e: c5 f8 77                    	vzeroupper
+140003311: c3                          	ret
+
+GCC driver, generated assembly   up5_copy
+
+0000000140007940 <up5_copy>:
+140007940: 49 81 f8 00 08 00 00        	cmp	r8, 0x800
+140007947: 0f 85 b3 ae ff ff           	jne	0x140002800 <z_copy>
+14000794d: 31 c0                       	xor	eax, eax
+14000794f: 0f 1f 44 00 00              	nop	dword ptr [rax + rax]
+140007954: 66 66 2e 0f 1f 84 00 00 00 00 00    	nop	word ptr cs:[rax + rax]
+14000795f: 66 66 2e 0f 1f 84 00 00 00 00 00    	nop	word ptr cs:[rax + rax]
+14000796a: 66 66 2e 0f 1f 84 00 00 00 00 00    	nop	word ptr cs:[rax + rax]
+140007975: 66 66 2e 0f 1f 84 00 00 00 00 00    	nop	word ptr cs:[rax + rax]
+140007980: 62 e1 fd 48 6f 04 01        	vmovdqa64	zmm16, zmmword ptr [rcx + rax]
+140007987: 62 e1 fd 48 6f 4c 01 01     	vmovdqa64	zmm17, zmmword ptr [rcx + rax + 0x40]
+14000798f: 62 e1 fd 48 6f 54 01 02     	vmovdqa64	zmm18, zmmword ptr [rcx + rax + 0x80]
+140007997: 62 e1 fd 48 6f 5c 01 03     	vmovdqa64	zmm19, zmmword ptr [rcx + rax + 0xc0]
+14000799f: 62 e1 fd 48 6f 64 01 04     	vmovdqa64	zmm20, zmmword ptr [rcx + rax + 0x100]
+1400079a7: 62 e1 fd 48 7f 04 02        	vmovdqa64	zmmword ptr [rdx + rax], zmm16
+1400079ae: 62 e1 fd 48 6f 44 01 05     	vmovdqa64	zmm16, zmmword ptr [rcx + rax + 0x140]
+1400079b6: 62 e1 fd 48 7f 4c 02 01     	vmovdqa64	zmmword ptr [rdx + rax + 0x40], zmm17
+1400079be: 62 e1 fd 48 6f 4c 01 06     	vmovdqa64	zmm17, zmmword ptr [rcx + rax + 0x180]
+1400079c6: 62 e1 fd 48 7f 54 02 02     	vmovdqa64	zmmword ptr [rdx + rax + 0x80], zmm18
+1400079ce: 62 e1 fd 48 6f 54 01 07     	vmovdqa64	zmm18, zmmword ptr [rcx + rax + 0x1c0]
+1400079d6: 62 e1 fd 48 7f 5c 02 03     	vmovdqa64	zmmword ptr [rdx + rax + 0xc0], zmm19
+1400079de: 62 e1 fd 48 6f 5c 01 08     	vmovdqa64	zmm19, zmmword ptr [rcx + rax + 0x200]
+1400079e6: 62 e1 fd 48 7f 64 02 04     	vmovdqa64	zmmword ptr [rdx + rax + 0x100], zmm20
+1400079ee: 62 e1 fd 48 6f 64 01 09     	vmovdqa64	zmm20, zmmword ptr [rcx + rax + 0x240]
+1400079f6: 62 e1 fd 48 7f 44 02 05     	vmovdqa64	zmmword ptr [rdx + rax + 0x140], zmm16
+1400079fe: 62 e1 fd 48 6f 44 01 0a     	vmovdqa64	zmm16, zmmword ptr [rcx + rax + 0x280]
+140007a06: 62 e1 fd 48 7f 4c 02 06     	vmovdqa64	zmmword ptr [rdx + rax + 0x180], zmm17
+140007a0e: 62 e1 fd 48 6f 4c 01 0b     	vmovdqa64	zmm17, zmmword ptr [rcx + rax + 0x2c0]
+140007a16: 62 e1 fd 48 7f 54 02 07     	vmovdqa64	zmmword ptr [rdx + rax + 0x1c0], zmm18
+140007a1e: 62 e1 fd 48 6f 54 01 0c     	vmovdqa64	zmm18, zmmword ptr [rcx + rax + 0x300]
+140007a26: 62 e1 fd 48 7f 5c 02 08     	vmovdqa64	zmmword ptr [rdx + rax + 0x200], zmm19
+140007a2e: 62 e1 fd 48 6f 5c 01 0d     	vmovdqa64	zmm19, zmmword ptr [rcx + rax + 0x340]
+140007a36: 62 e1 fd 48 7f 64 02 09     	vmovdqa64	zmmword ptr [rdx + rax + 0x240], zmm20
+140007a3e: 62 e1 fd 48 6f 64 01 0e     	vmovdqa64	zmm20, zmmword ptr [rcx + rax + 0x380]
+140007a46: 62 e1 fd 48 7f 44 02 0a     	vmovdqa64	zmmword ptr [rdx + rax + 0x280], zmm16
+140007a4e: 62 e1 fd 48 6f 44 01 0f     	vmovdqa64	zmm16, zmmword ptr [rcx + rax + 0x3c0]
+140007a56: 62 e1 fd 48 7f 4c 02 0b     	vmovdqa64	zmmword ptr [rdx + rax + 0x2c0], zmm17
+140007a5e: 62 e1 fd 48 6f 4c 01 10     	vmovdqa64	zmm17, zmmword ptr [rcx + rax + 0x400]
+140007a66: 62 e1 fd 48 7f 54 02 0c     	vmovdqa64	zmmword ptr [rdx + rax + 0x300], zmm18
+140007a6e: 62 e1 fd 48 6f 54 01 11     	vmovdqa64	zmm18, zmmword ptr [rcx + rax + 0x440]
+140007a76: 62 e1 fd 48 7f 5c 02 0d     	vmovdqa64	zmmword ptr [rdx + rax + 0x340], zmm19
+140007a7e: 62 e1 fd 48 6f 5c 01 12     	vmovdqa64	zmm19, zmmword ptr [rcx + rax + 0x480]
+140007a86: 62 e1 fd 48 7f 64 02 0e     	vmovdqa64	zmmword ptr [rdx + rax + 0x380], zmm20
+140007a8e: 62 e1 fd 48 6f 64 01 13     	vmovdqa64	zmm20, zmmword ptr [rcx + rax + 0x4c0]
+140007a96: 62 e1 fd 48 7f 44 02 0f     	vmovdqa64	zmmword ptr [rdx + rax + 0x3c0], zmm16
+140007a9e: 62 e1 fd 48 6f 44 01 14     	vmovdqa64	zmm16, zmmword ptr [rcx + rax + 0x500]
+140007aa6: 62 e1 fd 48 7f 4c 02 10     	vmovdqa64	zmmword ptr [rdx + rax + 0x400], zmm17
+140007aae: 62 e1 fd 48 6f 4c 01 15     	vmovdqa64	zmm17, zmmword ptr [rcx + rax + 0x540]
+140007ab6: 62 e1 fd 48 7f 54 02 11     	vmovdqa64	zmmword ptr [rdx + rax + 0x440], zmm18
+140007abe: 62 e1 fd 48 6f 54 01 16     	vmovdqa64	zmm18, zmmword ptr [rcx + rax + 0x580]
+140007ac6: 62 e1 fd 48 7f 5c 02 12     	vmovdqa64	zmmword ptr [rdx + rax + 0x480], zmm19
+140007ace: 62 e1 fd 48 6f 5c 01 17     	vmovdqa64	zmm19, zmmword ptr [rcx + rax + 0x5c0]
+140007ad6: 62 e1 fd 48 7f 64 02 13     	vmovdqa64	zmmword ptr [rdx + rax + 0x4c0], zmm20
+140007ade: 62 e1 fd 48 6f 64 01 18     	vmovdqa64	zmm20, zmmword ptr [rcx + rax + 0x600]
+140007ae6: 62 e1 fd 48 7f 44 02 14     	vmovdqa64	zmmword ptr [rdx + rax + 0x500], zmm16
+140007aee: 62 e1 fd 48 6f 44 01 19     	vmovdqa64	zmm16, zmmword ptr [rcx + rax + 0x640]
+140007af6: 62 e1 fd 48 7f 4c 02 15     	vmovdqa64	zmmword ptr [rdx + rax + 0x540], zmm17
+140007afe: 62 e1 fd 48 6f 4c 01 1a     	vmovdqa64	zmm17, zmmword ptr [rcx + rax + 0x680]
+140007b06: 62 e1 fd 48 7f 54 02 16     	vmovdqa64	zmmword ptr [rdx + rax + 0x580], zmm18
+140007b0e: 62 e1 fd 48 6f 54 01 1b     	vmovdqa64	zmm18, zmmword ptr [rcx + rax + 0x6c0]
+140007b16: 62 e1 fd 48 7f 5c 02 17     	vmovdqa64	zmmword ptr [rdx + rax + 0x5c0], zmm19
+140007b1e: 62 e1 fd 48 6f 5c 01 1c     	vmovdqa64	zmm19, zmmword ptr [rcx + rax + 0x700]
+140007b26: 62 e1 fd 48 7f 64 02 18     	vmovdqa64	zmmword ptr [rdx + rax + 0x600], zmm20
+140007b2e: 62 e1 fd 48 6f 64 01 1d     	vmovdqa64	zmm20, zmmword ptr [rcx + rax + 0x740]
+140007b36: 62 e1 fd 48 7f 44 02 19     	vmovdqa64	zmmword ptr [rdx + rax + 0x640], zmm16
+140007b3e: 62 e1 fd 48 6f 44 01 1e     	vmovdqa64	zmm16, zmmword ptr [rcx + rax + 0x780]
+140007b46: 62 e1 fd 48 7f 4c 02 1a     	vmovdqa64	zmmword ptr [rdx + rax + 0x680], zmm17
+140007b4e: 62 e1 fd 48 6f 4c 01 1f     	vmovdqa64	zmm17, zmmword ptr [rcx + rax + 0x7c0]
+140007b56: 62 e1 fd 48 7f 54 02 1b     	vmovdqa64	zmmword ptr [rdx + rax + 0x6c0], zmm18
+140007b5e: 62 e1 fd 48 7f 5c 02 1c     	vmovdqa64	zmmword ptr [rdx + rax + 0x700], zmm19
+140007b66: 62 e1 fd 48 7f 64 02 1d     	vmovdqa64	zmmword ptr [rdx + rax + 0x740], zmm20
+140007b6e: 62 e1 fd 48 7f 44 02 1e     	vmovdqa64	zmmword ptr [rdx + rax + 0x780], zmm16
+140007b76: 62 e1 fd 48 7f 4c 02 1f     	vmovdqa64	zmmword ptr [rdx + rax + 0x7c0], zmm17
+140007b7e: 49 ff c9                    	dec	r9
+140007b81: 0f 85 f9 fd ff ff           	jne	0x140007980 <up5_copy+0x40>
+140007b87: c5 f8 77                    	vzeroupper
+140007b8a: c3                          	ret
+
+GCC driver, generated assembly   down5_copy
+
+0000000140007bc0 <down5_copy>:
+140007bc0: 49 81 f8 00 08 00 00        	cmp	r8, 0x800
+140007bc7: 0f 85 33 ac ff ff           	jne	0x140002800 <z_copy>
+140007bcd: 31 c0                       	xor	eax, eax
+140007bcf: 0f 1f 44 00 00              	nop	dword ptr [rax + rax]
+140007bd4: 66 66 2e 0f 1f 84 00 00 00 00 00    	nop	word ptr cs:[rax + rax]
+140007bdf: 66 66 2e 0f 1f 84 00 00 00 00 00    	nop	word ptr cs:[rax + rax]
+140007bea: 66 66 2e 0f 1f 84 00 00 00 00 00    	nop	word ptr cs:[rax + rax]
+140007bf5: 66 66 2e 0f 1f 84 00 00 00 00 00    	nop	word ptr cs:[rax + rax]
+140007c00: 62 e1 fd 48 6f 44 01 1f     	vmovdqa64	zmm16, zmmword ptr [rcx + rax + 0x7c0]
+140007c08: 62 e1 fd 48 6f 4c 01 1e     	vmovdqa64	zmm17, zmmword ptr [rcx + rax + 0x780]
+140007c10: 62 e1 fd 48 6f 54 01 1d     	vmovdqa64	zmm18, zmmword ptr [rcx + rax + 0x740]
+140007c18: 62 e1 fd 48 6f 5c 01 1c     	vmovdqa64	zmm19, zmmword ptr [rcx + rax + 0x700]
+140007c20: 62 e1 fd 48 6f 64 01 1b     	vmovdqa64	zmm20, zmmword ptr [rcx + rax + 0x6c0]
+140007c28: 62 e1 fd 48 7f 44 02 1f     	vmovdqa64	zmmword ptr [rdx + rax + 0x7c0], zmm16
+140007c30: 62 e1 fd 48 6f 44 01 1a     	vmovdqa64	zmm16, zmmword ptr [rcx + rax + 0x680]
+140007c38: 62 e1 fd 48 7f 4c 02 1e     	vmovdqa64	zmmword ptr [rdx + rax + 0x780], zmm17
+140007c40: 62 e1 fd 48 6f 4c 01 19     	vmovdqa64	zmm17, zmmword ptr [rcx + rax + 0x640]
+140007c48: 62 e1 fd 48 7f 54 02 1d     	vmovdqa64	zmmword ptr [rdx + rax + 0x740], zmm18
+140007c50: 62 e1 fd 48 6f 54 01 18     	vmovdqa64	zmm18, zmmword ptr [rcx + rax + 0x600]
+140007c58: 62 e1 fd 48 7f 5c 02 1c     	vmovdqa64	zmmword ptr [rdx + rax + 0x700], zmm19
+140007c60: 62 e1 fd 48 6f 5c 01 17     	vmovdqa64	zmm19, zmmword ptr [rcx + rax + 0x5c0]
+140007c68: 62 e1 fd 48 7f 64 02 1b     	vmovdqa64	zmmword ptr [rdx + rax + 0x6c0], zmm20
+140007c70: 62 e1 fd 48 6f 64 01 16     	vmovdqa64	zmm20, zmmword ptr [rcx + rax + 0x580]
+140007c78: 62 e1 fd 48 7f 44 02 1a     	vmovdqa64	zmmword ptr [rdx + rax + 0x680], zmm16
+140007c80: 62 e1 fd 48 6f 44 01 15     	vmovdqa64	zmm16, zmmword ptr [rcx + rax + 0x540]
+140007c88: 62 e1 fd 48 7f 4c 02 19     	vmovdqa64	zmmword ptr [rdx + rax + 0x640], zmm17
+140007c90: 62 e1 fd 48 6f 4c 01 14     	vmovdqa64	zmm17, zmmword ptr [rcx + rax + 0x500]
+140007c98: 62 e1 fd 48 7f 54 02 18     	vmovdqa64	zmmword ptr [rdx + rax + 0x600], zmm18
+140007ca0: 62 e1 fd 48 6f 54 01 13     	vmovdqa64	zmm18, zmmword ptr [rcx + rax + 0x4c0]
+140007ca8: 62 e1 fd 48 7f 5c 02 17     	vmovdqa64	zmmword ptr [rdx + rax + 0x5c0], zmm19
+140007cb0: 62 e1 fd 48 6f 5c 01 12     	vmovdqa64	zmm19, zmmword ptr [rcx + rax + 0x480]
+140007cb8: 62 e1 fd 48 7f 64 02 16     	vmovdqa64	zmmword ptr [rdx + rax + 0x580], zmm20
+140007cc0: 62 e1 fd 48 6f 64 01 11     	vmovdqa64	zmm20, zmmword ptr [rcx + rax + 0x440]
+140007cc8: 62 e1 fd 48 7f 44 02 15     	vmovdqa64	zmmword ptr [rdx + rax + 0x540], zmm16
+140007cd0: 62 e1 fd 48 6f 44 01 10     	vmovdqa64	zmm16, zmmword ptr [rcx + rax + 0x400]
+140007cd8: 62 e1 fd 48 7f 4c 02 14     	vmovdqa64	zmmword ptr [rdx + rax + 0x500], zmm17
+140007ce0: 62 e1 fd 48 6f 4c 01 0f     	vmovdqa64	zmm17, zmmword ptr [rcx + rax + 0x3c0]
+140007ce8: 62 e1 fd 48 7f 54 02 13     	vmovdqa64	zmmword ptr [rdx + rax + 0x4c0], zmm18
+140007cf0: 62 e1 fd 48 6f 54 01 0e     	vmovdqa64	zmm18, zmmword ptr [rcx + rax + 0x380]
+140007cf8: 62 e1 fd 48 7f 5c 02 12     	vmovdqa64	zmmword ptr [rdx + rax + 0x480], zmm19
+140007d00: 62 e1 fd 48 6f 5c 01 0d     	vmovdqa64	zmm19, zmmword ptr [rcx + rax + 0x340]
+140007d08: 62 e1 fd 48 7f 64 02 11     	vmovdqa64	zmmword ptr [rdx + rax + 0x440], zmm20
+140007d10: 62 e1 fd 48 6f 64 01 0c     	vmovdqa64	zmm20, zmmword ptr [rcx + rax + 0x300]
+140007d18: 62 e1 fd 48 7f 44 02 10     	vmovdqa64	zmmword ptr [rdx + rax + 0x400], zmm16
+140007d20: 62 e1 fd 48 6f 44 01 0b     	vmovdqa64	zmm16, zmmword ptr [rcx + rax + 0x2c0]
+140007d28: 62 e1 fd 48 7f 4c 02 0f     	vmovdqa64	zmmword ptr [rdx + rax + 0x3c0], zmm17
+140007d30: 62 e1 fd 48 6f 4c 01 0a     	vmovdqa64	zmm17, zmmword ptr [rcx + rax + 0x280]
+140007d38: 62 e1 fd 48 7f 54 02 0e     	vmovdqa64	zmmword ptr [rdx + rax + 0x380], zmm18
+140007d40: 62 e1 fd 48 6f 54 01 09     	vmovdqa64	zmm18, zmmword ptr [rcx + rax + 0x240]
+140007d48: 62 e1 fd 48 7f 5c 02 0d     	vmovdqa64	zmmword ptr [rdx + rax + 0x340], zmm19
+140007d50: 62 e1 fd 48 6f 5c 01 08     	vmovdqa64	zmm19, zmmword ptr [rcx + rax + 0x200]
+140007d58: 62 e1 fd 48 7f 64 02 0c     	vmovdqa64	zmmword ptr [rdx + rax + 0x300], zmm20
+140007d60: 62 e1 fd 48 6f 64 01 07     	vmovdqa64	zmm20, zmmword ptr [rcx + rax + 0x1c0]
+140007d68: 62 e1 fd 48 7f 44 02 0b     	vmovdqa64	zmmword ptr [rdx + rax + 0x2c0], zmm16
+140007d70: 62 e1 fd 48 6f 44 01 06     	vmovdqa64	zmm16, zmmword ptr [rcx + rax + 0x180]
+140007d78: 62 e1 fd 48 7f 4c 02 0a     	vmovdqa64	zmmword ptr [rdx + rax + 0x280], zmm17
+140007d80: 62 e1 fd 48 6f 4c 01 05     	vmovdqa64	zmm17, zmmword ptr [rcx + rax + 0x140]
+140007d88: 62 e1 fd 48 7f 54 02 09     	vmovdqa64	zmmword ptr [rdx + rax + 0x240], zmm18
+140007d90: 62 e1 fd 48 6f 54 01 04     	vmovdqa64	zmm18, zmmword ptr [rcx + rax + 0x100]
+140007d98: 62 e1 fd 48 7f 5c 02 08     	vmovdqa64	zmmword ptr [rdx + rax + 0x200], zmm19
+140007da0: 62 e1 fd 48 6f 5c 01 03     	vmovdqa64	zmm19, zmmword ptr [rcx + rax + 0xc0]
+140007da8: 62 e1 fd 48 7f 64 02 07     	vmovdqa64	zmmword ptr [rdx + rax + 0x1c0], zmm20
+140007db0: 62 e1 fd 48 6f 64 01 02     	vmovdqa64	zmm20, zmmword ptr [rcx + rax + 0x80]
+140007db8: 62 e1 fd 48 7f 44 02 06     	vmovdqa64	zmmword ptr [rdx + rax + 0x180], zmm16
+140007dc0: 62 e1 fd 48 6f 44 01 01     	vmovdqa64	zmm16, zmmword ptr [rcx + rax + 0x40]
+140007dc8: 62 e1 fd 48 7f 4c 02 05     	vmovdqa64	zmmword ptr [rdx + rax + 0x140], zmm17
+140007dd0: 62 e1 fd 48 6f 0c 01        	vmovdqa64	zmm17, zmmword ptr [rcx + rax]
+140007dd7: 62 e1 fd 48 7f 54 02 04     	vmovdqa64	zmmword ptr [rdx + rax + 0x100], zmm18
+140007ddf: 62 e1 fd 48 7f 5c 02 03     	vmovdqa64	zmmword ptr [rdx + rax + 0xc0], zmm19
+140007de7: 62 e1 fd 48 7f 64 02 02     	vmovdqa64	zmmword ptr [rdx + rax + 0x80], zmm20
+140007def: 62 e1 fd 48 7f 44 02 01     	vmovdqa64	zmmword ptr [rdx + rax + 0x40], zmm16
+140007df7: 62 e1 fd 48 7f 0c 02        	vmovdqa64	zmmword ptr [rdx + rax], zmm17
+140007dfe: 49 ff c9                    	dec	r9
+140007e01: 0f 85 f9 fd ff ff           	jne	0x140007c00 <down5_copy+0x40>
+140007e07: c5 f8 77                    	vzeroupper
+140007e0a: c3                          	ret
