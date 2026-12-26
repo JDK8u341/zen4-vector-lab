@@ -22,3 +22,7 @@ Clang 的同进程交错测试给出了 **+1.56%**。分段计时显示，八盘
 Windows x64，单线程，Clang 22.1.8 与 MinGW GCC 15.2。生命游戏按 B3/S23 规则计算。对照版本锁定在 [JDK8u341/gol-search 的 bd6344feb2](https://github.com/JDK8u341/gol-search/tree/bd6344feb268264ce9bf8090512e958d4580bb93)。各项增益先在同一组内计算倍率，再取中位数。
 
 本仓库只保存研究报告。Markdown 可直接在线阅读，HTML 下载后可离线查看。原始日志、测试程序和实验补丁保留在本地。报告中的待验证项与估算均已单独标出。
+
+## 许可证
+
+本仓库的研究报告与阅读说明采用 [Apache License 2.0](LICENSE)（`Apache-2.0`）。
