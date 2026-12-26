@@ -1,0 +1,2 @@
+kind,cc,cpu,seed,generations,round,delta,first,digest,busy,old,old_s,fast,fast_s,ratio
+ten,clang,4,20261226,10000000,0,0,old,02a61f1b6a1c8b57,25.0,184.79840019715337,113.4832335,322.92901087034545,64.9415794,1.7474664852391932

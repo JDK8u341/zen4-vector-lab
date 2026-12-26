@@ -1,0 +1,4 @@
+life_max-clang.exe relink-clang.exe
+Original .text d937dfec17ca2a7566b6a0f56b731c9af670a63cf6ebfbe24e5f4c14b108193c
+Rebuilt  .text d937dfec17ca2a7566b6a0f56b731c9af670a63cf6ebfbe24e5f4c14b108193c
+PE .text identical. Other changed sections []

@@ -1,0 +1,4 @@
+life_max-gcc.exe relink-gcc.exe
+Original .text a269bb8edbdece573ab64568dbb79dad3648b2a553cb6e5b722e953be7b62781
+Rebuilt  .text a269bb8edbdece573ab64568dbb79dad3648b2a553cb6e5b722e953be7b62781
+PE .text identical. Other changed sections []

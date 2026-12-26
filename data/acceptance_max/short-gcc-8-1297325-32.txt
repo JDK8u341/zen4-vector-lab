@@ -1,0 +1,6 @@
+Path: 64x64 tiles (conversion included where applicable)
+Zen4-Life-Max  |  4096 x 512 torus, 1 thread on CPU 8, 32 generations, seed 1297325
+System busy over run 52.7% (negative means unavailable)
+old   median  108.09  IQR 104.40..158.37  aggregate 115.63 Gcell/s
+fast  median  158.78  IQR 152.89..215.45  aggregate 169.28 Gcell/s
+paired median 1.4843x | faster 84/96 | >200: 25/96 | full boards match

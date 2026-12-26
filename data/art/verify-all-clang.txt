@@ -1,0 +1,2 @@
+PASS. All tile positions, 16 x 512 seam masks, exact 0..130-generation checkpoints and tile guards.
+PASS. 512 masks on both x edges (1024), 3768 guarded cases, 11037 board checks, 15352 other checks.

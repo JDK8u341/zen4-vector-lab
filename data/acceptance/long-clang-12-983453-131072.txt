@@ -1,0 +1,9 @@
+Zen4-Life  |  4096 x 512 torus, 1 thread on CPU 12, 131072 generations, seed 983453
+round 0, offset 0 | old 153.99, fast 131.19 Gcell/s, wall 1.785s + 2.095s, equal
+round 1, offset 0 | old 188.30, fast 250.11 Gcell/s, wall 1.460s + 1.099s, equal
+round 2, offset 0 | old 186.81, fast 273.56 Gcell/s, wall 1.471s + 1.005s, equal
+round 3, offset 0 | old 172.42, fast 272.76 Gcell/s, wall 1.594s + 1.008s, equal
+System busy over run 38.5% (negative means unavailable)
+old   median  179.61  IQR 167.81..187.18  aggregate 174.23 Gcell/s
+fast  median  261.44  IQR 220.38..272.96  aggregate 211.17 Gcell/s
+paired median 1.3964x | faster 3/4 | >200: 3/4 | full boards match
