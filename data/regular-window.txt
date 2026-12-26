@@ -1,0 +1,81 @@
+    94f3:	44 8b bc 24 80 00 00 00 	mov    r15d,DWORD PTR [rsp+0x80]
+    94fb:	89 44 24 3c          	mov    DWORD PTR [rsp+0x3c],eax
+    94ff:	0f ae e8             	lfence 
+    9502:	44 89 f9             	mov    ecx,r15d
+    9505:	0f 33                	rdpmc  
+    9507:	89 c7                	mov    edi,eax
+    9509:	f7 df                	neg    edi
+    950b:	44 89 d9             	mov    ecx,r11d
+    950e:	0f 33                	rdpmc  
+    9510:	41 89 c1             	mov    r9d,eax
+    9513:	41 f7 d9             	neg    r9d
+    9516:	44 89 e1             	mov    ecx,r12d
+    9519:	0f 33                	rdpmc  
+    951b:	41 89 c5             	mov    r13d,eax
+    951e:	41 f7 dd             	neg    r13d
+    9521:	44 89 f1             	mov    ecx,r14d
+    9524:	0f 33                	rdpmc  
+    9526:	41 89 c0             	mov    r8d,eax
+    9529:	41 f7 d8             	neg    r8d
+    952c:	0f ae e8             	lfence 
+    952f:	48 8b 06             	mov    rax,QWORD PTR [rsi]
+    9532:	0f ae e8             	lfence 
+    9535:	44 89 f1             	mov    ecx,r14d
+    9538:	0f 33                	rdpmc  
+    953a:	41 01 c0             	add    r8d,eax
+    953d:	44 89 e1             	mov    ecx,r12d
+    9540:	0f 33                	rdpmc  
+    9542:	41 01 c5             	add    r13d,eax
+    9545:	44 89 d9             	mov    ecx,r11d
+    9548:	0f 33                	rdpmc  
+    954a:	41 01 c1             	add    r9d,eax
+    954d:	44 89 f9             	mov    ecx,r15d
+    9550:	0f 33                	rdpmc  
+    9552:	01 c7                	add    edi,eax
+    9554:	0f ae e8             	lfence 
+    9557:	48 8d 05 02 bb 23 00 	lea    rax,[rip+0x23bb02]        # 245060 <page>
+    955e:	48 8b 00             	mov    rax,QWORD PTR [rax]
+    9561:	8b 40 08             	mov    eax,DWORD PTR [rax+0x8]
+    9564:	39 44 24 2c          	cmp    DWORD PTR [rsp+0x2c],eax
+    9568:	0f 84 98 00 00 00    	je     9606 <main+0x606>
+--
+    b2e7:	44 8b 5c 24 48       	mov    r11d,DWORD PTR [rsp+0x48]
+    b2ec:	4c 8b 74 24 40       	mov    r14,QWORD PTR [rsp+0x40]
+    b2f1:	0f ae e8             	lfence 
+    b2f4:	89 e9                	mov    ecx,ebp
+    b2f6:	0f 33                	rdpmc  
+    b2f8:	41 89 c1             	mov    r9d,eax
+    b2fb:	41 f7 d9             	neg    r9d
+    b2fe:	44 89 e9             	mov    ecx,r13d
+    b301:	0f 33                	rdpmc  
+    b303:	41 89 c0             	mov    r8d,eax
+    b306:	41 f7 d8             	neg    r8d
+    b309:	44 89 d9             	mov    ecx,r11d
+    b30c:	0f 33                	rdpmc  
+    b30e:	89 c7                	mov    edi,eax
+    b310:	f7 df                	neg    edi
+    b312:	44 89 d1             	mov    ecx,r10d
+    b315:	0f 33                	rdpmc  
+    b317:	89 c6                	mov    esi,eax
+    b319:	f7 de                	neg    esi
+    b31b:	0f ae e8             	lfence 
+    b31e:	49 8b 06             	mov    rax,QWORD PTR [r14]
+    b321:	0f ae e8             	lfence 
+    b324:	44 89 d1             	mov    ecx,r10d
+    b327:	0f 33                	rdpmc  
+    b329:	01 c6                	add    esi,eax
+    b32b:	44 89 d9             	mov    ecx,r11d
+    b32e:	0f 33                	rdpmc  
+    b330:	01 c7                	add    edi,eax
+    b332:	44 89 e9             	mov    ecx,r13d
+    b335:	0f 33                	rdpmc  
+    b337:	41 01 c0             	add    r8d,eax
+    b33a:	89 e9                	mov    ecx,ebp
+    b33c:	0f 33                	rdpmc  
+    b33e:	41 01 c1             	add    r9d,eax
+    b341:	0f ae e8             	lfence 
+    b344:	48 8d 05 15 9d 23 00 	lea    rax,[rip+0x239d15]        # 245060 <page>
+    b34b:	48 83 c4 20          	add    rsp,0x20
+    b34f:	4c 8b 54 24 30       	mov    r10,QWORD PTR [rsp+0x30]
+    b354:	4c 8d 1d 25 9d 23 00 	lea    r11,[rip+0x239d25]        # 245080 <guard>
+    b35b:	48 8b 00             	mov    rax,QWORD PTR [rax]

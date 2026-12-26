@@ -1,0 +1,1 @@
+guarded tests=20901 SIMD=1 both outputs correct

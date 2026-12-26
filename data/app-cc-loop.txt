@@ -1,0 +1,67 @@
+ +0000  62 a1 55 48 f6 4c 0a 01          vpsadbw zmm17,zmm5,ZMMWORD PTR [rdx+r9*1+0x40]
+ +0008  43 0f b6 34 08                   movzx  esi,BYTE PTR [r8+r9*1]
+ +000d  43 0f b6 bc 08 80 00 00 00       movzx  edi,BYTE PTR [r8+r9*1+0x80]
+ +0016  62 a1 55 48 f6 04 0a             vpsadbw zmm16,zmm5,ZMMWORD PTR [rdx+r9*1]
+ +001d  62 a1 55 48 f6 54 0a 02          vpsadbw zmm18,zmm5,ZMMWORD PTR [rdx+r9*1+0x80]
+ +0025  62 a1 55 48 f6 74 0a 04          vpsadbw zmm22,zmm5,ZMMWORD PTR [rdx+r9*1+0x100]
+ +002d  62 a1 55 48 f6 64 0a 08          vpsadbw zmm20,zmm5,ZMMWORD PTR [rdx+r9*1+0x200]
+ +0035  62 a1 55 48 f6 6c 0a 09          vpsadbw zmm21,zmm5,ZMMWORD PTR [rdx+r9*1+0x240]
+ +003d  43 0f b6 9c 08 40 01 00 00       movzx  ebx,BYTE PTR [r8+r9*1+0x140]
+ +0046  62 a1 55 48 f6 5c 0a 07          vpsadbw zmm19,zmm5,ZMMWORD PTR [rdx+r9*1+0x1c0]
+ +004e  4c 01 d6                         add    rsi,r10
+ +0051  47 0f b6 54 08 40                movzx  r10d,BYTE PTR [r8+r9*1+0x40]
+ +0057  4c 01 d7                         add    rdi,r10
+ +005a  47 0f b6 94 08 c0 00 00 00       movzx  r10d,BYTE PTR [r8+r9*1+0xc0]
+ +0063  62 f1 f5 40 d4 d2                vpaddq zmm2,zmm17,zmm2
+ +0069  62 a1 55 48 f6 4c 0a 03          vpsadbw zmm17,zmm5,ZMMWORD PTR [rdx+r9*1+0xc0]
+ +0071  48 01 f7                         add    rdi,rsi
+ +0074  43 0f b6 b4 08 00 01 00 00       movzx  esi,BYTE PTR [r8+r9*1+0x100]
+ +007d  62 f1 fd 40 d4 c9                vpaddq zmm1,zmm16,zmm1
+ +0083  62 a1 dd 40 d4 c6                vpaddq zmm16,zmm20,zmm22
+ +0089  62 f1 ed 40 d4 db                vpaddq zmm3,zmm18,zmm3
+ +008f  62 a1 55 48 f6 54 0a 06          vpsadbw zmm18,zmm5,ZMMWORD PTR [rdx+r9*1+0x180]
+ +0097  62 a1 55 48 f6 64 0a 0a          vpsadbw zmm20,zmm5,ZMMWORD PTR [rdx+r9*1+0x280]
+ +009f  62 f1 fd 40 d4 c9                vpaddq zmm1,zmm16,zmm1
+ +00a5  4c 01 d6                         add    rsi,r10
+ +00a8  47 0f b6 94 08 80 01 00 00       movzx  r10d,BYTE PTR [r8+r9*1+0x180]
+ +00b1  48 01 f3                         add    rbx,rsi
+ +00b4  43 0f b6 b4 08 c0 01 00 00       movzx  esi,BYTE PTR [r8+r9*1+0x1c0]
+ +00bd  48 01 fb                         add    rbx,rdi
+ +00c0  43 0f b6 bc 08 00 02 00 00       movzx  edi,BYTE PTR [r8+r9*1+0x200]
+ +00c9  62 f1 f5 40 d4 e4                vpaddq zmm4,zmm17,zmm4
+ +00cf  62 a1 55 48 f6 4c 0a 05          vpsadbw zmm17,zmm5,ZMMWORD PTR [rdx+r9*1+0x140]
+ +00d7  4c 01 d6                         add    rsi,r10
+ +00da  47 0f b6 94 08 40 02 00 00       movzx  r10d,BYTE PTR [r8+r9*1+0x240]
+ +00e3  48 01 f7                         add    rdi,rsi
+ +00e6  43 0f b6 b4 08 80 02 00 00       movzx  esi,BYTE PTR [r8+r9*1+0x280]
+ +00ef  49 01 fa                         add    r10,rdi
+ +00f2  43 0f b6 bc 08 c0 02 00 00       movzx  edi,BYTE PTR [r8+r9*1+0x2c0]
+ +00fb  49 01 da                         add    r10,rbx
+ +00fe  48 01 f7                         add    rdi,rsi
+ +0101  43 0f b6 b4 08 00 03 00 00       movzx  esi,BYTE PTR [r8+r9*1+0x300]
+ +010a  62 a1 d5 40 d4 c1                vpaddq zmm16,zmm21,zmm17
+ +0110  62 a1 55 48 f6 4c 0a 0b          vpsadbw zmm17,zmm5,ZMMWORD PTR [rdx+r9*1+0x2c0]
+ +0118  62 f1 fd 40 d4 d2                vpaddq zmm2,zmm16,zmm2
+ +011e  62 a1 dd 40 d4 c2                vpaddq zmm16,zmm20,zmm18
+ +0124  62 a1 55 48 f6 54 0a 0c          vpsadbw zmm18,zmm5,ZMMWORD PTR [rdx+r9*1+0x300]
+ +012c  62 f1 fd 40 d4 db                vpaddq zmm3,zmm16,zmm3
+ +0132  48 01 fe                         add    rsi,rdi
+ +0135  43 0f b6 bc 08 40 03 00 00       movzx  edi,BYTE PTR [r8+r9*1+0x340]
+ +013e  48 01 f7                         add    rdi,rsi
+ +0141  43 0f b6 b4 08 80 03 00 00       movzx  esi,BYTE PTR [r8+r9*1+0x380]
+ +014a  62 a1 f5 40 d4 c3                vpaddq zmm16,zmm17,zmm19
+ +0150  62 a1 55 48 f6 4c 0a 0d          vpsadbw zmm17,zmm5,ZMMWORD PTR [rdx+r9*1+0x340]
+ +0158  62 f1 ed 40 d4 c9                vpaddq zmm1,zmm18,zmm1
+ +015e  62 a1 55 48 f6 54 0a 0e          vpsadbw zmm18,zmm5,ZMMWORD PTR [rdx+r9*1+0x380]
+ +0166  62 f1 fd 40 d4 e4                vpaddq zmm4,zmm16,zmm4
+ +016c  48 01 fe                         add    rsi,rdi
+ +016f  4c 01 d6                         add    rsi,r10
+ +0172  47 0f b6 94 08 c0 03 00 00       movzx  r10d,BYTE PTR [r8+r9*1+0x3c0]
+ +017b  49 01 f2                         add    r10,rsi
+ +017e  62 f1 f5 40 d4 d2                vpaddq zmm2,zmm17,zmm2
+ +0184  62 a1 55 48 f6 4c 0a 0f          vpsadbw zmm17,zmm5,ZMMWORD PTR [rdx+r9*1+0x3c0]
+ +018c  49 81 c1 00 04 00 00             add    r9,0x400
+ +0193  49 83 c3 fc                      add    r11,0xfffffffffffffffc
+ +0197  62 f1 ed 40 d4 db                vpaddq zmm3,zmm18,zmm3
+ +019d  62 f1 f5 40 d4 e4                vpaddq zmm4,zmm17,zmm4
+ +01a3  0f 85 57 fe ff ff                jne    0x140005af0

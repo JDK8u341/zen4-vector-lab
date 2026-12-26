@@ -1,0 +1,212 @@
+body
+ +0000 62 a1 55 48 f6 4c 0a 01                   vpsadbw zmm17,zmm5,ZMMWORD PTR [rdx+r9*1+0x40]
+ +0008 43 0f b6 34 08                            movzx  esi,BYTE PTR [r8+r9*1]
+ +000d 43 0f b6 bc 08 80 00 00 00                movzx  edi,BYTE PTR [r8+r9*1+0x80]
+ +0016 62 a1 55 48 f6 04 0a                      vpsadbw zmm16,zmm5,ZMMWORD PTR [rdx+r9*1]
+ +001d 62 a1 55 48 f6 54 0a 02                   vpsadbw zmm18,zmm5,ZMMWORD PTR [rdx+r9*1+0x80]
+ +0025 62 a1 55 48 f6 74 0a 04                   vpsadbw zmm22,zmm5,ZMMWORD PTR [rdx+r9*1+0x100]
+ +002d 62 a1 55 48 f6 64 0a 08                   vpsadbw zmm20,zmm5,ZMMWORD PTR [rdx+r9*1+0x200]
+ +0035 62 a1 55 48 f6 6c 0a 09                   vpsadbw zmm21,zmm5,ZMMWORD PTR [rdx+r9*1+0x240]
+ +003d 43 0f b6 9c 08 40 01 00 00                movzx  ebx,BYTE PTR [r8+r9*1+0x140]
+ +0046 62 a1 55 48 f6 5c 0a 07                   vpsadbw zmm19,zmm5,ZMMWORD PTR [rdx+r9*1+0x1c0]
+ +004e 4c 01 d6                                  add    rsi,r10
+ +0051 47 0f b6 54 08 40                         movzx  r10d,BYTE PTR [r8+r9*1+0x40]
+ +0057 4c 01 d7                                  add    rdi,r10
+ +005a 47 0f b6 94 08 c0 00 00 00                movzx  r10d,BYTE PTR [r8+r9*1+0xc0]
+ +0063 62 f1 f5 40 d4 d2                         vpaddq zmm2,zmm17,zmm2
+ +0069 62 a1 55 48 f6 4c 0a 03                   vpsadbw zmm17,zmm5,ZMMWORD PTR [rdx+r9*1+0xc0]
+ +0071 48 01 f7                                  add    rdi,rsi
+ +0074 43 0f b6 b4 08 00 01 00 00                movzx  esi,BYTE PTR [r8+r9*1+0x100]
+ +007d 62 f1 fd 40 d4 c9                         vpaddq zmm1,zmm16,zmm1
+ +0083 62 a1 dd 40 d4 c6                         vpaddq zmm16,zmm20,zmm22
+ +0089 62 f1 ed 40 d4 db                         vpaddq zmm3,zmm18,zmm3
+ +008f 62 a1 55 48 f6 54 0a 06                   vpsadbw zmm18,zmm5,ZMMWORD PTR [rdx+r9*1+0x180]
+ +0097 62 a1 55 48 f6 64 0a 0a                   vpsadbw zmm20,zmm5,ZMMWORD PTR [rdx+r9*1+0x280]
+ +009f 62 f1 fd 40 d4 c9                         vpaddq zmm1,zmm16,zmm1
+ +00a5 4c 01 d6                                  add    rsi,r10
+ +00a8 47 0f b6 94 08 80 01 00 00                movzx  r10d,BYTE PTR [r8+r9*1+0x180]
+ +00b1 48 01 f3                                  add    rbx,rsi
+ +00b4 43 0f b6 b4 08 c0 01 00 00                movzx  esi,BYTE PTR [r8+r9*1+0x1c0]
+ +00bd 48 01 fb                                  add    rbx,rdi
+ +00c0 43 0f b6 bc 08 00 02 00 00                movzx  edi,BYTE PTR [r8+r9*1+0x200]
+ +00c9 62 f1 f5 40 d4 e4                         vpaddq zmm4,zmm17,zmm4
+ +00cf 62 a1 55 48 f6 4c 0a 05                   vpsadbw zmm17,zmm5,ZMMWORD PTR [rdx+r9*1+0x140]
+ +00d7 4c 01 d6                                  add    rsi,r10
+ +00da 47 0f b6 94 08 40 02 00 00                movzx  r10d,BYTE PTR [r8+r9*1+0x240]
+ +00e3 48 01 f7                                  add    rdi,rsi
+ +00e6 43 0f b6 b4 08 80 02 00 00                movzx  esi,BYTE PTR [r8+r9*1+0x280]
+ +00ef 49 01 fa                                  add    r10,rdi
+ +00f2 43 0f b6 bc 08 c0 02 00 00                movzx  edi,BYTE PTR [r8+r9*1+0x2c0]
+ +00fb 49 01 da                                  add    r10,rbx
+ +00fe 48 01 f7                                  add    rdi,rsi
+ +0101 43 0f b6 b4 08 00 03 00 00                movzx  esi,BYTE PTR [r8+r9*1+0x300]
+ +010a 62 a1 d5 40 d4 c1                         vpaddq zmm16,zmm21,zmm17
+ +0110 62 a1 55 48 f6 4c 0a 0b                   vpsadbw zmm17,zmm5,ZMMWORD PTR [rdx+r9*1+0x2c0]
+ +0118 62 f1 fd 40 d4 d2                         vpaddq zmm2,zmm16,zmm2
+ +011e 62 a1 dd 40 d4 c2                         vpaddq zmm16,zmm20,zmm18
+ +0124 62 a1 55 48 f6 54 0a 0c                   vpsadbw zmm18,zmm5,ZMMWORD PTR [rdx+r9*1+0x300]
+ +012c 62 f1 fd 40 d4 db                         vpaddq zmm3,zmm16,zmm3
+ +0132 48 01 fe                                  add    rsi,rdi
+ +0135 43 0f b6 bc 08 40 03 00 00                movzx  edi,BYTE PTR [r8+r9*1+0x340]
+ +013e 48 01 f7                                  add    rdi,rsi
+ +0141 43 0f b6 b4 08 80 03 00 00                movzx  esi,BYTE PTR [r8+r9*1+0x380]
+ +014a 62 a1 f5 40 d4 c3                         vpaddq zmm16,zmm17,zmm19
+ +0150 62 a1 55 48 f6 4c 0a 0d                   vpsadbw zmm17,zmm5,ZMMWORD PTR [rdx+r9*1+0x340]
+ +0158 62 f1 ed 40 d4 c9                         vpaddq zmm1,zmm18,zmm1
+ +015e 62 a1 55 48 f6 54 0a 0e                   vpsadbw zmm18,zmm5,ZMMWORD PTR [rdx+r9*1+0x380]
+ +0166 62 f1 fd 40 d4 e4                         vpaddq zmm4,zmm16,zmm4
+ +016c 48 01 fe                                  add    rsi,rdi
+ +016f 4c 01 d6                                  add    rsi,r10
+ +0172 47 0f b6 94 08 c0 03 00 00                movzx  r10d,BYTE PTR [r8+r9*1+0x3c0]
+ +017b 49 01 f2                                  add    r10,rsi
+ +017e 62 f1 f5 40 d4 d2                         vpaddq zmm2,zmm17,zmm2
+ +0184 62 a1 55 48 f6 4c 0a 0f                   vpsadbw zmm17,zmm5,ZMMWORD PTR [rdx+r9*1+0x3c0]
+ +018c 49 81 c1 00 04 00 00                      add    r9,0x400
+ +0193 49 83 c3 fc                               add    r11,0xfffffffffffffffc
+ +0197 62 f1 ed 40 d4 db                         vpaddq zmm3,zmm18,zmm3
+ +019d 62 f1 f5 40 d4 e4                         vpaddq zmm4,zmm17,zmm4
+ +01a3 0f 85 57 fe ff ff                         jne    0x140007af0
+fuse256body
+ +0000 c4 21 7e 6f 0c 02                         vmovdqu ymm9,YMMWORD PTR [rdx+r8*1]
+ +0006 c4 21 7e 6f 54 02 40                      vmovdqu ymm10,YMMWORD PTR [rdx+r8*1+0x40]
+ +000d c4 21 7e 6f bc 02 00 01 00 00             vmovdqu ymm15,YMMWORD PTR [rdx+r8*1+0x100]
+ +0017 c4 21 7e 6f 9c 02 80 00 00 00             vmovdqu ymm11,YMMWORD PTR [rdx+r8*1+0x80]
+ +0021 c4 21 7e 6f a4 02 c0 00 00 00             vmovdqu ymm12,YMMWORD PTR [rdx+r8*1+0xc0]
+ +002b c4 21 45 f6 b4 02 e0 00 00 00             vpsadbw ymm14,ymm7,YMMWORD PTR [rdx+r8*1+0xe0]
+ +0035 c5 35 f6 ef                               vpsadbw ymm13,ymm9,ymm7
+ +0039 c4 41 35 db c8                            vpand  ymm9,ymm9,ymm8
+ +003e c5 85 f6 c7                               vpsadbw ymm0,ymm15,ymm7
+ +0042 c5 b5 d4 ed                               vpaddq ymm5,ymm9,ymm5
+ +0046 c4 41 2d db c8                            vpand  ymm9,ymm10,ymm8
+ +004b c5 b5 d4 f6                               vpaddq ymm6,ymm9,ymm6
+ +004f c5 25 f6 cf                               vpsadbw ymm9,ymm11,ymm7
+ +0053 c4 41 25 db d8                            vpand  ymm11,ymm11,ymm8
+ +0058 c5 95 d4 c9                               vpaddq ymm1,ymm13,ymm1
+ +005c c4 21 45 f6 6c 02 20                      vpsadbw ymm13,ymm7,YMMWORD PTR [rdx+r8*1+0x20]
+ +0063 c5 b5 d4 c0                               vpaddq ymm0,ymm9,ymm0
+ +0067 c5 fd d4 c1                               vpaddq ymm0,ymm0,ymm1
+ +006b c4 a1 45 f6 8c 02 20 01 00 00             vpsadbw ymm1,ymm7,YMMWORD PTR [rdx+r8*1+0x120]
+ +0075 c5 95 d4 d2                               vpaddq ymm2,ymm13,ymm2
+ +0079 c5 2d f6 ef                               vpsadbw ymm13,ymm10,ymm7
+ +007d c4 21 45 f6 94 02 a0 00 00 00             vpsadbw ymm10,ymm7,YMMWORD PTR [rdx+r8*1+0xa0]
+ +0087 c5 95 d4 db                               vpaddq ymm3,ymm13,ymm3
+ +008b c4 21 45 f6 6c 02 60                      vpsadbw ymm13,ymm7,YMMWORD PTR [rdx+r8*1+0x60]
+ +0092 c5 ad d4 c9                               vpaddq ymm1,ymm10,ymm1
+ +0096 c5 f5 d4 d2                               vpaddq ymm2,ymm1,ymm2
+ +009a c4 a1 7e 6f 8c 02 40 01 00 00             vmovdqu ymm1,YMMWORD PTR [rdx+r8*1+0x140]
+ +00a4 c5 95 d4 e4                               vpaddq ymm4,ymm13,ymm4
+ +00a8 c5 1d f6 ef                               vpsadbw ymm13,ymm12,ymm7
+ +00ac c4 41 1d db e0                            vpand  ymm12,ymm12,ymm8
+ +00b1 c5 75 f6 cf                               vpsadbw ymm9,ymm1,ymm7
+ +00b5 c5 bd db c9                               vpand  ymm1,ymm8,ymm1
+ +00b9 c5 9d d4 c9                               vpaddq ymm1,ymm12,ymm1
+ +00bd c5 f5 d4 f6                               vpaddq ymm6,ymm1,ymm6
+ +00c1 c4 41 35 d4 cd                            vpaddq ymm9,ymm9,ymm13
+ +00c6 c5 b5 d4 db                               vpaddq ymm3,ymm9,ymm3
+ +00ca c4 21 45 f6 8c 02 60 01 00 00             vpsadbw ymm9,ymm7,YMMWORD PTR [rdx+r8*1+0x160]
+ +00d4 c4 41 35 d4 ce                            vpaddq ymm9,ymm9,ymm14
+ +00d9 c5 b5 d4 e4                               vpaddq ymm4,ymm9,ymm4
+ +00dd c4 41 05 db c8                            vpand  ymm9,ymm15,ymm8
+ +00e2 c4 41 35 d4 cb                            vpaddq ymm9,ymm9,ymm11
+ +00e7 c4 21 45 f6 9c 02 e0 01 00 00             vpsadbw ymm11,ymm7,YMMWORD PTR [rdx+r8*1+0x1e0]
+ +00f1 c5 b5 d4 ed                               vpaddq ymm5,ymm9,ymm5
+ +00f5 c4 21 7e 6f 8c 02 80 01 00 00             vmovdqu ymm9,YMMWORD PTR [rdx+r8*1+0x180]
+ +00ff c5 b5 f6 cf                               vpsadbw ymm1,ymm9,ymm7
+ +0103 c4 41 35 db c8                            vpand  ymm9,ymm9,ymm8
+ +0108 c5 a5 d4 e4                               vpaddq ymm4,ymm11,ymm4
+ +010c c5 b5 d4 ed                               vpaddq ymm5,ymm9,ymm5
+ +0110 c5 f5 d4 c8                               vpaddq ymm1,ymm1,ymm0
+ +0114 c4 a1 45 f6 84 02 a0 01 00 00             vpsadbw ymm0,ymm7,YMMWORD PTR [rdx+r8*1+0x1a0]
+ +011e c5 fd d4 d2                               vpaddq ymm2,ymm0,ymm2
+ +0122 c4 a1 7e 6f 84 02 c0 01 00 00             vmovdqu ymm0,YMMWORD PTR [rdx+r8*1+0x1c0]
+ +012c 49 81 c0 00 02 00 00                      add    r8,0x200
+ +0133 49 83 c1 fc                               add    r9,0xfffffffffffffffc
+ +0137 c5 7d f6 d7                               vpsadbw ymm10,ymm0,ymm7
+ +013b c5 bd db c0                               vpand  ymm0,ymm8,ymm0
+ +013f c5 fd d4 f6                               vpaddq ymm6,ymm0,ymm6
+ +0143 c5 ad d4 db                               vpaddq ymm3,ymm10,ymm3
+ +0147 0f 85 b3 fe ff ff                         jne    0x140008330
+fuse512body
+ +0000 62 a1 fe 48 6f 5c 02 01                   vmovdqu64 zmm19,ZMMWORD PTR [rdx+r8*1+0x40]
+ +0008 62 a1 fe 48 6f 64 02 02                   vmovdqu64 zmm20,ZMMWORD PTR [rdx+r8*1+0x80]
+ +0010 62 a1 fe 48 6f 14 02                      vmovdqu64 zmm18,ZMMWORD PTR [rdx+r8*1]
+ +0017 62 a1 fe 48 6f 6c 02 03                   vmovdqu64 zmm21,ZMMWORD PTR [rdx+r8*1+0xc0]
+ +001f 62 21 fe 48 6f 54 02 07                   vmovdqu64 zmm26,ZMMWORD PTR [rdx+r8*1+0x1c0]
+ +0027 62 21 fe 48 6f 64 02 05                   vmovdqu64 zmm28,ZMMWORD PTR [rdx+r8*1+0x140]
+ +002f 62 21 fe 48 6f 6c 02 08                   vmovdqu64 zmm29,ZMMWORD PTR [rdx+r8*1+0x200]
+ +0037 62 a1 65 40 f6 f9                         vpsadbw zmm23,zmm19,zmm17
+ +003d 62 e1 e5 40 db de                         vpandq zmm19,zmm19,zmm6
+ +0043 62 21 5d 40 f6 c1                         vpsadbw zmm24,zmm20,zmm17
+ +0049 62 a1 6d 40 f6 f1                         vpsadbw zmm22,zmm18,zmm17
+ +004f 62 e1 ed 40 db d6                         vpandq zmm18,zmm18,zmm6
+ +0055 62 e1 dd 40 db e6                         vpandq zmm20,zmm20,zmm6
+ +005b 62 21 2d 40 f6 d9                         vpsadbw zmm27,zmm26,zmm17
+ +0061 62 a1 e5 40 d4 c0                         vpaddq zmm16,zmm19,zmm16
+ +0067 62 a1 fe 48 6f 5c 02 04                   vmovdqu64 zmm19,ZMMWORD PTR [rdx+r8*1+0x100]
+ +006f 62 f1 ed 40 d4 ed                         vpaddq zmm5,zmm18,zmm5
+ +0075 62 e1 d5 40 db d6                         vpandq zmm18,zmm21,zmm6
+ +007b 62 f1 c5 40 d4 d2                         vpaddq zmm2,zmm23,zmm2
+ +0081 62 a1 55 40 f6 f9                         vpsadbw zmm23,zmm21,zmm17
+ +0087 62 f1 bd 40 d4 db                         vpaddq zmm3,zmm24,zmm3
+ +008d 62 21 fe 48 6f 44 02 06                   vmovdqu64 zmm24,ZMMWORD PTR [rdx+r8*1+0x180]
+ +0095 62 f1 cd 40 d4 c9                         vpaddq zmm1,zmm22,zmm1
+ +009b 62 f1 c5 40 d4 e4                         vpaddq zmm4,zmm23,zmm4
+ +00a1 62 a1 1d 40 f6 f9                         vpsadbw zmm23,zmm28,zmm17
+ +00a7 62 a1 65 40 f6 e9                         vpsadbw zmm21,zmm19,zmm17
+ +00ad 62 e1 e5 40 db de                         vpandq zmm19,zmm19,zmm6
+ +00b3 62 a1 e5 40 d4 dc                         vpaddq zmm19,zmm19,zmm20
+ +00b9 62 e1 9d 40 db e6                         vpandq zmm20,zmm28,zmm6
+ +00bf 62 21 fe 48 6f 64 02 09                   vmovdqu64 zmm28,ZMMWORD PTR [rdx+r8*1+0x240]
+ +00c7 62 f1 e5 40 d4 ed                         vpaddq zmm5,zmm19,zmm5
+ +00cd 62 e1 ad 40 db de                         vpandq zmm19,zmm26,zmm6
+ +00d3 62 21 fe 48 6f 54 02 0a                   vmovdqu64 zmm26,ZMMWORD PTR [rdx+r8*1+0x280]
+ +00db 62 a1 dd 40 d4 d2                         vpaddq zmm18,zmm20,zmm18
+ +00e1 62 a1 15 40 f6 e1                         vpsadbw zmm20,zmm29,zmm17
+ +00e7 62 21 3d 40 f6 c9                         vpsadbw zmm25,zmm24,zmm17
+ +00ed 62 a1 ed 40 d4 c0                         vpaddq zmm16,zmm18,zmm16
+ +00f3 62 61 bd 40 db c6                         vpandq zmm24,zmm24,zmm6
+ +00f9 62 e1 95 40 db d6                         vpandq zmm18,zmm29,zmm6
+ +00ff 62 81 ed 40 d4 d0                         vpaddq zmm18,zmm18,zmm24
+ +0105 62 21 fe 48 6f 44 02 0e                   vmovdqu64 zmm24,ZMMWORD PTR [rdx+r8*1+0x380]
+ +010d 62 a1 dd 40 d4 e5                         vpaddq zmm20,zmm20,zmm21
+ +0113 62 f1 dd 40 d4 c9                         vpaddq zmm1,zmm20,zmm1
+ +0119 62 a1 1d 40 f6 e9                         vpsadbw zmm21,zmm28,zmm17
+ +011f 62 e1 9d 40 db e6                         vpandq zmm20,zmm28,zmm6
+ +0125 62 a1 2d 40 f6 f1                         vpsadbw zmm22,zmm26,zmm17
+ +012b 62 a1 dd 40 d4 db                         vpaddq zmm19,zmm20,zmm19
+ +0131 62 a1 d5 40 d4 ef                         vpaddq zmm21,zmm21,zmm23
+ +0137 62 81 cd 40 d4 f1                         vpaddq zmm22,zmm22,zmm25
+ +013d 62 21 fe 48 6f 4c 02 0b                   vmovdqu64 zmm25,ZMMWORD PTR [rdx+r8*1+0x2c0]
+ +0145 62 f1 d5 40 d4 d2                         vpaddq zmm2,zmm21,zmm2
+ +014b 62 e1 ad 40 db ee                         vpandq zmm21,zmm26,zmm6
+ +0151 62 21 fe 48 6f 54 02 0c                   vmovdqu64 zmm26,ZMMWORD PTR [rdx+r8*1+0x300]
+ +0159 62 a1 ed 40 d4 d5                         vpaddq zmm18,zmm18,zmm21
+ +015f 62 f1 cd 40 d4 db                         vpaddq zmm3,zmm22,zmm3
+ +0165 62 a1 3d 40 f6 e9                         vpsadbw zmm21,zmm24,zmm17
+ +016b 62 f1 ed 40 d4 ed                         vpaddq zmm5,zmm18,zmm5
+ +0171 62 f1 d5 40 d4 db                         vpaddq zmm3,zmm21,zmm3
+ +0177 62 a1 35 40 f6 f9                         vpsadbw zmm23,zmm25,zmm17
+ +017d 62 e1 b5 40 db d6                         vpandq zmm18,zmm25,zmm6
+ +0183 62 21 fe 48 6f 4c 02 0d                   vmovdqu64 zmm25,ZMMWORD PTR [rdx+r8*1+0x340]
+ +018b 62 a1 e5 40 d4 d2                         vpaddq zmm18,zmm19,zmm18
+ +0191 62 a1 2d 40 f6 d9                         vpsadbw zmm19,zmm26,zmm17
+ +0197 62 a1 ed 40 d4 c0                         vpaddq zmm16,zmm18,zmm16
+ +019d 62 e1 ad 40 db d6                         vpandq zmm18,zmm26,zmm6
+ +01a3 62 81 c5 40 d4 fb                         vpaddq zmm23,zmm23,zmm27
+ +01a9 62 f1 c5 40 d4 e4                         vpaddq zmm4,zmm23,zmm4
+ +01af 62 a1 fe 48 6f 7c 02 0f                   vmovdqu64 zmm23,ZMMWORD PTR [rdx+r8*1+0x3c0]
+ +01b7 62 f1 e5 40 d4 c9                         vpaddq zmm1,zmm19,zmm1
+ +01bd 49 81 c0 00 04 00 00                      add    r8,0x400
+ +01c4 49 83 c1 fc                               add    r9,0xfffffffffffffffc
+ +01c8 62 a1 35 40 f6 e1                         vpsadbw zmm20,zmm25,zmm17
+ +01ce 62 e1 b5 40 db de                         vpandq zmm19,zmm25,zmm6
+ +01d4 62 f1 dd 40 d4 d2                         vpaddq zmm2,zmm20,zmm2
+ +01da 62 e1 bd 40 db e6                         vpandq zmm20,zmm24,zmm6
+ +01e0 62 a1 45 40 f6 f1                         vpsadbw zmm22,zmm23,zmm17
+ +01e6 62 a1 ed 40 d4 d4                         vpaddq zmm18,zmm18,zmm20
+ +01ec 62 f1 ed 40 d4 ed                         vpaddq zmm5,zmm18,zmm5
+ +01f2 62 e1 c5 40 db d6                         vpandq zmm18,zmm23,zmm6
+ +01f8 62 a1 e5 40 d4 d2                         vpaddq zmm18,zmm19,zmm18
+ +01fe 62 a1 ed 40 d4 c0                         vpaddq zmm16,zmm18,zmm16
+ +0204 62 f1 cd 40 d4 e4                         vpaddq zmm4,zmm22,zmm4
+ +020a 0f 85 f0 fd ff ff                         jne    0x140008870

@@ -1,0 +1,19 @@
+ +0000  62 a1 7d 48 f6 44 12 01          vpsadbw zmm16,zmm0,ZMMWORD PTR [rdx+r10*1+0x40]
+ +0008  47 0f b6 1c 10                   movzx  r11d,BYTE PTR [r8+r10*1]
+ +000d  62 b1 7d 48 f6 2c 12             vpsadbw zmm5,zmm0,ZMMWORD PTR [rdx+r10*1]
+ +0014  62 a1 7d 48 f6 4c 12 02          vpsadbw zmm17,zmm0,ZMMWORD PTR [rdx+r10*1+0x80]
+ +001c  43 0f b6 b4 10 80 00 00 00       movzx  esi,BYTE PTR [r8+r10*1+0x80]
+ +0025  49 01 cb                         add    r11,rcx
+ +0028  43 0f b6 4c 10 40                movzx  ecx,BYTE PTR [r8+r10*1+0x40]
+ +002e  48 01 ce                         add    rsi,rcx
+ +0031  43 0f b6 8c 10 c0 00 00 00       movzx  ecx,BYTE PTR [r8+r10*1+0xc0]
+ +003a  62 f1 fd 40 d4 d2                vpaddq zmm2,zmm16,zmm2
+ +0040  62 a1 7d 48 f6 44 12 03          vpsadbw zmm16,zmm0,ZMMWORD PTR [rdx+r10*1+0xc0]
+ +0048  4c 01 de                         add    rsi,r11
+ +004b  62 f1 d5 48 d4 c9                vpaddq zmm1,zmm5,zmm1
+ +0051  62 f1 f5 40 d4 db                vpaddq zmm3,zmm17,zmm3
+ +0057  49 81 c2 00 01 00 00             add    r10,0x100
+ +005e  48 01 f1                         add    rcx,rsi
+ +0061  62 f1 fd 40 d4 e4                vpaddq zmm4,zmm16,zmm4
+ +0067  4d 39 ca                         cmp    r10,r9
+ +006a  72 94                            jb     0x140004120

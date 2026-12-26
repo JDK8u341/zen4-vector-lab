@@ -1,0 +1,1 @@
+guarded tests=20901 SIMD=0 direct shifted fused256 fused512 correct

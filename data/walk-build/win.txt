@@ -1,0 +1,484 @@
+backzbefore00
+ +000 4c 89 c0                             mov    rax,r8
+ +003 41 b9 ff 0f 00 00                    mov    r9d,0xfff
+ +009 66 66 2e 0f 1f 84 00 00 00 00 00     data16 cs nop WORD PTR [rax+rax*1+0x0]
+ +014 66 66 2e 0f 1f 84 00 00 00 00 00     data16 cs nop WORD PTR [rax+rax*1+0x0]
+ +01f 66 66 2e 0f 1f 84 00 00 00 00 00     data16 cs nop WORD PTR [rax+rax*1+0x0]
+ +02a 66 66 2e 0f 1f 84 00 00 00 00 00     data16 cs nop WORD PTR [rax+rax*1+0x0]
+ +035 66 66 2e 0f 1f 84 00 00 00 00 00     data16 cs nop WORD PTR [rax+rax*1+0x0]
+ +040 48 2d 00 01 00 00                    sub    rax,0x100
+ +046 49 89 d2                             mov    r10,rdx
+ +049 4c 85 c8                             test   rax,r9
+ +04c 4c 0f 44 d2                          cmove  r10,rdx
+ +050 44 0f b6 9c 02 c0 00 00 00           movzx  r11d,BYTE PTR [rdx+rax*1+0xc0]
+ +059 62 f1 fd 48 6f 44 01 03              vmovdqa64 zmm0,ZMMWORD PTR [rcx+rax*1+0xc0]
+ +061 44 0f b6 9c 02 80 00 00 00           movzx  r11d,BYTE PTR [rdx+rax*1+0x80]
+ +06a 62 f1 fd 48 6f 44 01 02              vmovdqa64 zmm0,ZMMWORD PTR [rcx+rax*1+0x80]
+ +072 44 0f b6 5c 02 40                    movzx  r11d,BYTE PTR [rdx+rax*1+0x40]
+ +078 62 f1 fd 48 6f 44 01 01              vmovdqa64 zmm0,ZMMWORD PTR [rcx+rax*1+0x40]
+ +080 44 0f b6 1c 02                       movzx  r11d,BYTE PTR [rdx+rax*1]
+ +085 62 f1 fd 48 6f 04 01                 vmovdqa64 zmm0,ZMMWORD PTR [rcx+rax*1]
+ +08c 48 85 c0                             test   rax,rax
+ +08f 75 af                                jne    140235040 <backzbefore00+0x40>
+ +091 c5 f8 77                             vzeroupper
+ +094 c3                                   ret
+backzbefore01
+ +000 4c 89 c0                             mov    rax,r8
+ +003 41 b9 ff 0f 00 00                    mov    r9d,0xfff
+ +009 66 66 2e 0f 1f 84 00 00 00 00 00     data16 cs nop WORD PTR [rax+rax*1+0x0]
+ +014 66 66 2e 0f 1f 84 00 00 00 00 00     data16 cs nop WORD PTR [rax+rax*1+0x0]
+ +01f 66 66 2e 0f 1f 84 00 00 00 00 00     data16 cs nop WORD PTR [rax+rax*1+0x0]
+ +02a 66 66 2e 0f 1f 84 00 00 00 00 00     data16 cs nop WORD PTR [rax+rax*1+0x0]
+ +035 66 66 2e 0f 1f 84 00 00 00 00 00     data16 cs nop WORD PTR [rax+rax*1+0x0]
+ +040 48 2d 00 01 00 00                    sub    rax,0x100
+ +046 49 89 d2                             mov    r10,rdx
+ +049 4c 85 c8                             test   rax,r9
+ +04c 4c 0f 44 d2                          cmove  r10,rdx
+ +050 45 0f b6 9c 02 c0 00 00 00           movzx  r11d,BYTE PTR [r10+rax*1+0xc0]
+ +059 62 f1 fd 48 6f 44 01 03              vmovdqa64 zmm0,ZMMWORD PTR [rcx+rax*1+0xc0]
+ +061 44 0f b6 9c 02 80 00 00 00           movzx  r11d,BYTE PTR [rdx+rax*1+0x80]
+ +06a 62 f1 fd 48 6f 44 01 02              vmovdqa64 zmm0,ZMMWORD PTR [rcx+rax*1+0x80]
+ +072 44 0f b6 5c 02 40                    movzx  r11d,BYTE PTR [rdx+rax*1+0x40]
+ +078 62 f1 fd 48 6f 44 01 01              vmovdqa64 zmm0,ZMMWORD PTR [rcx+rax*1+0x40]
+ +080 44 0f b6 1c 02                       movzx  r11d,BYTE PTR [rdx+rax*1]
+ +085 62 f1 fd 48 6f 04 01                 vmovdqa64 zmm0,ZMMWORD PTR [rcx+rax*1]
+ +08c 48 85 c0                             test   rax,rax
+ +08f 75 af                                jne    140236040 <backzbefore01+0x40>
+ +091 c5 f8 77                             vzeroupper
+ +094 c3                                   ret
+backzbefore20
+ +000 4c 89 c0                             mov    rax,r8
+ +003 41 b9 ff 0f 00 00                    mov    r9d,0xfff
+ +009 66 66 2e 0f 1f 84 00 00 00 00 00     data16 cs nop WORD PTR [rax+rax*1+0x0]
+ +014 66 66 2e 0f 1f 84 00 00 00 00 00     data16 cs nop WORD PTR [rax+rax*1+0x0]
+ +01f 66 66 2e 0f 1f 84 00 00 00 00 00     data16 cs nop WORD PTR [rax+rax*1+0x0]
+ +02a 66 66 2e 0f 1f 84 00 00 00 00 00     data16 cs nop WORD PTR [rax+rax*1+0x0]
+ +035 66 66 2e 0f 1f 84 00 00 00 00 00     data16 cs nop WORD PTR [rax+rax*1+0x0]
+ +040 48 2d 00 01 00 00                    sub    rax,0x100
+ +046 44 0f b6 9c 02 c0 00 00 00           movzx  r11d,BYTE PTR [rdx+rax*1+0xc0]
+ +04f 62 f1 fd 48 6f 44 01 03              vmovdqa64 zmm0,ZMMWORD PTR [rcx+rax*1+0xc0]
+ +057 44 0f b6 9c 02 80 00 00 00           movzx  r11d,BYTE PTR [rdx+rax*1+0x80]
+ +060 62 f1 fd 48 6f 44 01 02              vmovdqa64 zmm0,ZMMWORD PTR [rcx+rax*1+0x80]
+ +068 49 89 d2                             mov    r10,rdx
+ +06b 4c 85 c8                             test   rax,r9
+ +06e 4c 0f 44 d2                          cmove  r10,rdx
+ +072 44 0f b6 5c 02 40                    movzx  r11d,BYTE PTR [rdx+rax*1+0x40]
+ +078 62 f1 fd 48 6f 44 01 01              vmovdqa64 zmm0,ZMMWORD PTR [rcx+rax*1+0x40]
+ +080 44 0f b6 1c 02                       movzx  r11d,BYTE PTR [rdx+rax*1]
+ +085 62 f1 fd 48 6f 04 01                 vmovdqa64 zmm0,ZMMWORD PTR [rcx+rax*1]
+ +08c 48 85 c0                             test   rax,rax
+ +08f 75 af                                jne    140237040 <backzbefore20+0x40>
+ +091 c5 f8 77                             vzeroupper
+ +094 c3                                   ret
+backzbefore21
+ +000 4c 89 c0                             mov    rax,r8
+ +003 41 b9 ff 0f 00 00                    mov    r9d,0xfff
+ +009 66 66 2e 0f 1f 84 00 00 00 00 00     data16 cs nop WORD PTR [rax+rax*1+0x0]
+ +014 66 66 2e 0f 1f 84 00 00 00 00 00     data16 cs nop WORD PTR [rax+rax*1+0x0]
+ +01f 66 66 2e 0f 1f 84 00 00 00 00 00     data16 cs nop WORD PTR [rax+rax*1+0x0]
+ +02a 66 66 2e 0f 1f 84 00 00 00 00 00     data16 cs nop WORD PTR [rax+rax*1+0x0]
+ +035 66 66 2e 0f 1f 84 00 00 00 00 00     data16 cs nop WORD PTR [rax+rax*1+0x0]
+ +040 48 2d 00 01 00 00                    sub    rax,0x100
+ +046 44 0f b6 9c 02 c0 00 00 00           movzx  r11d,BYTE PTR [rdx+rax*1+0xc0]
+ +04f 62 f1 fd 48 6f 44 01 03              vmovdqa64 zmm0,ZMMWORD PTR [rcx+rax*1+0xc0]
+ +057 44 0f b6 9c 02 80 00 00 00           movzx  r11d,BYTE PTR [rdx+rax*1+0x80]
+ +060 62 f1 fd 48 6f 44 01 02              vmovdqa64 zmm0,ZMMWORD PTR [rcx+rax*1+0x80]
+ +068 49 89 d2                             mov    r10,rdx
+ +06b 4c 85 c8                             test   rax,r9
+ +06e 4c 0f 44 d2                          cmove  r10,rdx
+ +072 45 0f b6 5c 02 40                    movzx  r11d,BYTE PTR [r10+rax*1+0x40]
+ +078 62 f1 fd 48 6f 44 01 01              vmovdqa64 zmm0,ZMMWORD PTR [rcx+rax*1+0x40]
+ +080 44 0f b6 1c 02                       movzx  r11d,BYTE PTR [rdx+rax*1]
+ +085 62 f1 fd 48 6f 04 01                 vmovdqa64 zmm0,ZMMWORD PTR [rcx+rax*1]
+ +08c 48 85 c0                             test   rax,rax
+ +08f 75 af                                jne    140238040 <backzbefore21+0x40>
+ +091 c5 f8 77                             vzeroupper
+ +094 c3                                   ret
+backzafter00
+ +000 4c 89 c0                             mov    rax,r8
+ +003 41 b9 ff 0f 00 00                    mov    r9d,0xfff
+ +009 66 66 2e 0f 1f 84 00 00 00 00 00     data16 cs nop WORD PTR [rax+rax*1+0x0]
+ +014 66 66 2e 0f 1f 84 00 00 00 00 00     data16 cs nop WORD PTR [rax+rax*1+0x0]
+ +01f 66 66 2e 0f 1f 84 00 00 00 00 00     data16 cs nop WORD PTR [rax+rax*1+0x0]
+ +02a 66 66 2e 0f 1f 84 00 00 00 00 00     data16 cs nop WORD PTR [rax+rax*1+0x0]
+ +035 66 66 2e 0f 1f 84 00 00 00 00 00     data16 cs nop WORD PTR [rax+rax*1+0x0]
+ +040 48 2d 00 01 00 00                    sub    rax,0x100
+ +046 62 f1 fd 48 6f 44 01 03              vmovdqa64 zmm0,ZMMWORD PTR [rcx+rax*1+0xc0]
+ +04e 49 89 d2                             mov    r10,rdx
+ +051 4c 85 c8                             test   rax,r9
+ +054 4c 0f 44 d2                          cmove  r10,rdx
+ +058 44 0f b6 9c 02 c0 00 00 00           movzx  r11d,BYTE PTR [rdx+rax*1+0xc0]
+ +061 62 f1 fd 48 6f 44 01 02              vmovdqa64 zmm0,ZMMWORD PTR [rcx+rax*1+0x80]
+ +069 44 0f b6 9c 02 80 00 00 00           movzx  r11d,BYTE PTR [rdx+rax*1+0x80]
+ +072 62 f1 fd 48 6f 44 01 01              vmovdqa64 zmm0,ZMMWORD PTR [rcx+rax*1+0x40]
+ +07a 44 0f b6 5c 02 40                    movzx  r11d,BYTE PTR [rdx+rax*1+0x40]
+ +080 62 f1 fd 48 6f 04 01                 vmovdqa64 zmm0,ZMMWORD PTR [rcx+rax*1]
+ +087 44 0f b6 1c 02                       movzx  r11d,BYTE PTR [rdx+rax*1]
+ +08c 48 85 c0                             test   rax,rax
+ +08f 75 af                                jne    140239040 <backzafter00+0x40>
+ +091 c5 f8 77                             vzeroupper
+ +094 c3                                   ret
+backzafter01
+ +000 4c 89 c0                             mov    rax,r8
+ +003 41 b9 ff 0f 00 00                    mov    r9d,0xfff
+ +009 66 66 2e 0f 1f 84 00 00 00 00 00     data16 cs nop WORD PTR [rax+rax*1+0x0]
+ +014 66 66 2e 0f 1f 84 00 00 00 00 00     data16 cs nop WORD PTR [rax+rax*1+0x0]
+ +01f 66 66 2e 0f 1f 84 00 00 00 00 00     data16 cs nop WORD PTR [rax+rax*1+0x0]
+ +02a 66 66 2e 0f 1f 84 00 00 00 00 00     data16 cs nop WORD PTR [rax+rax*1+0x0]
+ +035 66 66 2e 0f 1f 84 00 00 00 00 00     data16 cs nop WORD PTR [rax+rax*1+0x0]
+ +040 48 2d 00 01 00 00                    sub    rax,0x100
+ +046 62 f1 fd 48 6f 44 01 03              vmovdqa64 zmm0,ZMMWORD PTR [rcx+rax*1+0xc0]
+ +04e 49 89 d2                             mov    r10,rdx
+ +051 4c 85 c8                             test   rax,r9
+ +054 4c 0f 44 d2                          cmove  r10,rdx
+ +058 45 0f b6 9c 02 c0 00 00 00           movzx  r11d,BYTE PTR [r10+rax*1+0xc0]
+ +061 62 f1 fd 48 6f 44 01 02              vmovdqa64 zmm0,ZMMWORD PTR [rcx+rax*1+0x80]
+ +069 44 0f b6 9c 02 80 00 00 00           movzx  r11d,BYTE PTR [rdx+rax*1+0x80]
+ +072 62 f1 fd 48 6f 44 01 01              vmovdqa64 zmm0,ZMMWORD PTR [rcx+rax*1+0x40]
+ +07a 44 0f b6 5c 02 40                    movzx  r11d,BYTE PTR [rdx+rax*1+0x40]
+ +080 62 f1 fd 48 6f 04 01                 vmovdqa64 zmm0,ZMMWORD PTR [rcx+rax*1]
+ +087 44 0f b6 1c 02                       movzx  r11d,BYTE PTR [rdx+rax*1]
+ +08c 48 85 c0                             test   rax,rax
+ +08f 75 af                                jne    14023a040 <backzafter01+0x40>
+ +091 c5 f8 77                             vzeroupper
+ +094 c3                                   ret
+backzafter20
+ +000 4c 89 c0                             mov    rax,r8
+ +003 41 b9 ff 0f 00 00                    mov    r9d,0xfff
+ +009 66 66 2e 0f 1f 84 00 00 00 00 00     data16 cs nop WORD PTR [rax+rax*1+0x0]
+ +014 66 66 2e 0f 1f 84 00 00 00 00 00     data16 cs nop WORD PTR [rax+rax*1+0x0]
+ +01f 66 66 2e 0f 1f 84 00 00 00 00 00     data16 cs nop WORD PTR [rax+rax*1+0x0]
+ +02a 66 66 2e 0f 1f 84 00 00 00 00 00     data16 cs nop WORD PTR [rax+rax*1+0x0]
+ +035 66 66 2e 0f 1f 84 00 00 00 00 00     data16 cs nop WORD PTR [rax+rax*1+0x0]
+ +040 48 2d 00 01 00 00                    sub    rax,0x100
+ +046 62 f1 fd 48 6f 44 01 03              vmovdqa64 zmm0,ZMMWORD PTR [rcx+rax*1+0xc0]
+ +04e 44 0f b6 9c 02 c0 00 00 00           movzx  r11d,BYTE PTR [rdx+rax*1+0xc0]
+ +057 62 f1 fd 48 6f 44 01 02              vmovdqa64 zmm0,ZMMWORD PTR [rcx+rax*1+0x80]
+ +05f 44 0f b6 9c 02 80 00 00 00           movzx  r11d,BYTE PTR [rdx+rax*1+0x80]
+ +068 62 f1 fd 48 6f 44 01 01              vmovdqa64 zmm0,ZMMWORD PTR [rcx+rax*1+0x40]
+ +070 49 89 d2                             mov    r10,rdx
+ +073 4c 85 c8                             test   rax,r9
+ +076 4c 0f 44 d2                          cmove  r10,rdx
+ +07a 44 0f b6 5c 02 40                    movzx  r11d,BYTE PTR [rdx+rax*1+0x40]
+ +080 62 f1 fd 48 6f 04 01                 vmovdqa64 zmm0,ZMMWORD PTR [rcx+rax*1]
+ +087 44 0f b6 1c 02                       movzx  r11d,BYTE PTR [rdx+rax*1]
+ +08c 48 85 c0                             test   rax,rax
+ +08f 75 af                                jne    14023b040 <backzafter20+0x40>
+ +091 c5 f8 77                             vzeroupper
+ +094 c3                                   ret
+backzafter21
+ +000 4c 89 c0                             mov    rax,r8
+ +003 41 b9 ff 0f 00 00                    mov    r9d,0xfff
+ +009 66 66 2e 0f 1f 84 00 00 00 00 00     data16 cs nop WORD PTR [rax+rax*1+0x0]
+ +014 66 66 2e 0f 1f 84 00 00 00 00 00     data16 cs nop WORD PTR [rax+rax*1+0x0]
+ +01f 66 66 2e 0f 1f 84 00 00 00 00 00     data16 cs nop WORD PTR [rax+rax*1+0x0]
+ +02a 66 66 2e 0f 1f 84 00 00 00 00 00     data16 cs nop WORD PTR [rax+rax*1+0x0]
+ +035 66 66 2e 0f 1f 84 00 00 00 00 00     data16 cs nop WORD PTR [rax+rax*1+0x0]
+ +040 48 2d 00 01 00 00                    sub    rax,0x100
+ +046 62 f1 fd 48 6f 44 01 03              vmovdqa64 zmm0,ZMMWORD PTR [rcx+rax*1+0xc0]
+ +04e 44 0f b6 9c 02 c0 00 00 00           movzx  r11d,BYTE PTR [rdx+rax*1+0xc0]
+ +057 62 f1 fd 48 6f 44 01 02              vmovdqa64 zmm0,ZMMWORD PTR [rcx+rax*1+0x80]
+ +05f 44 0f b6 9c 02 80 00 00 00           movzx  r11d,BYTE PTR [rdx+rax*1+0x80]
+ +068 62 f1 fd 48 6f 44 01 01              vmovdqa64 zmm0,ZMMWORD PTR [rcx+rax*1+0x40]
+ +070 49 89 d2                             mov    r10,rdx
+ +073 4c 85 c8                             test   rax,r9
+ +076 4c 0f 44 d2                          cmove  r10,rdx
+ +07a 45 0f b6 5c 02 40                    movzx  r11d,BYTE PTR [r10+rax*1+0x40]
+ +080 62 f1 fd 48 6f 04 01                 vmovdqa64 zmm0,ZMMWORD PTR [rcx+rax*1]
+ +087 44 0f b6 1c 02                       movzx  r11d,BYTE PTR [rdx+rax*1]
+ +08c 48 85 c0                             test   rax,rax
+ +08f 75 af                                jne    14023c040 <backzafter21+0x40>
+ +091 c5 f8 77                             vzeroupper
+ +094 c3                                   ret
+backbbefore00
+ +000 4c 89 c0                             mov    rax,r8
+ +003 41 b9 ff 0f 00 00                    mov    r9d,0xfff
+ +009 66 66 2e 0f 1f 84 00 00 00 00 00     data16 cs nop WORD PTR [rax+rax*1+0x0]
+ +014 66 66 2e 0f 1f 84 00 00 00 00 00     data16 cs nop WORD PTR [rax+rax*1+0x0]
+ +01f 66 66 2e 0f 1f 84 00 00 00 00 00     data16 cs nop WORD PTR [rax+rax*1+0x0]
+ +02a 66 66 2e 0f 1f 84 00 00 00 00 00     data16 cs nop WORD PTR [rax+rax*1+0x0]
+ +035 66 66 2e 0f 1f 84 00 00 00 00 00     data16 cs nop WORD PTR [rax+rax*1+0x0]
+ +040 48 2d 00 01 00 00                    sub    rax,0x100
+ +046 49 89 d2                             mov    r10,rdx
+ +049 4c 85 c8                             test   rax,r9
+ +04c 4c 0f 44 d2                          cmove  r10,rdx
+ +050 44 0f b6 9c 02 c0 00 00 00           movzx  r11d,BYTE PTR [rdx+rax*1+0xc0]
+ +059 44 0f b6 9c 01 c0 00 00 00           movzx  r11d,BYTE PTR [rcx+rax*1+0xc0]
+ +062 44 0f b6 9c 02 80 00 00 00           movzx  r11d,BYTE PTR [rdx+rax*1+0x80]
+ +06b 44 0f b6 9c 01 80 00 00 00           movzx  r11d,BYTE PTR [rcx+rax*1+0x80]
+ +074 44 0f b6 5c 02 40                    movzx  r11d,BYTE PTR [rdx+rax*1+0x40]
+ +07a 44 0f b6 5c 01 40                    movzx  r11d,BYTE PTR [rcx+rax*1+0x40]
+ +080 44 0f b6 1c 02                       movzx  r11d,BYTE PTR [rdx+rax*1]
+ +085 44 0f b6 1c 01                       movzx  r11d,BYTE PTR [rcx+rax*1]
+ +08a 48 85 c0                             test   rax,rax
+ +08d 75 b1                                jne    14023d040 <backbbefore00+0x40>
+ +08f c5 f8 77                             vzeroupper
+ +092 c3                                   ret
+backbbefore01
+ +000 4c 89 c0                             mov    rax,r8
+ +003 41 b9 ff 0f 00 00                    mov    r9d,0xfff
+ +009 66 66 2e 0f 1f 84 00 00 00 00 00     data16 cs nop WORD PTR [rax+rax*1+0x0]
+ +014 66 66 2e 0f 1f 84 00 00 00 00 00     data16 cs nop WORD PTR [rax+rax*1+0x0]
+ +01f 66 66 2e 0f 1f 84 00 00 00 00 00     data16 cs nop WORD PTR [rax+rax*1+0x0]
+ +02a 66 66 2e 0f 1f 84 00 00 00 00 00     data16 cs nop WORD PTR [rax+rax*1+0x0]
+ +035 66 66 2e 0f 1f 84 00 00 00 00 00     data16 cs nop WORD PTR [rax+rax*1+0x0]
+ +040 48 2d 00 01 00 00                    sub    rax,0x100
+ +046 49 89 d2                             mov    r10,rdx
+ +049 4c 85 c8                             test   rax,r9
+ +04c 4c 0f 44 d2                          cmove  r10,rdx
+ +050 45 0f b6 9c 02 c0 00 00 00           movzx  r11d,BYTE PTR [r10+rax*1+0xc0]
+ +059 44 0f b6 9c 01 c0 00 00 00           movzx  r11d,BYTE PTR [rcx+rax*1+0xc0]
+ +062 44 0f b6 9c 02 80 00 00 00           movzx  r11d,BYTE PTR [rdx+rax*1+0x80]
+ +06b 44 0f b6 9c 01 80 00 00 00           movzx  r11d,BYTE PTR [rcx+rax*1+0x80]
+ +074 44 0f b6 5c 02 40                    movzx  r11d,BYTE PTR [rdx+rax*1+0x40]
+ +07a 44 0f b6 5c 01 40                    movzx  r11d,BYTE PTR [rcx+rax*1+0x40]
+ +080 44 0f b6 1c 02                       movzx  r11d,BYTE PTR [rdx+rax*1]
+ +085 44 0f b6 1c 01                       movzx  r11d,BYTE PTR [rcx+rax*1]
+ +08a 48 85 c0                             test   rax,rax
+ +08d 75 b1                                jne    14023e040 <backbbefore01+0x40>
+ +08f c5 f8 77                             vzeroupper
+ +092 c3                                   ret
+backbbefore20
+ +000 4c 89 c0                             mov    rax,r8
+ +003 41 b9 ff 0f 00 00                    mov    r9d,0xfff
+ +009 66 66 2e 0f 1f 84 00 00 00 00 00     data16 cs nop WORD PTR [rax+rax*1+0x0]
+ +014 66 66 2e 0f 1f 84 00 00 00 00 00     data16 cs nop WORD PTR [rax+rax*1+0x0]
+ +01f 66 66 2e 0f 1f 84 00 00 00 00 00     data16 cs nop WORD PTR [rax+rax*1+0x0]
+ +02a 66 66 2e 0f 1f 84 00 00 00 00 00     data16 cs nop WORD PTR [rax+rax*1+0x0]
+ +035 66 66 2e 0f 1f 84 00 00 00 00 00     data16 cs nop WORD PTR [rax+rax*1+0x0]
+ +040 48 2d 00 01 00 00                    sub    rax,0x100
+ +046 44 0f b6 9c 02 c0 00 00 00           movzx  r11d,BYTE PTR [rdx+rax*1+0xc0]
+ +04f 44 0f b6 9c 01 c0 00 00 00           movzx  r11d,BYTE PTR [rcx+rax*1+0xc0]
+ +058 44 0f b6 9c 02 80 00 00 00           movzx  r11d,BYTE PTR [rdx+rax*1+0x80]
+ +061 44 0f b6 9c 01 80 00 00 00           movzx  r11d,BYTE PTR [rcx+rax*1+0x80]
+ +06a 49 89 d2                             mov    r10,rdx
+ +06d 4c 85 c8                             test   rax,r9
+ +070 4c 0f 44 d2                          cmove  r10,rdx
+ +074 44 0f b6 5c 02 40                    movzx  r11d,BYTE PTR [rdx+rax*1+0x40]
+ +07a 44 0f b6 5c 01 40                    movzx  r11d,BYTE PTR [rcx+rax*1+0x40]
+ +080 44 0f b6 1c 02                       movzx  r11d,BYTE PTR [rdx+rax*1]
+ +085 44 0f b6 1c 01                       movzx  r11d,BYTE PTR [rcx+rax*1]
+ +08a 48 85 c0                             test   rax,rax
+ +08d 75 b1                                jne    14023f040 <backbbefore20+0x40>
+ +08f c5 f8 77                             vzeroupper
+ +092 c3                                   ret
+backbbefore21
+ +000 4c 89 c0                             mov    rax,r8
+ +003 41 b9 ff 0f 00 00                    mov    r9d,0xfff
+ +009 66 66 2e 0f 1f 84 00 00 00 00 00     data16 cs nop WORD PTR [rax+rax*1+0x0]
+ +014 66 66 2e 0f 1f 84 00 00 00 00 00     data16 cs nop WORD PTR [rax+rax*1+0x0]
+ +01f 66 66 2e 0f 1f 84 00 00 00 00 00     data16 cs nop WORD PTR [rax+rax*1+0x0]
+ +02a 66 66 2e 0f 1f 84 00 00 00 00 00     data16 cs nop WORD PTR [rax+rax*1+0x0]
+ +035 66 66 2e 0f 1f 84 00 00 00 00 00     data16 cs nop WORD PTR [rax+rax*1+0x0]
+ +040 48 2d 00 01 00 00                    sub    rax,0x100
+ +046 44 0f b6 9c 02 c0 00 00 00           movzx  r11d,BYTE PTR [rdx+rax*1+0xc0]
+ +04f 44 0f b6 9c 01 c0 00 00 00           movzx  r11d,BYTE PTR [rcx+rax*1+0xc0]
+ +058 44 0f b6 9c 02 80 00 00 00           movzx  r11d,BYTE PTR [rdx+rax*1+0x80]
+ +061 44 0f b6 9c 01 80 00 00 00           movzx  r11d,BYTE PTR [rcx+rax*1+0x80]
+ +06a 49 89 d2                             mov    r10,rdx
+ +06d 4c 85 c8                             test   rax,r9
+ +070 4c 0f 44 d2                          cmove  r10,rdx
+ +074 45 0f b6 5c 02 40                    movzx  r11d,BYTE PTR [r10+rax*1+0x40]
+ +07a 44 0f b6 5c 01 40                    movzx  r11d,BYTE PTR [rcx+rax*1+0x40]
+ +080 44 0f b6 1c 02                       movzx  r11d,BYTE PTR [rdx+rax*1]
+ +085 44 0f b6 1c 01                       movzx  r11d,BYTE PTR [rcx+rax*1]
+ +08a 48 85 c0                             test   rax,rax
+ +08d 75 b1                                jne    140240040 <backbbefore21+0x40>
+ +08f c5 f8 77                             vzeroupper
+ +092 c3                                   ret
+backbafter00
+ +000 4c 89 c0                             mov    rax,r8
+ +003 41 b9 ff 0f 00 00                    mov    r9d,0xfff
+ +009 66 66 2e 0f 1f 84 00 00 00 00 00     data16 cs nop WORD PTR [rax+rax*1+0x0]
+ +014 66 66 2e 0f 1f 84 00 00 00 00 00     data16 cs nop WORD PTR [rax+rax*1+0x0]
+ +01f 66 66 2e 0f 1f 84 00 00 00 00 00     data16 cs nop WORD PTR [rax+rax*1+0x0]
+ +02a 66 66 2e 0f 1f 84 00 00 00 00 00     data16 cs nop WORD PTR [rax+rax*1+0x0]
+ +035 66 66 2e 0f 1f 84 00 00 00 00 00     data16 cs nop WORD PTR [rax+rax*1+0x0]
+ +040 48 2d 00 01 00 00                    sub    rax,0x100
+ +046 44 0f b6 9c 01 c0 00 00 00           movzx  r11d,BYTE PTR [rcx+rax*1+0xc0]
+ +04f 49 89 d2                             mov    r10,rdx
+ +052 4c 85 c8                             test   rax,r9
+ +055 4c 0f 44 d2                          cmove  r10,rdx
+ +059 44 0f b6 9c 02 c0 00 00 00           movzx  r11d,BYTE PTR [rdx+rax*1+0xc0]
+ +062 44 0f b6 9c 01 80 00 00 00           movzx  r11d,BYTE PTR [rcx+rax*1+0x80]
+ +06b 44 0f b6 9c 02 80 00 00 00           movzx  r11d,BYTE PTR [rdx+rax*1+0x80]
+ +074 44 0f b6 5c 01 40                    movzx  r11d,BYTE PTR [rcx+rax*1+0x40]
+ +07a 44 0f b6 5c 02 40                    movzx  r11d,BYTE PTR [rdx+rax*1+0x40]
+ +080 44 0f b6 1c 01                       movzx  r11d,BYTE PTR [rcx+rax*1]
+ +085 44 0f b6 1c 02                       movzx  r11d,BYTE PTR [rdx+rax*1]
+ +08a 48 85 c0                             test   rax,rax
+ +08d 75 b1                                jne    140241040 <backbafter00+0x40>
+ +08f c5 f8 77                             vzeroupper
+ +092 c3                                   ret
+backbafter01
+ +000 4c 89 c0                             mov    rax,r8
+ +003 41 b9 ff 0f 00 00                    mov    r9d,0xfff
+ +009 66 66 2e 0f 1f 84 00 00 00 00 00     data16 cs nop WORD PTR [rax+rax*1+0x0]
+ +014 66 66 2e 0f 1f 84 00 00 00 00 00     data16 cs nop WORD PTR [rax+rax*1+0x0]
+ +01f 66 66 2e 0f 1f 84 00 00 00 00 00     data16 cs nop WORD PTR [rax+rax*1+0x0]
+ +02a 66 66 2e 0f 1f 84 00 00 00 00 00     data16 cs nop WORD PTR [rax+rax*1+0x0]
+ +035 66 66 2e 0f 1f 84 00 00 00 00 00     data16 cs nop WORD PTR [rax+rax*1+0x0]
+ +040 48 2d 00 01 00 00                    sub    rax,0x100
+ +046 44 0f b6 9c 01 c0 00 00 00           movzx  r11d,BYTE PTR [rcx+rax*1+0xc0]
+ +04f 49 89 d2                             mov    r10,rdx
+ +052 4c 85 c8                             test   rax,r9
+ +055 4c 0f 44 d2                          cmove  r10,rdx
+ +059 45 0f b6 9c 02 c0 00 00 00           movzx  r11d,BYTE PTR [r10+rax*1+0xc0]
+ +062 44 0f b6 9c 01 80 00 00 00           movzx  r11d,BYTE PTR [rcx+rax*1+0x80]
+ +06b 44 0f b6 9c 02 80 00 00 00           movzx  r11d,BYTE PTR [rdx+rax*1+0x80]
+ +074 44 0f b6 5c 01 40                    movzx  r11d,BYTE PTR [rcx+rax*1+0x40]
+ +07a 44 0f b6 5c 02 40                    movzx  r11d,BYTE PTR [rdx+rax*1+0x40]
+ +080 44 0f b6 1c 01                       movzx  r11d,BYTE PTR [rcx+rax*1]
+ +085 44 0f b6 1c 02                       movzx  r11d,BYTE PTR [rdx+rax*1]
+ +08a 48 85 c0                             test   rax,rax
+ +08d 75 b1                                jne    140242040 <backbafter01+0x40>
+ +08f c5 f8 77                             vzeroupper
+ +092 c3                                   ret
+backbafter20
+ +000 4c 89 c0                             mov    rax,r8
+ +003 41 b9 ff 0f 00 00                    mov    r9d,0xfff
+ +009 66 66 2e 0f 1f 84 00 00 00 00 00     data16 cs nop WORD PTR [rax+rax*1+0x0]
+ +014 66 66 2e 0f 1f 84 00 00 00 00 00     data16 cs nop WORD PTR [rax+rax*1+0x0]
+ +01f 66 66 2e 0f 1f 84 00 00 00 00 00     data16 cs nop WORD PTR [rax+rax*1+0x0]
+ +02a 66 66 2e 0f 1f 84 00 00 00 00 00     data16 cs nop WORD PTR [rax+rax*1+0x0]
+ +035 66 66 2e 0f 1f 84 00 00 00 00 00     data16 cs nop WORD PTR [rax+rax*1+0x0]
+ +040 48 2d 00 01 00 00                    sub    rax,0x100
+ +046 44 0f b6 9c 01 c0 00 00 00           movzx  r11d,BYTE PTR [rcx+rax*1+0xc0]
+ +04f 44 0f b6 9c 02 c0 00 00 00           movzx  r11d,BYTE PTR [rdx+rax*1+0xc0]
+ +058 44 0f b6 9c 01 80 00 00 00           movzx  r11d,BYTE PTR [rcx+rax*1+0x80]
+ +061 44 0f b6 9c 02 80 00 00 00           movzx  r11d,BYTE PTR [rdx+rax*1+0x80]
+ +06a 44 0f b6 5c 01 40                    movzx  r11d,BYTE PTR [rcx+rax*1+0x40]
+ +070 49 89 d2                             mov    r10,rdx
+ +073 4c 85 c8                             test   rax,r9
+ +076 4c 0f 44 d2                          cmove  r10,rdx
+ +07a 44 0f b6 5c 02 40                    movzx  r11d,BYTE PTR [rdx+rax*1+0x40]
+ +080 44 0f b6 1c 01                       movzx  r11d,BYTE PTR [rcx+rax*1]
+ +085 44 0f b6 1c 02                       movzx  r11d,BYTE PTR [rdx+rax*1]
+ +08a 48 85 c0                             test   rax,rax
+ +08d 75 b1                                jne    140243040 <backbafter20+0x40>
+ +08f c5 f8 77                             vzeroupper
+ +092 c3                                   ret
+backbafter21
+ +000 4c 89 c0                             mov    rax,r8
+ +003 41 b9 ff 0f 00 00                    mov    r9d,0xfff
+ +009 66 66 2e 0f 1f 84 00 00 00 00 00     data16 cs nop WORD PTR [rax+rax*1+0x0]
+ +014 66 66 2e 0f 1f 84 00 00 00 00 00     data16 cs nop WORD PTR [rax+rax*1+0x0]
+ +01f 66 66 2e 0f 1f 84 00 00 00 00 00     data16 cs nop WORD PTR [rax+rax*1+0x0]
+ +02a 66 66 2e 0f 1f 84 00 00 00 00 00     data16 cs nop WORD PTR [rax+rax*1+0x0]
+ +035 66 66 2e 0f 1f 84 00 00 00 00 00     data16 cs nop WORD PTR [rax+rax*1+0x0]
+ +040 48 2d 00 01 00 00                    sub    rax,0x100
+ +046 44 0f b6 9c 01 c0 00 00 00           movzx  r11d,BYTE PTR [rcx+rax*1+0xc0]
+ +04f 44 0f b6 9c 02 c0 00 00 00           movzx  r11d,BYTE PTR [rdx+rax*1+0xc0]
+ +058 44 0f b6 9c 01 80 00 00 00           movzx  r11d,BYTE PTR [rcx+rax*1+0x80]
+ +061 44 0f b6 9c 02 80 00 00 00           movzx  r11d,BYTE PTR [rdx+rax*1+0x80]
+ +06a 44 0f b6 5c 01 40                    movzx  r11d,BYTE PTR [rcx+rax*1+0x40]
+ +070 49 89 d2                             mov    r10,rdx
+ +073 4c 85 c8                             test   rax,r9
+ +076 4c 0f 44 d2                          cmove  r10,rdx
+ +07a 45 0f b6 5c 02 40                    movzx  r11d,BYTE PTR [r10+rax*1+0x40]
+ +080 44 0f b6 1c 01                       movzx  r11d,BYTE PTR [rcx+rax*1]
+ +085 44 0f b6 1c 02                       movzx  r11d,BYTE PTR [rdx+rax*1]
+ +08a 48 85 c0                             test   rax,rax
+ +08d 75 b1                                jne    140244040 <backbafter21+0x40>
+ +08f c5 f8 77                             vzeroupper
+ +092 c3                                   ret
+edgebbefore00
+ +000 31 c0                                xor    eax,eax
+ +002 41 b9 ff 0f 00 00                    mov    r9d,0xfff
+ +008 90                                   nop
+ +009 66 66 2e 0f 1f 84 00 00 00 00 00     data16 cs nop WORD PTR [rax+rax*1+0x0]
+ +014 66 66 2e 0f 1f 84 00 00 00 00 00     data16 cs nop WORD PTR [rax+rax*1+0x0]
+ +01f 66 66 2e 0f 1f 84 00 00 00 00 00     data16 cs nop WORD PTR [rax+rax*1+0x0]
+ +02a 66 66 2e 0f 1f 84 00 00 00 00 00     data16 cs nop WORD PTR [rax+rax*1+0x0]
+ +035 66 66 2e 0f 1f 84 00 00 00 00 00     data16 cs nop WORD PTR [rax+rax*1+0x0]
+ +040 49 89 d2                             mov    r10,rdx
+ +043 4c 85 c8                             test   rax,r9
+ +046 4c 0f 44 d2                          cmove  r10,rdx
+ +04a 44 0f b6 1c 02                       movzx  r11d,BYTE PTR [rdx+rax*1]
+ +04f 44 0f b6 1c 01                       movzx  r11d,BYTE PTR [rcx+rax*1]
+ +054 44 0f b6 5c 02 40                    movzx  r11d,BYTE PTR [rdx+rax*1+0x40]
+ +05a 44 0f b6 5c 01 40                    movzx  r11d,BYTE PTR [rcx+rax*1+0x40]
+ +060 44 0f b6 9c 02 80 00 00 00           movzx  r11d,BYTE PTR [rdx+rax*1+0x80]
+ +069 44 0f b6 9c 01 80 00 00 00           movzx  r11d,BYTE PTR [rcx+rax*1+0x80]
+ +072 44 0f b6 9c 02 c0 00 00 00           movzx  r11d,BYTE PTR [rdx+rax*1+0xc0]
+ +07b 44 0f b6 9c 01 c0 00 00 00           movzx  r11d,BYTE PTR [rcx+rax*1+0xc0]
+ +084 48 05 00 01 00 00                    add    rax,0x100
+ +08a 4c 39 c0                             cmp    rax,r8
+ +08d 72 b1                                jb     140245040 <edgebbefore00+0x40>
+ +08f c5 f8 77                             vzeroupper
+ +092 c3                                   ret
+edgebbefore01
+ +000 31 c0                                xor    eax,eax
+ +002 41 b9 ff 0f 00 00                    mov    r9d,0xfff
+ +008 90                                   nop
+ +009 66 66 2e 0f 1f 84 00 00 00 00 00     data16 cs nop WORD PTR [rax+rax*1+0x0]
+ +014 66 66 2e 0f 1f 84 00 00 00 00 00     data16 cs nop WORD PTR [rax+rax*1+0x0]
+ +01f 66 66 2e 0f 1f 84 00 00 00 00 00     data16 cs nop WORD PTR [rax+rax*1+0x0]
+ +02a 66 66 2e 0f 1f 84 00 00 00 00 00     data16 cs nop WORD PTR [rax+rax*1+0x0]
+ +035 66 66 2e 0f 1f 84 00 00 00 00 00     data16 cs nop WORD PTR [rax+rax*1+0x0]
+ +040 49 89 d2                             mov    r10,rdx
+ +043 4c 85 c8                             test   rax,r9
+ +046 4c 0f 44 d2                          cmove  r10,rdx
+ +04a 45 0f b6 1c 02                       movzx  r11d,BYTE PTR [r10+rax*1]
+ +04f 44 0f b6 1c 01                       movzx  r11d,BYTE PTR [rcx+rax*1]
+ +054 44 0f b6 5c 02 40                    movzx  r11d,BYTE PTR [rdx+rax*1+0x40]
+ +05a 44 0f b6 5c 01 40                    movzx  r11d,BYTE PTR [rcx+rax*1+0x40]
+ +060 44 0f b6 9c 02 80 00 00 00           movzx  r11d,BYTE PTR [rdx+rax*1+0x80]
+ +069 44 0f b6 9c 01 80 00 00 00           movzx  r11d,BYTE PTR [rcx+rax*1+0x80]
+ +072 44 0f b6 9c 02 c0 00 00 00           movzx  r11d,BYTE PTR [rdx+rax*1+0xc0]
+ +07b 44 0f b6 9c 01 c0 00 00 00           movzx  r11d,BYTE PTR [rcx+rax*1+0xc0]
+ +084 48 05 00 01 00 00                    add    rax,0x100
+ +08a 4c 39 c0                             cmp    rax,r8
+ +08d 72 b1                                jb     140246040 <edgebbefore01+0x40>
+ +08f c5 f8 77                             vzeroupper
+ +092 c3                                   ret
+edgebafter00
+ +000 31 c0                                xor    eax,eax
+ +002 41 b9 ff 0f 00 00                    mov    r9d,0xfff
+ +008 90                                   nop
+ +009 66 66 2e 0f 1f 84 00 00 00 00 00     data16 cs nop WORD PTR [rax+rax*1+0x0]
+ +014 66 66 2e 0f 1f 84 00 00 00 00 00     data16 cs nop WORD PTR [rax+rax*1+0x0]
+ +01f 66 66 2e 0f 1f 84 00 00 00 00 00     data16 cs nop WORD PTR [rax+rax*1+0x0]
+ +02a 66 66 2e 0f 1f 84 00 00 00 00 00     data16 cs nop WORD PTR [rax+rax*1+0x0]
+ +035 66 66 2e 0f 1f 84 00 00 00 00 00     data16 cs nop WORD PTR [rax+rax*1+0x0]
+ +040 44 0f b6 1c 01                       movzx  r11d,BYTE PTR [rcx+rax*1]
+ +045 49 89 d2                             mov    r10,rdx
+ +048 4c 85 c8                             test   rax,r9
+ +04b 4c 0f 44 d2                          cmove  r10,rdx
+ +04f 44 0f b6 1c 02                       movzx  r11d,BYTE PTR [rdx+rax*1]
+ +054 44 0f b6 5c 01 40                    movzx  r11d,BYTE PTR [rcx+rax*1+0x40]
+ +05a 44 0f b6 5c 02 40                    movzx  r11d,BYTE PTR [rdx+rax*1+0x40]
+ +060 44 0f b6 9c 01 80 00 00 00           movzx  r11d,BYTE PTR [rcx+rax*1+0x80]
+ +069 44 0f b6 9c 02 80 00 00 00           movzx  r11d,BYTE PTR [rdx+rax*1+0x80]
+ +072 44 0f b6 9c 01 c0 00 00 00           movzx  r11d,BYTE PTR [rcx+rax*1+0xc0]
+ +07b 44 0f b6 9c 02 c0 00 00 00           movzx  r11d,BYTE PTR [rdx+rax*1+0xc0]
+ +084 48 05 00 01 00 00                    add    rax,0x100
+ +08a 4c 39 c0                             cmp    rax,r8
+ +08d 72 b1                                jb     140247040 <edgebafter00+0x40>
+ +08f c5 f8 77                             vzeroupper
+ +092 c3                                   ret
+edgebafter01
+ +000 31 c0                                xor    eax,eax
+ +002 41 b9 ff 0f 00 00                    mov    r9d,0xfff
+ +008 90                                   nop
+ +009 66 66 2e 0f 1f 84 00 00 00 00 00     data16 cs nop WORD PTR [rax+rax*1+0x0]
+ +014 66 66 2e 0f 1f 84 00 00 00 00 00     data16 cs nop WORD PTR [rax+rax*1+0x0]
+ +01f 66 66 2e 0f 1f 84 00 00 00 00 00     data16 cs nop WORD PTR [rax+rax*1+0x0]
+ +02a 66 66 2e 0f 1f 84 00 00 00 00 00     data16 cs nop WORD PTR [rax+rax*1+0x0]
+ +035 66 66 2e 0f 1f 84 00 00 00 00 00     data16 cs nop WORD PTR [rax+rax*1+0x0]
+ +040 44 0f b6 1c 01                       movzx  r11d,BYTE PTR [rcx+rax*1]
+ +045 49 89 d2                             mov    r10,rdx
+ +048 4c 85 c8                             test   rax,r9
+ +04b 4c 0f 44 d2                          cmove  r10,rdx
+ +04f 45 0f b6 1c 02                       movzx  r11d,BYTE PTR [r10+rax*1]
+ +054 44 0f b6 5c 01 40                    movzx  r11d,BYTE PTR [rcx+rax*1+0x40]
+ +05a 44 0f b6 5c 02 40                    movzx  r11d,BYTE PTR [rdx+rax*1+0x40]
+ +060 44 0f b6 9c 01 80 00 00 00           movzx  r11d,BYTE PTR [rcx+rax*1+0x80]
+ +069 44 0f b6 9c 02 80 00 00 00           movzx  r11d,BYTE PTR [rdx+rax*1+0x80]
+ +072 44 0f b6 9c 01 c0 00 00 00           movzx  r11d,BYTE PTR [rcx+rax*1+0xc0]
+ +07b 44 0f b6 9c 02 c0 00 00 00           movzx  r11d,BYTE PTR [rdx+rax*1+0xc0]
+ +084 48 05 00 01 00 00                    add    rax,0x100
+ +08a 4c 39 c0                             cmp    rax,r8
+ +08d 72 b1                                jb     140248040 <edgebafter01+0x40>
+ +08f c5 f8 77                             vzeroupper
+ +092 c3                                   ret

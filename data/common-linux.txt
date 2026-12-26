@@ -1,0 +1,77 @@
+
+follow：     文件格式 elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .plt.got:
+
+Disassembly of section .text:
+
+000000000000ae30 <common_tail>:
+    ae30:	48 83 ec 18          	sub    rsp,0x18
+    ae34:	64 48 8b 04 25 28 00 00 00 	mov    rax,QWORD PTR fs:0x28
+    ae3d:	48 89 44 24 08       	mov    QWORD PTR [rsp+0x8],rax
+    ae42:	31 c0                	xor    eax,eax
+    ae44:	0f ae e8             	lfence 
+    ae47:	0f 01 f9             	rdtscp 
+    ae4a:	89 0c 24             	mov    DWORD PTR [rsp],ecx
+    ae4d:	49 89 c0             	mov    r8,rax
+    ae50:	48 c1 e2 20          	shl    rdx,0x20
+    ae54:	49 09 d0             	or     r8,rdx
+    ae57:	0f ae e8             	lfence 
+    ae5a:	62 f1 fd 48 6f 07    	vmovdqa64 zmm0,ZMMWORD PTR [rdi]
+    ae60:	62 f1 fd 48 6f 47 01 	vmovdqa64 zmm0,ZMMWORD PTR [rdi+0x40]
+    ae67:	62 f1 fd 48 6f 47 02 	vmovdqa64 zmm0,ZMMWORD PTR [rdi+0x80]
+    ae6e:	62 f1 fd 48 6f 47 03 	vmovdqa64 zmm0,ZMMWORD PTR [rdi+0xc0]
+    ae75:	62 f1 fd 48 6f 47 04 	vmovdqa64 zmm0,ZMMWORD PTR [rdi+0x100]
+    ae7c:	62 f1 fd 48 6f 47 05 	vmovdqa64 zmm0,ZMMWORD PTR [rdi+0x140]
+    ae83:	62 f1 fd 48 6f 47 06 	vmovdqa64 zmm0,ZMMWORD PTR [rdi+0x180]
+    ae8a:	62 f1 fd 48 6f 47 07 	vmovdqa64 zmm0,ZMMWORD PTR [rdi+0x1c0]
+    ae91:	62 f1 fd 48 6f 47 08 	vmovdqa64 zmm0,ZMMWORD PTR [rdi+0x200]
+    ae98:	62 f1 fd 48 6f 47 09 	vmovdqa64 zmm0,ZMMWORD PTR [rdi+0x240]
+    ae9f:	62 f1 fd 48 6f 47 0a 	vmovdqa64 zmm0,ZMMWORD PTR [rdi+0x280]
+    aea6:	62 f1 fd 48 6f 47 0b 	vmovdqa64 zmm0,ZMMWORD PTR [rdi+0x2c0]
+    aead:	62 f1 fd 48 6f 47 0c 	vmovdqa64 zmm0,ZMMWORD PTR [rdi+0x300]
+    aeb4:	62 f1 fd 48 6f 47 0d 	vmovdqa64 zmm0,ZMMWORD PTR [rdi+0x340]
+    aebb:	62 f1 fd 48 6f 47 0e 	vmovdqa64 zmm0,ZMMWORD PTR [rdi+0x380]
+    aec2:	62 f1 fd 48 6f 47 0f 	vmovdqa64 zmm0,ZMMWORD PTR [rdi+0x3c0]
+    aec9:	62 f1 fd 48 6f 47 10 	vmovdqa64 zmm0,ZMMWORD PTR [rdi+0x400]
+    aed0:	62 f1 fd 48 6f 47 11 	vmovdqa64 zmm0,ZMMWORD PTR [rdi+0x440]
+    aed7:	62 f1 fd 48 6f 47 12 	vmovdqa64 zmm0,ZMMWORD PTR [rdi+0x480]
+    aede:	62 f1 fd 48 6f 47 13 	vmovdqa64 zmm0,ZMMWORD PTR [rdi+0x4c0]
+    aee5:	62 f1 fd 48 6f 47 14 	vmovdqa64 zmm0,ZMMWORD PTR [rdi+0x500]
+    aeec:	62 f1 fd 48 6f 47 15 	vmovdqa64 zmm0,ZMMWORD PTR [rdi+0x540]
+    aef3:	62 f1 fd 48 6f 47 16 	vmovdqa64 zmm0,ZMMWORD PTR [rdi+0x580]
+    aefa:	62 f1 fd 48 6f 47 17 	vmovdqa64 zmm0,ZMMWORD PTR [rdi+0x5c0]
+    af01:	62 f1 fd 48 6f 47 18 	vmovdqa64 zmm0,ZMMWORD PTR [rdi+0x600]
+    af08:	62 f1 fd 48 6f 47 19 	vmovdqa64 zmm0,ZMMWORD PTR [rdi+0x640]
+    af0f:	62 f1 fd 48 6f 47 1a 	vmovdqa64 zmm0,ZMMWORD PTR [rdi+0x680]
+    af16:	62 f1 fd 48 6f 47 1b 	vmovdqa64 zmm0,ZMMWORD PTR [rdi+0x6c0]
+    af1d:	62 f1 fd 48 6f 47 1c 	vmovdqa64 zmm0,ZMMWORD PTR [rdi+0x700]
+    af24:	62 f1 fd 48 6f 47 1d 	vmovdqa64 zmm0,ZMMWORD PTR [rdi+0x740]
+    af2b:	62 f1 fd 48 6f 47 1e 	vmovdqa64 zmm0,ZMMWORD PTR [rdi+0x780]
+    af32:	62 f1 fd 48 6f 47 1f 	vmovdqa64 zmm0,ZMMWORD PTR [rdi+0x7c0]
+    af39:	0f ae e8             	lfence 
+    af3c:	0f 01 f9             	rdtscp 
+    af3f:	89 4c 24 04          	mov    DWORD PTR [rsp+0x4],ecx
+    af43:	48 c1 e2 20          	shl    rdx,0x20
+    af47:	48 09 d0             	or     rax,rdx
+    af4a:	0f ae e8             	lfence 
+    af4d:	c5 f8 77             	vzeroupper 
+    af50:	31 d2                	xor    edx,edx
+    af52:	8b 4c 24 04          	mov    ecx,DWORD PTR [rsp+0x4]
+    af56:	39 0c 24             	cmp    DWORD PTR [rsp],ecx
+    af59:	0f 95 c2             	setne  dl
+    af5c:	4c 29 c0             	sub    rax,r8
+    af5f:	89 16                	mov    DWORD PTR [rsi],edx
+    af61:	48 8b 54 24 08       	mov    rdx,QWORD PTR [rsp+0x8]
+    af66:	64 48 2b 14 25 28 00 00 00 	sub    rdx,QWORD PTR fs:0x28
+    af6f:	75 05                	jne    af76 <common_tail+0x146>
+    af71:	48 83 c4 18          	add    rsp,0x18
+    af75:	c3                   	ret    
+    af76:	e8 05 d1 ff ff       	call   8080 <__stack_chk_fail@plt>
+
+Disassembly of section .fini:

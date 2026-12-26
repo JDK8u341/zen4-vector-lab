@@ -1,0 +1,19 @@
+ +0000  62 f1 7d 48 f6 2c 01             vpsadbw zmm5,zmm0,ZMMWORD PTR [rcx+rax*1]
+ +0007  45 0f b6 54 00 40                movzx  r10d,BYTE PTR [r8+rax*1+0x40]
+ +000d  41 0f b6 14 00                   movzx  edx,BYTE PTR [r8+rax*1]
+ +0012  45 0f b6 8c 00 c0 00 00 00       movzx  r9d,BYTE PTR [r8+rax*1+0xc0]
+ +001b  4c 01 d2                         add    rdx,r10
+ +001e  45 0f b6 94 00 80 00 00 00       movzx  r10d,BYTE PTR [r8+rax*1+0x80]
+ +0027  62 f1 dd 48 d4 e5                vpaddq zmm4,zmm4,zmm5
+ +002d  62 f1 7d 48 f6 6c 01 01          vpsadbw zmm5,zmm0,ZMMWORD PTR [rcx+rax*1+0x40]
+ +0035  4d 01 ca                         add    r10,r9
+ +0038  4c 01 d2                         add    rdx,r10
+ +003b  49 01 d3                         add    r11,rdx
+ +003e  62 f1 f5 48 d4 cd                vpaddq zmm1,zmm1,zmm5
+ +0044  62 f1 7d 48 f6 6c 01 02          vpsadbw zmm5,zmm0,ZMMWORD PTR [rcx+rax*1+0x80]
+ +004c  62 f1 d5 48 d4 db                vpaddq zmm3,zmm5,zmm3
+ +0052  62 f1 7d 48 f6 6c 01 03          vpsadbw zmm5,zmm0,ZMMWORD PTR [rcx+rax*1+0xc0]
+ +005a  48 05 00 01 00 00                add    rax,0x100
+ +0060  62 f1 d5 48 d4 d2                vpaddq zmm2,zmm5,zmm2
+ +0066  48 39 f0                         cmp    rax,rsi
+ +0069  72 95                            jb     140013510 <zen4_stream::detail::body(unsigned char const*, unsigned char const*, unsigned long long)+0x40>

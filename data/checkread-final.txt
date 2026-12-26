@@ -1,0 +1,9 @@
+event=c0 cap_user_rdpmc=1 index=1 width=48
+event=143 cap_user_rdpmc=1 index=2 width=48
+event=243 cap_user_rdpmc=1 index=3 width=48
+event=843 cap_user_rdpmc=1 index=4 width=48
+event=6064 cap_user_rdpmc=1 index=5 width=48
+event=864 cap_user_rdpmc=1 index=6 width=48
+instruction delta 16007
+instruction delta 16007
+instruction delta 16007

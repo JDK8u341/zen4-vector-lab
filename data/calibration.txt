@@ -1,0 +1,21 @@
+extended ECX=00c003f7
+PMC CPUID 80000022=0:0:0:0
+AVX512F=1
+instructions iters=1000000 value=16000039 perIter=16.000039 enabled=3604447 running=3604447
+instructions iters=2000000 value=32000042 perIter=16.000021 enabled=9587467 running=9587467
+instructions iters=4000000 value=64000050 perIter=16.000013 enabled=21947594 running=21947594
+cycles iters=1000000 value=14602378 perIter=14.602378 enabled=3224455 running=3224455
+cycles iters=2000000 value=28704636 perIter=14.352318 enabled=9217834 running=9217834
+cycles iters=4000000 value=56339024 perIter=14.084756 enabled=21499409 running=21499409
+branches iters=1000000 value=1000009 perIter=1.000009 enabled=3130765 running=3130765
+branches iters=2000000 value=2000013 perIter=1.000007 enabled=9084250 running=9084250
+branches iters=4000000 value=4000025 perIter=1.000006 enabled=21394443 running=21394443
+cache-misses iters=1000000 value=224 perIter=0.000224 enabled=3017799 running=3017799
+cache-misses iters=2000000 value=314 perIter=0.000157 enabled=9555872 running=9555872
+cache-misses iters=4000000 value=477 perIter=0.000119 enabled=21891332 running=21891332
+raw_retired iters=1000000 value=16000041 perIter=16.000041 enabled=3350947 running=3350947
+raw_retired iters=2000000 value=32000039 perIter=16.000020 enabled=9286578 running=9286578
+raw_retired iters=4000000 value=64000052 perIter=16.000013 enabled=21895059 running=21895059
+task-clock iters=1000000 value=2970526 perIter=2.970526 enabled=2970526 running=2970526
+task-clock iters=2000000 value=5921645 perIter=2.960822 enabled=8892171 running=8892171
+task-clock iters=4000000 value=12372210 perIter=3.093053 enabled=21264381 running=21264381

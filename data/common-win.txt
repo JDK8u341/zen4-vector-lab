@@ -1,0 +1,65 @@
+
+follow.exe:     file format pei-x86-64
+
+
+Disassembly of section .text:
+
+0000000140001800 <common_tail>:
+   140001800:	48 83 ec 18          	sub    rsp,0x18
+   140001804:	49 89 c8             	mov    r8,rcx
+   140001807:	49 89 d2             	mov    r10,rdx
+   14000180a:	0f ae e8             	lfence
+   14000180d:	0f 01 f9             	rdtscp
+   140001810:	89 4c 24 08          	mov    DWORD PTR [rsp+0x8],ecx
+   140001814:	49 89 c1             	mov    r9,rax
+   140001817:	48 c1 e2 20          	shl    rdx,0x20
+   14000181b:	49 09 d1             	or     r9,rdx
+   14000181e:	0f ae e8             	lfence
+   140001821:	62 d1 fd 48 6f 00    	vmovdqa64 zmm0,ZMMWORD PTR [r8]
+   140001827:	62 d1 fd 48 6f 40 01 	vmovdqa64 zmm0,ZMMWORD PTR [r8+0x40]
+   14000182e:	62 d1 fd 48 6f 40 02 	vmovdqa64 zmm0,ZMMWORD PTR [r8+0x80]
+   140001835:	62 d1 fd 48 6f 40 03 	vmovdqa64 zmm0,ZMMWORD PTR [r8+0xc0]
+   14000183c:	62 d1 fd 48 6f 40 04 	vmovdqa64 zmm0,ZMMWORD PTR [r8+0x100]
+   140001843:	62 d1 fd 48 6f 40 05 	vmovdqa64 zmm0,ZMMWORD PTR [r8+0x140]
+   14000184a:	62 d1 fd 48 6f 40 06 	vmovdqa64 zmm0,ZMMWORD PTR [r8+0x180]
+   140001851:	62 d1 fd 48 6f 40 07 	vmovdqa64 zmm0,ZMMWORD PTR [r8+0x1c0]
+   140001858:	62 d1 fd 48 6f 40 08 	vmovdqa64 zmm0,ZMMWORD PTR [r8+0x200]
+   14000185f:	62 d1 fd 48 6f 40 09 	vmovdqa64 zmm0,ZMMWORD PTR [r8+0x240]
+   140001866:	62 d1 fd 48 6f 40 0a 	vmovdqa64 zmm0,ZMMWORD PTR [r8+0x280]
+   14000186d:	62 d1 fd 48 6f 40 0b 	vmovdqa64 zmm0,ZMMWORD PTR [r8+0x2c0]
+   140001874:	62 d1 fd 48 6f 40 0c 	vmovdqa64 zmm0,ZMMWORD PTR [r8+0x300]
+   14000187b:	62 d1 fd 48 6f 40 0d 	vmovdqa64 zmm0,ZMMWORD PTR [r8+0x340]
+   140001882:	62 d1 fd 48 6f 40 0e 	vmovdqa64 zmm0,ZMMWORD PTR [r8+0x380]
+   140001889:	62 d1 fd 48 6f 40 0f 	vmovdqa64 zmm0,ZMMWORD PTR [r8+0x3c0]
+   140001890:	62 d1 fd 48 6f 40 10 	vmovdqa64 zmm0,ZMMWORD PTR [r8+0x400]
+   140001897:	62 d1 fd 48 6f 40 11 	vmovdqa64 zmm0,ZMMWORD PTR [r8+0x440]
+   14000189e:	62 d1 fd 48 6f 40 12 	vmovdqa64 zmm0,ZMMWORD PTR [r8+0x480]
+   1400018a5:	62 d1 fd 48 6f 40 13 	vmovdqa64 zmm0,ZMMWORD PTR [r8+0x4c0]
+   1400018ac:	62 d1 fd 48 6f 40 14 	vmovdqa64 zmm0,ZMMWORD PTR [r8+0x500]
+   1400018b3:	62 d1 fd 48 6f 40 15 	vmovdqa64 zmm0,ZMMWORD PTR [r8+0x540]
+   1400018ba:	62 d1 fd 48 6f 40 16 	vmovdqa64 zmm0,ZMMWORD PTR [r8+0x580]
+   1400018c1:	62 d1 fd 48 6f 40 17 	vmovdqa64 zmm0,ZMMWORD PTR [r8+0x5c0]
+   1400018c8:	62 d1 fd 48 6f 40 18 	vmovdqa64 zmm0,ZMMWORD PTR [r8+0x600]
+   1400018cf:	62 d1 fd 48 6f 40 19 	vmovdqa64 zmm0,ZMMWORD PTR [r8+0x640]
+   1400018d6:	62 d1 fd 48 6f 40 1a 	vmovdqa64 zmm0,ZMMWORD PTR [r8+0x680]
+   1400018dd:	62 d1 fd 48 6f 40 1b 	vmovdqa64 zmm0,ZMMWORD PTR [r8+0x6c0]
+   1400018e4:	62 d1 fd 48 6f 40 1c 	vmovdqa64 zmm0,ZMMWORD PTR [r8+0x700]
+   1400018eb:	62 d1 fd 48 6f 40 1d 	vmovdqa64 zmm0,ZMMWORD PTR [r8+0x740]
+   1400018f2:	62 d1 fd 48 6f 40 1e 	vmovdqa64 zmm0,ZMMWORD PTR [r8+0x780]
+   1400018f9:	62 d1 fd 48 6f 40 1f 	vmovdqa64 zmm0,ZMMWORD PTR [r8+0x7c0]
+   140001900:	0f ae e8             	lfence
+   140001903:	0f 01 f9             	rdtscp
+   140001906:	89 4c 24 0c          	mov    DWORD PTR [rsp+0xc],ecx
+   14000190a:	48 c1 e2 20          	shl    rdx,0x20
+   14000190e:	48 09 d0             	or     rax,rdx
+   140001911:	0f ae e8             	lfence
+   140001914:	c5 f8 77             	vzeroupper
+   140001917:	8b 4c 24 0c          	mov    ecx,DWORD PTR [rsp+0xc]
+   14000191b:	31 d2                	xor    edx,edx
+   14000191d:	39 4c 24 08          	cmp    DWORD PTR [rsp+0x8],ecx
+   140001921:	0f 95 c2             	setne  dl
+   140001924:	4c 29 c8             	sub    rax,r9
+   140001927:	41 89 12             	mov    DWORD PTR [r10],edx
+   14000192a:	48 83 c4 18          	add    rsp,0x18
+   14000192e:	c3                   	ret
+   14000192f:	90                   	nop
