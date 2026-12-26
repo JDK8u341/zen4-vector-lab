@@ -1,0 +1,9 @@
+# Keep historical measurements, source snapshots and downloadable reports byte-exact.
+experiments/** -text
+reports/** -text
+include/** -text
+*.pdf binary
+*.gz binary
+*.html -text
+*.csv -text
+SHA256SUMS.txt text eol=lf

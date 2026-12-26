@@ -1,0 +1,16 @@
+# tag KiB A_kernel A_probe_delta A_step B_kernel B_probe_delta B_step
+k8_fix 8 api_sqz 0 256 api_after_sqz 0 256
+k8_native 8 api_sqy 0 256 api_after_sqz 0 256
+k8_Z 8 fixed_squares_z4_none 0 256 api_after_sqz 0 256
+k16_fix 16 api_sqz 0 256 api_after_sqz 0 256
+k16_native 16 api_sqy 0 256 api_after_sqz 0 256
+k16_Z 16 fixed_squares_z4_none 0 256 api_after_sqz 0 256
+k256_fix 256 api_sqz 0 256 api_after_sqz 0 256
+k256_native 256 api_sqy 0 256 api_after_sqz 0 256
+k256_Z 256 fixed_squares_z4_none 0 256 api_after_sqz 0 256
+k4096_fix 4096 api_sqz 0 256 api_after_sqz 0 256
+k4096_native 4096 api_sqy 0 256 api_after_sqz 0 256
+k4096_Z 4096 fixed_squares_z4_none 0 256 api_after_sqz 0 256
+k65536_fix 65536 api_sqz 0 256 api_after_sqz 0 256
+k65536_native 65536 api_sqy 0 256 api_after_sqz 0 256
+k65536_Z 65536 fixed_squares_z4_none 0 256 api_after_sqz 0 256

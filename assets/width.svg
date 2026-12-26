@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 392" role="img" aria-labelledby="title desc">
+<title id="title">逐字节计数时，向量从 256 位加宽到 512 位对吞吐的影响</title>
+<desc id="desc">8 KiB 和 256 KiB 接近持平。4 MiB 提升约 4% 到 9%。64 MiB 下降约 10% 到 16%。</desc>
+<rect width="920" height="392" rx="14" fill="#f4f8f7"/>
+<g font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#173d40">
+<text x="27" y="38" font-weight="700" font-size="23">同一段字节计数，向量加宽后快了多少？</text>
+<text x="27" y="66" font-size="15">Ryzen 7 8745H 单线程 · 以 256 位 AVX-512 为基准 · 每项 108 组配对</text>
+<circle cx="683" cy="34" r="7" fill="#006957"/><text x="697" y="40" font-size="16">GCC 15.2</text>
+<circle cx="793" cy="34" r="7" fill="#345eaa"/><text x="807" y="40" font-size="16">Clang 22.1</text>
+<path d="M182 104V351" stroke="#d4e1df"/><text x="182" y="96" text-anchor="middle" font-size="15">-20%</text>
+<path d="M287 104V351" stroke="#d4e1df"/><text x="287" y="96" text-anchor="middle" font-size="15">-15%</text>
+<path d="M392 104V351" stroke="#d4e1df"/><text x="392" y="96" text-anchor="middle" font-size="15">-10%</text>
+<path d="M497 104V351" stroke="#d4e1df"/><text x="497" y="96" text-anchor="middle" font-size="15">-5%</text>
+<path d="M602 104V351" stroke="#708b87"/><text x="602" y="96" text-anchor="middle" font-size="15">0%</text>
+<path d="M707 104V351" stroke="#d4e1df"/><text x="707" y="96" text-anchor="middle" font-size="15">+5%</text>
+<path d="M812 104V351" stroke="#d4e1df"/><text x="812" y="96" text-anchor="middle" font-size="15">+10%</text>
+<text x="27" y="141" font-size="18" font-weight="600">8 KiB</text>
+<path d="M602 125H606.45" stroke="#006957" stroke-width="11"/><text x="616.45" y="130" fill="#006957" font-size="15" font-weight="600" text-anchor="start">+0.21%</text>
+<path d="M602 147H593.00" stroke="#345eaa" stroke-width="11"/><text x="583.00" y="152" fill="#345eaa" font-size="15" font-weight="600" text-anchor="end">-0.43%</text>
+<text x="27" y="202" font-size="18" font-weight="600">256 KiB</text>
+<path d="M602 186H546.66" stroke="#006957" stroke-width="11"/><text x="536.66" y="191" fill="#006957" font-size="15" font-weight="600" text-anchor="end">-2.64%</text>
+<path d="M602 208H597.46" stroke="#345eaa" stroke-width="11"/><text x="587.46" y="213" fill="#345eaa" font-size="15" font-weight="600" text-anchor="end">-0.22%</text>
+<text x="27" y="263" font-size="18" font-weight="600">4 MiB</text>
+<path d="M602 247H678.38" stroke="#006957" stroke-width="11"/><text x="688.38" y="252" fill="#006957" font-size="15" font-weight="600" text-anchor="start">+3.64%</text>
+<path d="M602 269H789.33" stroke="#345eaa" stroke-width="11"/><text x="799.33" y="274" fill="#345eaa" font-size="15" font-weight="600" text-anchor="start">+8.92%</text>
+<text x="27" y="324" font-size="18" font-weight="600">64 MiB</text>
+<path d="M602 308H262.40" stroke="#006957" stroke-width="11"/><text x="252.40" y="313" fill="#006957" font-size="15" font-weight="600" text-anchor="end">-16.17%</text>
+<path d="M602 330H398.75" stroke="#345eaa" stroke-width="11"/><text x="388.75" y="335" fill="#345eaa" font-size="15" font-weight="600" text-anchor="end">-9.68%</text>
+<text x="27" y="376" font-size="15">左侧更慢，右侧更快。容量为单个输入数组的大小，另有同样大小的输出数组。</text></g></svg>

@@ -1,28 +1,42 @@
-# Zen 4 向量计算优化实测
+# Zen 4 向量计算优化指南
 
-在 AMD Ryzen 7 8745H 上，把生命游戏的八盘演化内核从 **297.07 提到 344.50 Gcell/s**，完整搜索能快多少？
+**一条指令能处理两倍的数据，程序就能快两倍吗？** 试着给一串字节数一数其中的 1。只换一种计数指令，小数组就能快约 69%。继续把向量从 256 位加宽到 512 位，小数组几乎没变，大数组反而慢了约一成。
 
-Clang 的同进程交错测试给出了 **+1.56%**。分段计时显示，八盘更新只占完整搜索时间的 1.85%。后续稀疏棋盘的四代更新函数占 80.24%，其中还包括边界、队列和写回工作。
+这里用 AMD Ryzen 7 8745H 的单线程实测，介绍 SIMD 如何让一条指令同时处理多个数，以及怎样判断程序在等待计算还是等待数据。读指南、看图和复算已有数据都不需要 Zen 4 处理器。
 
-**[阅读完整报告](REPORT.md)** · [离线 HTML 版](Zen4-vs-gol-search.html)
+**[从零开始读 SIMD](GUIDE.md)**　·　[翻阅完整指南 PDF](reports/Zen4-Guide.pdf)　·　[复现实验](REPRODUCE.md)　·　[下载报告、源码和数据](https://github.com/JDK8u341/zen4-vector-lab/releases/tag/v1.0.0)
 
-## 从你关心的问题开始
+![逐字节计数时，向量变宽的收益随工作集变化。8 KiB 接近持平，4 MiB 有时更快，64 MiB 更慢。](assets/width.svg)
 
-| 问题 | 阅读位置 |
+图中两版都使用 AVX-512 字节计数指令。每个点来自同一编译器、同一容量的 108 组配对。开头提到的 69% 来自另一个对照，比较的是 AVX2 查表和 256 位 AVX-512。[怎样读这张图](GUIDE.md#同一份数据做两次比较) · [查看计时记录](experiments/initial/outputs/samples.csv)
+
+## 选一条阅读路线
+
+| 你想了解什么 | 从这里开始 |
 | --- | --- |
-| 完整搜索和通用跑分为什么相差这么大？ | [完整搜索](REPORT.md#01-完整搜索能省多少时间) · [分段计时](REPORT.md#02-搜索时间花在哪里) · [四版本对照](REPORT.md#03-为什么-bench-能翻倍) |
-| 344.50 Gcell/s 能用在整张环面棋盘上吗？ | [相同棋盘的对照](REPORT.md#04-把两边放到完全相同的棋盘上) |
-| 六条三输入逻辑如何决定生死？何时转置、展开或融合多代？ | [实现与适用条件](REPORT.md#05-可复用的改法与适用条件) |
-| YMM 与 ZMM 怎么选？多读一个字节、改一个比特为什么会提速？ | [同机微基准](REPORT.md#06-从同机微基准得到的访存检查方法) |
-| Stage B 值得先测哪一段？收益上限怎么看？ | [优化优先级与种子分组](REPORT.md#07-下一步该优化哪里) |
-| 结果检查了哪些情况？还有哪些限制？ | [验证与复测](REPORT.md#08-验证与复测) |
+| 我刚接触 SIMD，想知道这些数字代表什么 | [入门图解与三个小实验](GUIDE.md) |
+| 我在写 C++，想试试求和、计数和读写优化 | [21 页完整指南](reports/Zen4-Guide.pdf) · [交互版下载](https://github.com/JDK8u341/zen4-vector-lab/releases/download/v1.0.0/Zen4-Guide.html) · [示例代码](examples) |
+| 为什么多读一个字节、只改一位机器码，速度就变了 | [25 页 AMD uProf 研究报告](reports/Zen4-PMC.pdf) · [交互版下载](https://github.com/JDK8u341/zen4-vector-lab/releases/download/v1.0.0/Zen4-PMC.html) · [如何读计数器](GUIDE.md#用硬件计数器查原因) |
+| 为什么两个数组挪开 64 字节，性能会大变 | [地址偏移扫描](reports/offset-results.md) · [加载与写回调查](reports/Zen4-investigation.md) |
+| 怎么把这些方法用到完整程序 | [生命游戏案例](REPORT.md) · [密集棋盘交互版](https://github.com/JDK8u341/zen4-vector-lab/releases/download/v1.0.0/Zen4-Life.html) |
+| 我想查实验设计、换自己的数据或重算图表 | [源码与结果索引](experiments) · [复现步骤和数据下载](REPRODUCE.md) |
 
-## 测量范围
+PDF 可在 GitHub 上预览。HTML 请下载后用浏览器打开，交互图表可以离线使用。
 
-Windows x64，单线程，Clang 22.1.8 与 MinGW GCC 15.2。生命游戏按 B3/S23 规则计算。对照版本锁定在 [JDK8u341/gol-search 的 bd6344feb2](https://github.com/JDK8u341/gol-search/tree/bd6344feb268264ce9bf8090512e958d4580bb93)。各项增益先在同一组内计算倍率，再取中位数。
+## 一分钟复算上图
 
-本仓库只保存研究报告。Markdown 可直接在线阅读，HTML 下载后可离线查看。原始日志、测试程序和实验补丁保留在本地。报告中的待验证项与估算均已单独标出。
+下载或克隆仓库后，在根目录运行下方命令。只需 Python 3.10 或更新版本。
 
-## 许可证
+```sh
+python examples/read_results.py
+```
 
-本仓库的研究报告与阅读说明采用 [Apache License 2.0](LICENSE)（`Apache-2.0`）。
+它会读取测量时保存的 CSV，输出两次比较的倍率。想让自己的处理器真正执行向量运算，可以继续试 [C++17 小程序](examples/README.md)。
+
+## 怎么看这些数字
+
+测试机是 Ryzen 7 8745H，主要使用 Windows x64 的 GCC 15.2 与 Clang 22.1.8。硬件计数实验还在同机 WSL2 下做过交叉检查。文中记录的是特定程序与输入上的结果。换了处理器、编译器或数据布局，请先校验结果，再比较耗时。
+
+## 许可
+
+本项目的文档、示例、实验代码和测量数据采用 [Apache License 2.0](LICENSE)。案例中引用的上游代码与补丁保留[原项目许可](experiments/gol/LICENSE.gol-search)。AMD uProf 等外部工具请从各自的发布方获取。

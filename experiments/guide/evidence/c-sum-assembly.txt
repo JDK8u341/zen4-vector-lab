@@ -1,0 +1,736 @@
+
+c_auto_base.o:	file format coff-x86-64
+
+Disassembly of section .text:
+
+0000000000000000 <c_auto_base_pop64>:
+       0:      	mov	rdx, r8
+       3:      	shr	rdx, 0x3
+       7:      	je	0x19 <c_auto_base_pop64+0x19>
+       9:      	cmp	r8, 0x20
+       d:      	jae	0x1c <c_auto_base_pop64+0x1c>
+       f:      	xor	r9d, r9d
+      12:      	xor	eax, eax
+      14:      	jmp	0x12e <c_auto_base_pop64+0x12e>
+      19:      	xor	eax, eax
+      1b:      	ret
+      1c:      	movabs	r10, 0x1fffffffffffffe0
+      26:      	cmp	r8, 0x100
+      2d:      	jae	0x39 <c_auto_base_pop64+0x39>
+      2f:      	xor	r9d, r9d
+      32:      	xor	eax, eax
+      34:      	jmp	0xe2 <c_auto_base_pop64+0xe2>
+      39:      	mov	r9, rdx
+      3c:      	and	r9, r10
+      3f:      	vpxor	xmm0, xmm0, xmm0
+      43:      	xor	eax, eax
+      45:      	vpxor	xmm1, xmm1, xmm1
+      49:      	vpxor	xmm2, xmm2, xmm2
+      4d:      	vpxor	xmm3, xmm3, xmm3
+      51:      	nop	word ptr cs:[rax + rax]
+      60:      	vpopcntq	zmm5, zmmword ptr [rcx + 8*rax + 0x40]
+      68:      	vpopcntq	zmm4, zmmword ptr [rcx + 8*rax]
+      6f:      	vpopcntq	zmm16, zmmword ptr [rcx + 8*rax + 0x80]
+      77:      	vpaddq	zmm1, zmm5, zmm1
+      7d:      	vpopcntq	zmm5, zmmword ptr [rcx + 8*rax + 0xc0]
+      85:      	vpaddq	zmm0, zmm4, zmm0
+      8b:      	vpaddq	zmm2, zmm16, zmm2
+      91:      	add	rax, 0x20
+      95:      	vpaddq	zmm3, zmm5, zmm3
+      9b:      	cmp	r9, rax
+      9e:      	jne	0x60 <c_auto_base_pop64+0x60>
+      a0:      	vpaddq	zmm0, zmm1, zmm0
+      a6:      	vpaddq	zmm0, zmm2, zmm0
+      ac:      	vpaddq	zmm0, zmm3, zmm0
+      b2:      	vextracti64x4	ymm1, zmm0, 0x1
+      b9:      	vpaddq	zmm0, zmm0, zmm1
+      bf:      	vextracti128	xmm1, ymm0, 0x1
+      c5:      	vpaddq	xmm0, xmm0, xmm1
+      c9:      	vpshufd	xmm1, xmm0, 0xee        # xmm1 = xmm0[2,3,2,3]
+      ce:      	vpaddq	xmm0, xmm0, xmm1
+      d2:      	vmovq	rax, xmm0
+      d7:      	cmp	rdx, r9
+      da:      	je	0x13f <c_auto_base_pop64+0x13f>
+      dc:      	test	r8b, -0x20
+      e0:      	je	0x12e <c_auto_base_pop64+0x12e>
+      e2:      	add	r10, 0x1c
+      e6:      	mov	r8, r9
+      e9:      	vmovq	xmm0, rax
+      ee:      	mov	r9, r10
+      f1:      	and	r9, rdx
+      f4:      	nop	word ptr cs:[rax + rax]
+     100:      	vpopcntq	ymm1, ymmword ptr [rcx + 8*r8]
+     107:      	add	r8, 0x4
+     10b:      	vpaddq	ymm0, ymm1, ymm0
+     10f:      	cmp	r9, r8
+     112:      	jne	0x100 <c_auto_base_pop64+0x100>
+     114:      	vextracti128	xmm1, ymm0, 0x1
+     11a:      	vpaddq	xmm0, xmm0, xmm1
+     11e:      	vpshufd	xmm1, xmm0, 0xee        # xmm1 = xmm0[2,3,2,3]
+     123:      	vpaddq	xmm0, xmm0, xmm1
+     127:      	vmovq	rax, xmm0
+     12c:      	jmp	0x13a <c_auto_base_pop64+0x13a>
+     12e:      	popcnt	r8, qword ptr [rcx + 8*r9]
+     134:      	inc	r9
+     137:      	add	rax, r8
+     13a:      	cmp	rdx, r9
+     13d:      	jne	0x12e <c_auto_base_pop64+0x12e>
+     13f:      	vzeroupper
+     142:      	ret
+     143:      	nop	word ptr cs:[rax + rax]
+     152:      	nop	word ptr cs:[rax + rax]
+     161:      	nop	word ptr cs:[rax + rax]
+     170:      	nop	word ptr cs:[rax + rax]
+     17f:      	nop
+
+0000000000000180 <c_auto_base_bytesum>:
+     180:      	test	r8, r8
+     183:      	je	0x194 <c_auto_base_bytesum+0x14>
+     185:      	cmp	r8, 0x8
+     189:      	jae	0x197 <c_auto_base_bytesum+0x17>
+     18b:      	xor	edx, edx
+     18d:      	xor	eax, eax
+     18f:      	jmp	0x29d <c_auto_base_bytesum+0x11d>
+     194:      	xor	eax, eax
+     196:      	ret
+     197:      	cmp	r8, 0x20
+     19b:      	jae	0x1a6 <c_auto_base_bytesum+0x26>
+     19d:      	xor	edx, edx
+     19f:      	xor	eax, eax
+     1a1:      	jmp	0x242 <c_auto_base_bytesum+0xc2>
+     1a6:      	mov	rdx, r8
+     1a9:      	and	rdx, -0x20
+     1ad:      	vpxor	xmm0, xmm0, xmm0
+     1b1:      	xor	eax, eax
+     1b3:      	vpxor	xmm1, xmm1, xmm1
+     1b7:      	vpxor	xmm2, xmm2, xmm2
+     1bb:      	vpxor	xmm3, xmm3, xmm3
+     1bf:      	nop
+     1c0:      	vpmovzxbq	zmm5, qword ptr [rcx + rax + 0x8]
+     1c8:      	vpmovzxbq	zmm4, qword ptr [rcx + rax]
+     1cf:      	vpmovzxbq	zmm16, qword ptr [rcx + rax + 0x10]
+     1d7:      	vpaddq	zmm1, zmm1, zmm5
+     1dd:      	vpmovzxbq	zmm5, qword ptr [rcx + rax + 0x18]
+     1e5:      	vpaddq	zmm0, zmm0, zmm4
+     1eb:      	vpaddq	zmm2, zmm2, zmm16
+     1f1:      	add	rax, 0x20
+     1f5:      	vpaddq	zmm3, zmm3, zmm5
+     1fb:      	cmp	rdx, rax
+     1fe:      	jne	0x1c0 <c_auto_base_bytesum+0x40>
+     200:      	vpaddq	zmm0, zmm1, zmm0
+     206:      	vpaddq	zmm0, zmm2, zmm0
+     20c:      	vpaddq	zmm0, zmm3, zmm0
+     212:      	vextracti64x4	ymm1, zmm0, 0x1
+     219:      	vpaddq	zmm0, zmm0, zmm1
+     21f:      	vextracti128	xmm1, ymm0, 0x1
+     225:      	vpaddq	xmm0, xmm0, xmm1
+     229:      	vpshufd	xmm1, xmm0, 0xee        # xmm1 = xmm0[2,3,2,3]
+     22e:      	vpaddq	xmm0, xmm0, xmm1
+     232:      	vmovq	rax, xmm0
+     237:      	cmp	r8, rdx
+     23a:      	je	0x2ad <c_auto_base_bytesum+0x12d>
+     23c:      	test	r8b, 0x18
+     240:      	je	0x29d <c_auto_base_bytesum+0x11d>
+     242:      	mov	r9, rdx
+     245:      	mov	rdx, r8
+     248:      	and	rdx, -0x8
+     24c:      	vmovq	xmm0, rax
+     251:      	nop	word ptr cs:[rax + rax]
+     260:      	vpmovzxbq	zmm1, qword ptr [rcx + r9]
+     267:      	add	r9, 0x8
+     26b:      	vpaddq	zmm0, zmm0, zmm1
+     271:      	cmp	rdx, r9
+     274:      	jne	0x260 <c_auto_base_bytesum+0xe0>
+     276:      	vextracti64x4	ymm1, zmm0, 0x1
+     27d:      	vpaddq	zmm0, zmm0, zmm1
+     283:      	vextracti128	xmm1, ymm0, 0x1
+     289:      	vpaddq	xmm0, xmm0, xmm1
+     28d:      	vpshufd	xmm1, xmm0, 0xee        # xmm1 = xmm0[2,3,2,3]
+     292:      	vpaddq	xmm0, xmm0, xmm1
+     296:      	vmovq	rax, xmm0
+     29b:      	jmp	0x2a8 <c_auto_base_bytesum+0x128>
+     29d:      	movzx	r9d, byte ptr [rcx + rdx]
+     2a2:      	inc	rdx
+     2a5:      	add	rax, r9
+     2a8:      	cmp	r8, rdx
+     2ab:      	jne	0x29d <c_auto_base_bytesum+0x11d>
+     2ad:      	vzeroupper
+     2b0:      	ret
+     2b1:      	nop	word ptr cs:[rax + rax]
+
+00000000000002c0 <c_auto_base_double>:
+     2c0:      	test	rdx, rdx
+     2c3:      	je	0x2dc <c_auto_base_double+0x1c>
+     2c5:      	mov	eax, edx
+     2c7:      	and	eax, 0x7
+     2ca:      	cmp	rdx, 0x8
+     2ce:      	jae	0x2e1 <c_auto_base_double+0x21>
+     2d0:      	vxorpd	xmm0, xmm0, xmm0
+     2d4:      	xor	r8d, r8d
+     2d7:      	jmp	0x35d <c_auto_base_double+0x9d>
+     2dc:      	vxorps	xmm0, xmm0, xmm0
+     2e0:      	ret
+     2e1:      	and	rdx, -0x8
+     2e5:      	vxorpd	xmm0, xmm0, xmm0
+     2e9:      	xor	r8d, r8d
+     2ec:      	nop	dword ptr [rax]
+     2f0:      	vmovsd	xmm1, qword ptr [rcx + 8*r8]
+     2f6:      	vmovsd	xmm2, qword ptr [rcx + 8*r8 + 0x8]
+     2fd:      	vmovsd	xmm3, qword ptr [rcx + 8*r8 + 0x28]
+     304:      	vfmadd213sd	xmm1, xmm1, xmm0 # xmm1 = (xmm1 * xmm1) + xmm0
+     309:      	vmovsd	xmm0, qword ptr [rcx + 8*r8 + 0x10]
+     310:      	vfmadd231sd	xmm1, xmm2, xmm2 # xmm1 = (xmm2 * xmm2) + xmm1
+     315:      	vmovsd	xmm2, qword ptr [rcx + 8*r8 + 0x18]
+     31c:      	vfmadd213sd	xmm0, xmm0, xmm1 # xmm0 = (xmm0 * xmm0) + xmm1
+     321:      	vfmadd213sd	xmm2, xmm2, xmm0 # xmm2 = (xmm2 * xmm2) + xmm0
+     326:      	vmovsd	xmm0, qword ptr [rcx + 8*r8 + 0x20]
+     32d:      	vfmadd213sd	xmm0, xmm0, xmm2 # xmm0 = (xmm0 * xmm0) + xmm2
+     332:      	vmovsd	xmm2, qword ptr [rcx + 8*r8 + 0x30]
+     339:      	vfmadd213sd	xmm3, xmm3, xmm0 # xmm3 = (xmm3 * xmm3) + xmm0
+     33e:      	vmovsd	xmm0, qword ptr [rcx + 8*r8 + 0x38]
+     345:      	add	r8, 0x8
+     349:      	vfmadd213sd	xmm2, xmm2, xmm3 # xmm2 = (xmm2 * xmm2) + xmm3
+     34e:      	vfmadd213sd	xmm0, xmm0, xmm2 # xmm0 = (xmm0 * xmm0) + xmm2
+     353:      	cmp	rdx, r8
+     356:      	jne	0x2f0 <c_auto_base_double+0x30>
+     358:      	test	rax, rax
+     35b:      	je	0x382 <c_auto_base_double+0xc2>
+     35d:      	lea	rcx, [rcx + 8*r8]
+     361:      	xor	edx, edx
+     363:      	nop	word ptr cs:[rax + rax]
+     370:      	vmovsd	xmm1, qword ptr [rcx + 8*rdx]
+     375:      	inc	rdx
+     378:      	vfmadd231sd	xmm0, xmm1, xmm1 # xmm0 = (xmm1 * xmm1) + xmm0
+     37d:      	cmp	rax, rdx
+     380:      	jne	0x370 <c_auto_base_double+0xb0>
+     382:      	ret
+     383:      	nop	word ptr cs:[rax + rax]
+     392:      	nop	word ptr cs:[rax + rax]
+     3a1:      	nop	word ptr cs:[rax + rax]
+     3b0:      	nop	word ptr cs:[rax + rax]
+     3bf:      	nop
+
+00000000000003c0 <c_auto_base_squares>:
+     3c0:      	sub	rsp, 0x28
+     3c4:      	mov	rdx, r8
+     3c7:      	shr	rdx, 0x3
+     3cb:      	call	0x3d0 <c_auto_base_squares+0x10>
+     3d0:      	vcvttsd2usi	rax, xmm0
+     3d6:      	add	rsp, 0x28
+     3da:      	ret
+
+c_sum.o:	file format coff-x86-64
+
+Disassembly of section .text:
+
+0000000000000000 <c_sumy>:
+       0:      	push	rsi
+       1:      	push	rdi
+       2:      	sub	rsp, 0x28
+       6:      	cmp	r8, 0x80
+       d:      	jb	0x4b <c_sumy+0x4b>
+       f:      	mov	eax, dword ptr [rip]    # 0x15 <c_sumy+0x15>
+      15:      	mov	edx, dword ptr [rip]    # 0x1b <c_sumy+0x1b>
+      1b:      	mov	r9, qword ptr gs:[0x58]
+      24:      	mov	rdx, qword ptr [r9 + 8*rdx]
+      28:      	cmp	eax, dword ptr [rdx]
+      2e:      	jg	0x100 <c_sumy+0x100>
+      34:      	cmp	byte ptr [rip - 0x1], 0x1 # 0x3a <c_sumy+0x3a>
+      3b:      	jne	0x54 <c_sumy+0x54>
+      3d:      	mov	rdx, r8
+      40:      	add	rsp, 0x28
+      44:      	pop	rdi
+      45:      	pop	rsi
+      46:      	jmp	0x4b <c_sumy+0x4b>
+      4b:      	test	r8, r8
+      4e:      	je	0xf7 <c_sumy+0xf7>
+      54:      	lea	rax, [r8 - 0x1]
+      58:      	mov	edx, r8d
+      5b:      	and	edx, 0x7
+      5e:      	cmp	rax, 0x7
+      62:      	jae	0x6b <c_sumy+0x6b>
+      64:      	xor	r9d, r9d
+      67:      	xor	eax, eax
+      69:      	jmp	0xd5 <c_sumy+0xd5>
+      6b:      	and	r8, -0x8
+      6f:      	xor	r9d, r9d
+      72:      	xor	eax, eax
+      74:      	nop	word ptr cs:[rax + rax]
+      80:      	movzx	r10d, byte ptr [rcx + r9]
+      85:      	add	r10, rax
+      88:      	movzx	eax, byte ptr [rcx + r9 + 0x1]
+      8e:      	movzx	r11d, byte ptr [rcx + r9 + 0x2]
+      94:      	add	r11, rax
+      97:      	add	r11, r10
+      9a:      	movzx	eax, byte ptr [rcx + r9 + 0x3]
+      a0:      	movzx	r10d, byte ptr [rcx + r9 + 0x4]
+      a6:      	add	r10, rax
+      a9:      	movzx	esi, byte ptr [rcx + r9 + 0x5]
+      af:      	add	rsi, r10
+      b2:      	add	rsi, r11
+      b5:      	movzx	r10d, byte ptr [rcx + r9 + 0x6]
+      bb:      	movzx	eax, byte ptr [rcx + r9 + 0x7]
+      c1:      	add	rax, r10
+      c4:      	add	rax, rsi
+      c7:      	add	r9, 0x8
+      cb:      	cmp	r8, r9
+      ce:      	jne	0x80 <c_sumy+0x80>
+      d0:      	test	rdx, rdx
+      d3:      	je	0xf0 <c_sumy+0xf0>
+      d5:      	add	rcx, r9
+      d8:      	xor	r8d, r8d
+      db:      	nop	dword ptr [rax + rax]
+      e0:      	movzx	r9d, byte ptr [rcx + r8]
+      e5:      	add	rax, r9
+      e8:      	inc	r8
+      eb:      	cmp	rdx, r8
+      ee:      	jne	0xe0 <c_sumy+0xe0>
+      f0:      	add	rsp, 0x28
+      f4:      	pop	rdi
+      f5:      	pop	rsi
+      f6:      	ret
+      f7:      	xor	eax, eax
+      f9:      	add	rsp, 0x28
+      fd:      	pop	rdi
+      fe:      	pop	rsi
+      ff:      	ret
+     100:      	lea	rax, [rip]              # 0x107 <c_sumy+0x107>
+     107:      	mov	rsi, rcx
+     10a:      	mov	rcx, rax
+     10d:      	mov	rdi, r8
+     110:      	call	0x115 <c_sumy+0x115>
+     115:      	mov	r8, rdi
+     118:      	mov	rcx, rsi
+     11b:      	cmp	dword ptr [rip - 0x1], -0x1 # 0x121 <c_sumy+0x121>
+     122:      	jne	0x34 <c_sumy+0x34>
+     128:      	call	0x12d <c_sumy+0x12d>
+     12d:      	mov	byte ptr [rip], al      # 0x133 <c_sumy+0x133>
+     133:      	lea	rcx, [rip]              # 0x13a <c_sumy+0x13a>
+     13a:      	call	0x13f <c_sumy+0x13f>
+     13f:      	mov	r8, rdi
+     142:      	mov	rcx, rsi
+     145:      	jmp	0x34 <c_sumy+0x34>
+     14a:      	nop	word ptr cs:[rax + rax]
+     159:      	nop	word ptr cs:[rax + rax]
+     168:      	nop	word ptr cs:[rax + rax]
+     177:      	nop	word ptr [rax + rax]
+
+0000000000000180 <c_sumz>:
+     180:      	mov	rdx, r8
+     183:      	mov	r8d, 0x1
+     189:      	jmp	0x18e <c_sumz+0xe>
+
+Disassembly of section .text:
+
+0000000000000000 <?sum_bytes@z4guide@@YA_KPEBE_KW4width@1@@Z>:
+       0:      	push	rbp
+       1:      	push	rsi
+       2:      	push	rdi
+       3:      	sub	rsp, 0x30
+       7:      	lea	rbp, [rsp + 0x30]
+       c:      	mov	qword ptr [rbp - 0x8], -0x2
+      14:      	mov	rdi, rdx
+      17:      	mov	rsi, rcx
+      1a:      	cmp	r8d, 0x1
+      1e:      	setne	al
+      21:      	cmp	rdx, 0x100
+      28:      	setb	cl
+      2b:      	or	cl, al
+      2d:      	jne	0x6f <?sum_bytes@z4guide@@YA_KPEBE_KW4width@1@@Z+0x6f>
+      2f:      	mov	eax, dword ptr [rip]    # 0x35 <?sum_bytes@z4guide@@YA_KPEBE_KW4width@1@@Z+0x35>
+      35:      	mov	ecx, dword ptr [rip]    # 0x3b <?sum_bytes@z4guide@@YA_KPEBE_KW4width@1@@Z+0x3b>
+      3b:      	mov	rdx, qword ptr gs:[0x58]
+      44:      	mov	rcx, qword ptr [rdx + 8*rcx]
+      48:      	cmp	eax, dword ptr [rcx]
+      4e:      	jg	0x15c <?sum_bytes@z4guide@@YA_KPEBE_KW4width@1@@Z+0x15c>
+      54:      	cmp	byte ptr [rip - 0x1], 0x1 # 0x5a <?sum_bytes@z4guide@@YA_KPEBE_KW4width@1@@Z+0x5a>
+      5b:      	jne	0x78 <?sum_bytes@z4guide@@YA_KPEBE_KW4width@1@@Z+0x78>
+      5d:      	mov	rcx, rsi
+      60:      	mov	rdx, rdi
+      63:      	add	rsp, 0x30
+      67:      	pop	rdi
+      68:      	pop	rsi
+      69:      	pop	rbp
+      6a:      	jmp	0x6f <?sum_bytes@z4guide@@YA_KPEBE_KW4width@1@@Z+0x6f>
+      6f:      	cmp	rdi, 0x80
+      76:      	jb	0xb8 <?sum_bytes@z4guide@@YA_KPEBE_KW4width@1@@Z+0xb8>
+      78:      	mov	eax, dword ptr [rip]    # 0x7e <?sum_bytes@z4guide@@YA_KPEBE_KW4width@1@@Z+0x7e>
+      7e:      	mov	ecx, dword ptr [rip]    # 0x84 <?sum_bytes@z4guide@@YA_KPEBE_KW4width@1@@Z+0x84>
+      84:      	mov	rdx, qword ptr gs:[0x58]
+      8d:      	mov	rcx, qword ptr [rdx + 8*rcx]
+      91:      	cmp	eax, dword ptr [rcx]
+      97:      	jg	0x192 <?sum_bytes@z4guide@@YA_KPEBE_KW4width@1@@Z+0x192>
+      9d:      	cmp	byte ptr [rip - 0x1], 0x1 # 0xa3 <?sum_bytes@z4guide@@YA_KPEBE_KW4width@1@@Z+0xa3>
+      a4:      	jne	0xc1 <?sum_bytes@z4guide@@YA_KPEBE_KW4width@1@@Z+0xc1>
+      a6:      	mov	rcx, rsi
+      a9:      	mov	rdx, rdi
+      ac:      	add	rsp, 0x30
+      b0:      	pop	rdi
+      b1:      	pop	rsi
+      b2:      	pop	rbp
+      b3:      	jmp	0xb8 <?sum_bytes@z4guide@@YA_KPEBE_KW4width@1@@Z+0xb8>
+      b8:      	test	rdi, rdi
+      bb:      	je	0x152 <?sum_bytes@z4guide@@YA_KPEBE_KW4width@1@@Z+0x152>
+      c1:      	lea	rax, [rdi - 0x1]
+      c5:      	mov	ecx, edi
+      c7:      	and	ecx, 0x7
+      ca:      	cmp	rax, 0x7
+      ce:      	jae	0xd6 <?sum_bytes@z4guide@@YA_KPEBE_KW4width@1@@Z+0xd6>
+      d0:      	xor	edx, edx
+      d2:      	xor	eax, eax
+      d4:      	jmp	0x132 <?sum_bytes@z4guide@@YA_KPEBE_KW4width@1@@Z+0x132>
+      d6:      	and	rdi, -0x8
+      da:      	xor	edx, edx
+      dc:      	xor	eax, eax
+      de:      	nop
+      e0:      	movzx	r8d, byte ptr [rsi + rdx]
+      e5:      	add	r8, rax
+      e8:      	movzx	eax, byte ptr [rsi + rdx + 0x1]
+      ed:      	movzx	r9d, byte ptr [rsi + rdx + 0x2]
+      f3:      	add	r9, rax
+      f6:      	add	r9, r8
+      f9:      	movzx	eax, byte ptr [rsi + rdx + 0x3]
+      fe:      	movzx	r8d, byte ptr [rsi + rdx + 0x4]
+     104:      	add	r8, rax
+     107:      	movzx	r10d, byte ptr [rsi + rdx + 0x5]
+     10d:      	add	r10, r8
+     110:      	add	r10, r9
+     113:      	movzx	r8d, byte ptr [rsi + rdx + 0x6]
+     119:      	movzx	eax, byte ptr [rsi + rdx + 0x7]
+     11e:      	add	rax, r8
+     121:      	add	rax, r10
+     124:      	add	rdx, 0x8
+     128:      	cmp	rdi, rdx
+     12b:      	jne	0xe0 <?sum_bytes@z4guide@@YA_KPEBE_KW4width@1@@Z+0xe0>
+     12d:      	test	rcx, rcx
+     130:      	je	0x154 <?sum_bytes@z4guide@@YA_KPEBE_KW4width@1@@Z+0x154>
+     132:      	add	rsi, rdx
+     135:      	xor	edx, edx
+     137:      	nop	word ptr [rax + rax]
+     140:      	movzx	r8d, byte ptr [rsi + rdx]
+     145:      	add	rax, r8
+     148:      	inc	rdx
+     14b:      	cmp	rcx, rdx
+     14e:      	jne	0x140 <?sum_bytes@z4guide@@YA_KPEBE_KW4width@1@@Z+0x140>
+     150:      	jmp	0x154 <?sum_bytes@z4guide@@YA_KPEBE_KW4width@1@@Z+0x154>
+     152:      	xor	eax, eax
+     154:      	add	rsp, 0x30
+     158:      	pop	rdi
+     159:      	pop	rsi
+     15a:      	pop	rbp
+     15b:      	ret
+     15c:      	lea	rcx, [rip]              # 0x163 <?sum_bytes@z4guide@@YA_KPEBE_KW4width@1@@Z+0x163>
+     163:      	call	0x168 <?sum_bytes@z4guide@@YA_KPEBE_KW4width@1@@Z+0x168>
+     168:      	cmp	dword ptr [rip - 0x1], -0x1 # 0x16e <?sum_bytes@z4guide@@YA_KPEBE_KW4width@1@@Z+0x16e>
+     16f:      	jne	0x54 <?sum_bytes@z4guide@@YA_KPEBE_KW4width@1@@Z+0x54>
+     175:      	call	0x17a <?sum_bytes@z4guide@@YA_KPEBE_KW4width@1@@Z+0x17a>
+     17a:      	nop
+     17b:      	mov	byte ptr [rip], al      # 0x181 <?sum_bytes@z4guide@@YA_KPEBE_KW4width@1@@Z+0x181>
+     181:      	lea	rcx, [rip]              # 0x188 <?sum_bytes@z4guide@@YA_KPEBE_KW4width@1@@Z+0x188>
+     188:      	call	0x18d <?sum_bytes@z4guide@@YA_KPEBE_KW4width@1@@Z+0x18d>
+     18d:      	jmp	0x54 <?sum_bytes@z4guide@@YA_KPEBE_KW4width@1@@Z+0x54>
+     192:      	lea	rcx, [rip]              # 0x199 <?sum_bytes@z4guide@@YA_KPEBE_KW4width@1@@Z+0x199>
+     199:      	call	0x19e <?sum_bytes@z4guide@@YA_KPEBE_KW4width@1@@Z+0x19e>
+     19e:      	cmp	dword ptr [rip - 0x1], -0x1 # 0x1a4 <?sum_bytes@z4guide@@YA_KPEBE_KW4width@1@@Z+0x1a4>
+     1a5:      	jne	0x9d <?sum_bytes@z4guide@@YA_KPEBE_KW4width@1@@Z+0x9d>
+     1ab:      	call	0x1b0 <?sum_bytes@z4guide@@YA_KPEBE_KW4width@1@@Z+0x1b0>
+     1b0:      	mov	byte ptr [rip], al      # 0x1b6 <?sum_bytes@z4guide@@YA_KPEBE_KW4width@1@@Z+0x1b6>
+     1b6:      	lea	rcx, [rip]              # 0x1bd <?sum_bytes@z4guide@@YA_KPEBE_KW4width@1@@Z+0x1bd>
+     1bd:      	call	0x1c2 <?sum_bytes@z4guide@@YA_KPEBE_KW4width@1@@Z+0x1c2>
+     1c2:      	jmp	0x9d <?sum_bytes@z4guide@@YA_KPEBE_KW4width@1@@Z+0x9d>
+     1c7:      	nop	word ptr [rax + rax]
+
+00000000000001d0 <?dtor$23@?0??sum_bytes@z4guide@@YA_KPEBE_KW4width@1@@Z@4HA>:
+     1d0:      	mov	qword ptr [rsp + 0x10], rdx
+     1d5:      	push	rbp
+     1d6:      	push	rsi
+     1d7:      	push	rdi
+     1d8:      	sub	rsp, 0x20
+     1dc:      	lea	rbp, [rdx + 0x30]
+     1e0:      	lea	rcx, [rip]              # 0x1e7 <?dtor$23@?0??sum_bytes@z4guide@@YA_KPEBE_KW4width@1@@Z@4HA+0x17>
+     1e7:      	call	0x1ec <?dtor$23@?0??sum_bytes@z4guide@@YA_KPEBE_KW4width@1@@Z@4HA+0x1c>
+     1ec:      	nop
+     1ed:      	add	rsp, 0x20
+     1f1:      	pop	rdi
+     1f2:      	pop	rsi
+     1f3:      	pop	rbp
+     1f4:      	ret
+
+Disassembly of section .text:
+
+0000000000000000 <?sum512@detail@z4guide@@YA_KPEBE_K@Z>:
+       0:      	cmp	rdx, 0x100
+       7:      	jb	0xbb <?sum512@detail@z4guide@@YA_KPEBE_K@Z+0xbb>
+       d:      	vpxor	xmm1, xmm1, xmm1
+      11:      	vpxor	xmm0, xmm0, xmm0
+      15:      	vpxor	xmm2, xmm2, xmm2
+      19:      	vpxor	xmm3, xmm3, xmm3
+      1d:      	vpxor	xmm4, xmm4, xmm4
+      21:      	nop	word ptr cs:[rax + rax]
+      30:      	vpsadbw	zmm5, zmm1, zmmword ptr [rcx]
+      36:      	vpaddq	zmm3, zmm3, zmm5
+      3c:      	vpsadbw	zmm5, zmm1, zmmword ptr [rcx + 0x40]
+      43:      	vpsadbw	zmm16, zmm1, zmmword ptr [rcx + 0x80]
+      4a:      	vpaddq	zmm2, zmm2, zmm5
+      50:      	vpaddq	zmm0, zmm0, zmm16
+      56:      	vpsadbw	zmm5, zmm1, zmmword ptr [rcx + 0xc0]
+      5d:      	vpaddq	zmm4, zmm4, zmm5
+      63:      	add	rcx, 0x100
+      6a:      	add	rdx, -0x100
+      71:      	cmp	rdx, 0xff
+      78:      	ja	0x30 <?sum512@detail@z4guide@@YA_KPEBE_K@Z+0x30>
+      7a:      	vpaddq	zmm1, zmm2, zmm4
+      80:      	vpaddq	zmm0, zmm0, zmm3
+      86:      	vpaddq	zmm0, zmm1, zmm0
+      8c:      	vextracti64x4	ymm1, zmm0, 0x1
+      93:      	vpaddq	zmm0, zmm0, zmm1
+      99:      	vextracti128	xmm1, ymm0, 0x1
+      9f:      	vpaddq	xmm0, xmm0, xmm1
+      a3:      	vpshufd	xmm1, xmm0, 0xee        # xmm1 = xmm0[2,3,2,3]
+      a8:      	vpaddq	xmm0, xmm0, xmm1
+      ac:      	vmovq	rax, xmm0
+      b1:      	test	rdx, rdx
+      b4:      	jne	0xc6 <?sum512@detail@z4guide@@YA_KPEBE_K@Z+0xc6>
+      b6:      	jmp	0x1ed <?sum512@detail@z4guide@@YA_KPEBE_K@Z+0x1ed>
+      bb:      	xor	eax, eax
+      bd:      	test	rdx, rdx
+      c0:      	je	0x1ed <?sum512@detail@z4guide@@YA_KPEBE_K@Z+0x1ed>
+      c6:      	cmp	rdx, 0x8
+      ca:      	jae	0xd4 <?sum512@detail@z4guide@@YA_KPEBE_K@Z+0xd4>
+      cc:      	xor	r8d, r8d
+      cf:      	jmp	0x1dd <?sum512@detail@z4guide@@YA_KPEBE_K@Z+0x1dd>
+      d4:      	cmp	rdx, 0x20
+      d8:      	jae	0xe2 <?sum512@detail@z4guide@@YA_KPEBE_K@Z+0xe2>
+      da:      	xor	r8d, r8d
+      dd:      	jmp	0x181 <?sum512@detail@z4guide@@YA_KPEBE_K@Z+0x181>
+      e2:      	mov	r8d, edx
+      e5:      	and	r8d, 0xe0
+      ec:      	vmovq	xmm0, rax
+      f1:      	vpxor	xmm1, xmm1, xmm1
+      f5:      	xor	eax, eax
+      f7:      	vpxor	xmm2, xmm2, xmm2
+      fb:      	vpxor	xmm3, xmm3, xmm3
+      ff:      	nop
+     100:      	vpmovzxbq	zmm4, qword ptr [rcx + rax]
+     107:      	vpaddq	zmm0, zmm0, zmm4
+     10d:      	vpmovzxbq	zmm4, qword ptr [rcx + rax + 0x8]
+     115:      	vpaddq	zmm1, zmm1, zmm4
+     11b:      	vpmovzxbq	zmm4, qword ptr [rcx + rax + 0x10]
+     123:      	vpmovzxbq	zmm5, qword ptr [rcx + rax + 0x18]
+     12b:      	vpaddq	zmm2, zmm2, zmm4
+     131:      	vpaddq	zmm3, zmm3, zmm5
+     137:      	add	rax, 0x20
+     13b:      	cmp	r8, rax
+     13e:      	jne	0x100 <?sum512@detail@z4guide@@YA_KPEBE_K@Z+0x100>
+     140:      	vpaddq	zmm0, zmm1, zmm0
+     146:      	vpaddq	zmm0, zmm2, zmm0
+     14c:      	vpaddq	zmm0, zmm3, zmm0
+     152:      	vextracti64x4	ymm1, zmm0, 0x1
+     159:      	vpaddq	zmm0, zmm0, zmm1
+     15f:      	vextracti128	xmm1, ymm0, 0x1
+     165:      	vpaddq	xmm0, xmm0, xmm1
+     169:      	vpshufd	xmm1, xmm0, 0xee        # xmm1 = xmm0[2,3,2,3]
+     16e:      	vpaddq	xmm0, xmm0, xmm1
+     172:      	vmovq	rax, xmm0
+     177:      	cmp	rdx, r8
+     17a:      	je	0x1ed <?sum512@detail@z4guide@@YA_KPEBE_K@Z+0x1ed>
+     17c:      	test	dl, 0x18
+     17f:      	je	0x1dd <?sum512@detail@z4guide@@YA_KPEBE_K@Z+0x1dd>
+     181:      	mov	r9, r8
+     184:      	mov	r8d, edx
+     187:      	and	r8d, 0xf8
+     18e:      	vmovq	xmm0, rax
+     193:      	nop	word ptr cs:[rax + rax]
+     1a0:      	vpmovzxbq	zmm1, qword ptr [rcx + r9]
+     1a7:      	vpaddq	zmm0, zmm0, zmm1
+     1ad:      	add	r9, 0x8
+     1b1:      	cmp	r8, r9
+     1b4:      	jne	0x1a0 <?sum512@detail@z4guide@@YA_KPEBE_K@Z+0x1a0>
+     1b6:      	vextracti64x4	ymm1, zmm0, 0x1
+     1bd:      	vpaddq	zmm0, zmm0, zmm1
+     1c3:      	vextracti128	xmm1, ymm0, 0x1
+     1c9:      	vpaddq	xmm0, xmm0, xmm1
+     1cd:      	vpshufd	xmm1, xmm0, 0xee        # xmm1 = xmm0[2,3,2,3]
+     1d2:      	vpaddq	xmm0, xmm0, xmm1
+     1d6:      	vmovq	rax, xmm0
+     1db:      	jmp	0x1e8 <?sum512@detail@z4guide@@YA_KPEBE_K@Z+0x1e8>
+     1dd:      	movzx	r9d, byte ptr [rcx + r8]
+     1e2:      	add	rax, r9
+     1e5:      	inc	r8
+     1e8:      	cmp	rdx, r8
+     1eb:      	jne	0x1dd <?sum512@detail@z4guide@@YA_KPEBE_K@Z+0x1dd>
+     1ed:      	vzeroupper
+     1f0:      	ret
+
+Disassembly of section .text:
+
+0000000000000000 <?sum256@detail@z4guide@@YA_KPEBE_K@Z>:
+       0:      	sub	rsp, 0x18
+       4:      	vmovdqa	xmmword ptr [rsp], xmm6
+       9:      	cmp	rdx, 0x80
+      10:      	jb	0x8f <?sum256@detail@z4guide@@YA_KPEBE_K@Z+0x8f>
+      12:      	vpxor	xmm1, xmm1, xmm1
+      16:      	vpxor	xmm0, xmm0, xmm0
+      1a:      	vpxor	xmm2, xmm2, xmm2
+      1e:      	vpxor	xmm3, xmm3, xmm3
+      22:      	vpxor	xmm4, xmm4, xmm4
+      26:      	nop	word ptr cs:[rax + rax]
+      30:      	vpsadbw	ymm5, ymm1, ymmword ptr [rcx]
+      34:      	vpaddq	ymm3, ymm3, ymm5
+      38:      	vpsadbw	ymm5, ymm1, ymmword ptr [rcx + 0x20]
+      3d:      	vpsadbw	ymm6, ymm1, ymmword ptr [rcx + 0x40]
+      42:      	vpaddq	ymm2, ymm2, ymm5
+      46:      	vpaddq	ymm0, ymm0, ymm6
+      4a:      	vpsadbw	ymm5, ymm1, ymmword ptr [rcx + 0x60]
+      4f:      	vpaddq	ymm4, ymm4, ymm5
+      53:      	sub	rcx, -0x80
+      57:      	add	rdx, -0x80
+      5b:      	cmp	rdx, 0x7f
+      5f:      	ja	0x30 <?sum256@detail@z4guide@@YA_KPEBE_K@Z+0x30>
+      61:      	vpaddq	ymm1, ymm2, ymm4
+      65:      	vpaddq	ymm0, ymm0, ymm3
+      69:      	vpaddq	ymm0, ymm1, ymm0
+      6d:      	vextracti128	xmm1, ymm0, 0x1
+      73:      	vpaddq	xmm0, xmm0, xmm1
+      77:      	vpshufd	xmm1, xmm0, 0xee        # xmm1 = xmm0[2,3,2,3]
+      7c:      	vpaddq	xmm0, xmm0, xmm1
+      80:      	vmovq	rax, xmm0
+      85:      	test	rdx, rdx
+      88:      	jne	0x9a <?sum256@detail@z4guide@@YA_KPEBE_K@Z+0x9a>
+      8a:      	jmp	0x18d <?sum256@detail@z4guide@@YA_KPEBE_K@Z+0x18d>
+      8f:      	xor	eax, eax
+      91:      	test	rdx, rdx
+      94:      	je	0x18d <?sum256@detail@z4guide@@YA_KPEBE_K@Z+0x18d>
+      9a:      	cmp	rdx, 0x4
+      9e:      	jae	0xa8 <?sum256@detail@z4guide@@YA_KPEBE_K@Z+0xa8>
+      a0:      	xor	r8d, r8d
+      a3:      	jmp	0x17d <?sum256@detail@z4guide@@YA_KPEBE_K@Z+0x17d>
+      a8:      	cmp	rdx, 0x10
+      ac:      	jae	0xb6 <?sum256@detail@z4guide@@YA_KPEBE_K@Z+0xb6>
+      ae:      	xor	r8d, r8d
+      b1:      	jmp	0x132 <?sum256@detail@z4guide@@YA_KPEBE_K@Z+0x132>
+      b6:      	mov	r8d, edx
+      b9:      	and	r8d, 0x70
+      bd:      	vmovq	xmm0, rax
+      c2:      	vpxor	xmm1, xmm1, xmm1
+      c6:      	xor	eax, eax
+      c8:      	vpxor	xmm2, xmm2, xmm2
+      cc:      	vpxor	xmm3, xmm3, xmm3
+      d0:      	vpmovzxbq	ymm4, dword ptr [rcx + rax]
+      d6:      	vpaddq	ymm0, ymm0, ymm4
+      da:      	vpmovzxbq	ymm4, dword ptr [rcx + rax + 0x4]
+      e1:      	vpaddq	ymm1, ymm1, ymm4
+      e5:      	vpmovzxbq	ymm4, dword ptr [rcx + rax + 0x8]
+      ec:      	vpmovzxbq	ymm5, dword ptr [rcx + rax + 0xc]
+      f3:      	vpaddq	ymm2, ymm2, ymm4
+      f7:      	vpaddq	ymm3, ymm3, ymm5
+      fb:      	add	rax, 0x10
+      ff:      	cmp	r8, rax
+     102:      	jne	0xd0 <?sum256@detail@z4guide@@YA_KPEBE_K@Z+0xd0>
+     104:      	vpaddq	ymm0, ymm1, ymm0
+     108:      	vpaddq	ymm0, ymm2, ymm0
+     10c:      	vpaddq	ymm0, ymm3, ymm0
+     110:      	vextracti128	xmm1, ymm0, 0x1
+     116:      	vpaddq	xmm0, xmm0, xmm1
+     11a:      	vpshufd	xmm1, xmm0, 0xee        # xmm1 = xmm0[2,3,2,3]
+     11f:      	vpaddq	xmm0, xmm0, xmm1
+     123:      	vmovq	rax, xmm0
+     128:      	cmp	rdx, r8
+     12b:      	je	0x18d <?sum256@detail@z4guide@@YA_KPEBE_K@Z+0x18d>
+     12d:      	test	dl, 0xc
+     130:      	je	0x17d <?sum256@detail@z4guide@@YA_KPEBE_K@Z+0x17d>
+     132:      	mov	r9, r8
+     135:      	mov	r8d, edx
+     138:      	and	r8d, 0x7c
+     13c:      	vmovq	xmm0, rax
+     141:      	nop	word ptr cs:[rax + rax]
+     150:      	vpmovzxbq	ymm1, dword ptr [rcx + r9]
+     156:      	vpaddq	ymm0, ymm0, ymm1
+     15a:      	add	r9, 0x4
+     15e:      	cmp	r8, r9
+     161:      	jne	0x150 <?sum256@detail@z4guide@@YA_KPEBE_K@Z+0x150>
+     163:      	vextracti128	xmm1, ymm0, 0x1
+     169:      	vpaddq	xmm0, xmm0, xmm1
+     16d:      	vpshufd	xmm1, xmm0, 0xee        # xmm1 = xmm0[2,3,2,3]
+     172:      	vpaddq	xmm0, xmm0, xmm1
+     176:      	vmovq	rax, xmm0
+     17b:      	jmp	0x188 <?sum256@detail@z4guide@@YA_KPEBE_K@Z+0x188>
+     17d:      	movzx	r9d, byte ptr [rcx + r8]
+     182:      	add	rax, r9
+     185:      	inc	r8
+     188:      	cmp	rdx, r8
+     18b:      	jne	0x17d <?sum256@detail@z4guide@@YA_KPEBE_K@Z+0x17d>
+     18d:      	vmovaps	xmm6, xmmword ptr [rsp]
+     192:      	add	rsp, 0x18
+     196:      	vzeroupper
+     199:      	ret
+
+Disassembly of section .text:
+
+0000000000000000 <?cpu@detail@z4guide@@YA_NXZ>:
+       0:      	push	rbx
+       1:      	xor	r8d, r8d
+       4:      	xor	eax, eax
+       6:      	xor	ecx, ecx
+       8:      	cpuid
+       a:      	cmp	eax, 0x7
+       d:      	jb	0x55 <?cpu@detail@z4guide@@YA_NXZ+0x55>
+       f:      	xor	r8d, r8d
+      12:      	mov	eax, 0x1
+      17:      	xor	ecx, ecx
+      19:      	cpuid
+      1b:      	not	ecx
+      1d:      	test	ecx, 0x18801000
+      23:      	jne	0x55 <?cpu@detail@z4guide@@YA_NXZ+0x55>
+      25:      	xor	r8d, r8d
+      28:      	xor	ecx, ecx
+      2a:      	xgetbv
+      2d:      	not	eax
+      2f:      	test	al, -0x1a
+      31:      	jne	0x55 <?cpu@detail@z4guide@@YA_NXZ+0x55>
+      33:      	mov	eax, 0x7
+      38:      	xor	ecx, ecx
+      3a:      	cpuid
+      3c:      	mov	r8d, ecx
+      3f:      	not	ebx
+      41:      	test	ebx, 0xc0010020
+      47:      	sete	al
+      4a:      	shr	r8d, 0xe
+      4e:      	and	r8d, 0x1
+      52:      	and	r8b, al
+      55:      	mov	eax, r8d
+      58:      	pop	rbx
+      59:      	ret
+
+Disassembly of section .text:
+
+0000000000000000 <?cpu256@detail@z4guide@@YA_NXZ>:
+       0:      	push	rbx
+       1:      	xor	r8d, r8d
+       4:      	xor	eax, eax
+       6:      	xor	ecx, ecx
+       8:      	cpuid
+       a:      	cmp	eax, 0x7
+       d:      	jb	0x47 <?cpu256@detail@z4guide@@YA_NXZ+0x47>
+       f:      	xor	r8d, r8d
+      12:      	mov	eax, 0x1
+      17:      	xor	ecx, ecx
+      19:      	cpuid
+      1b:      	not	ecx
+      1d:      	test	ecx, 0x18000000
+      23:      	jne	0x47 <?cpu256@detail@z4guide@@YA_NXZ+0x47>
+      25:      	xor	r8d, r8d
+      28:      	xor	ecx, ecx
+      2a:      	xgetbv
+      2d:      	not	eax
+      2f:      	test	al, 0x6
+      31:      	jne	0x47 <?cpu256@detail@z4guide@@YA_NXZ+0x47>
+      33:      	mov	eax, 0x7
+      38:      	xor	ecx, ecx
+      3a:      	cpuid
+      3c:      	mov	r8d, ebx
+      3f:      	and	r8d, 0x20
+      43:      	shr	r8d, 0x5
+      47:      	mov	eax, r8d
+      4a:      	pop	rbx
+      4b:      	ret

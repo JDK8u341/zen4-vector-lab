@@ -1,0 +1,9 @@
+AMD Ryzen 7 8745H with Radeon 780M Graphics
+CPUID.1 EAX=00a70f52 OSXSAVE=1 FMA=1
+XCR0 e7
+CPUID.7 EBX=f1bf97a9 ECX=00405fc6 EDX=00000010
+AVX2=1 F=1 BW=1 VL=1 BITALG=1 VBMI=1 VBMI2=1 VPOPCNTDQ=1
+L1 Data     32 KiB, 64 B lines, 8 ways, 64 sets, 1 partitions
+L1 Inst     32 KiB, 64 B lines, 8 ways, 64 sets, 1 partitions
+L2 Unified  1024 KiB, 64 B lines, 8 ways, 2048 sets, 1 partitions
+L3 Unified  16384 KiB, 64 B lines, 16 ways, 16384 sets, 1 partitions

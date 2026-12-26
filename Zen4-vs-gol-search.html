@@ -1,5 +1,5 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Zen 4 向量计算优化实测 · 从 AVX-512 到生命游戏搜索</title>
+<title>应用案例 · 从 AVX-512 到生命游戏搜索</title>
 <style>
 :root{font:16px/1.78 "Segoe UI","Microsoft YaHei",sans-serif;color:#193631;background:#f1f5f2}
 *{box-sizing:border-box}body{margin:0 auto;padding:18px 22px 40px;max-width:1080px}
@@ -21,7 +21,7 @@ td{vertical-align:top}th{white-space:nowrap}
 @media(max-width:720px){body{padding:10px}section{padding:20px 15px}header{padding-bottom:12px}figure{padding:12px}.row{grid-template-columns:93px 1fr 48px;gap:8px;font-size:13px}td,th{font-size:14px;padding:7px 9px}}
 @media print{nav{display:none}table,th{white-space:normal!important;min-width:0!important}pre{white-space:pre-wrap}body{padding:0;max-width:none}section{border:0;padding:0;margin:24px 0}.wide{overflow:visible}table{break-inside:avoid}td,th{font-size:10pt;padding:4px 6px}h1,h2{break-after:avoid}*{print-color-adjust:exact}p,li{font-size:10.5pt}}
 </style><body><header><b>ZEN 4　/　生命游戏实测</b><span>Ryzen 7 8745H　·　单线程　·　B3/S23</span></header>
-<main><section><h1>Zen 4 向量计算优化实测 · 从 AVX-512 到生命游戏搜索</h1>
+<main><section><h1>应用案例 · 从 AVX-512 到生命游戏搜索</h1>
 <p>在 Ryzen 7 8745H 的单线程测试中，Clang 编译的 gol-search 八盘演化内核从 <strong>297.07 提到 344.50 Gcell/s</strong>，完整搜索的配对中位增益为 <strong>1.56%</strong>。分段计时给出了解释。八盘演化只占约 2% 的搜索时间，接近八成的时间花在后续稀疏棋盘的四代更新函数里。</p><figure><figcaption>同一批八盘连续演化 · Gcell/s</figcaption><div class="row"><span>Clang 原版</span><div class="rail"><div style="width:82.52%;background:#46718b"></div></div><b>297.07</b></div><div class="row"><span>Clang 六指令</span><div class="rail"><div style="width:95.69%;background:#00745d"></div></div><b>344.50</b></div><div class="row"><span>GCC 原版</span><div class="rail"><div style="width:77.51%;background:#46718b"></div></div><b>279.02</b></div><div class="row"><span>GCC 六指令</span><div class="rail"><div style="width:85.01%;background:#00745d"></div></div><b>306.05</b></div></figure>
 <div class="wide"><table>
 <thead>
@@ -556,5 +556,5 @@ out = T(m, p, j, 0xa8)     (m ∨ p) ∧ j
 <li><code>combined.patch</code> 修改两处判定式和通用接口的遍历方式。与上面两份有重叠，请独立使用。</li>
 <li><code>six-only.patch</code> 同时改变两处判定，<code>stream-extra.patch</code> 在该版本之上增加逐行复用。两步合起来与 <code>combined.patch</code> 相同。</li>
 </ul>
-<p>这些文件名对应本地实验包。GitHub 报告仓库仅收录研究报告与阅读说明。所有修改都在实验副本中完成，未提交至 gol-search。</p>
+<p>以上版本可从<a href="https://github.com/JDK8u341/zen4-vector-lab/releases/download/v1.0.0/Zen4-vs-gol-search.zip">案例实验包</a>下载。改动在实验副本中完成，未提交至 gol-search。</p>
 </section></main><footer>GitHub　·　JDK8u341/gol-search　·　bd6344feb2<span>2026-12-26</span></footer></body></html>

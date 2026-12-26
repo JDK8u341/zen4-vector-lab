@@ -1,0 +1,36 @@
+gcc suite_stock.exe 0xc0000005  
+gcc suite_logic.exe 0xc0000005  
+gcc suite_stream.exe 0xc0000005  
+gcc suite_rows.exe 0xc0000005  
+gcc suite_stock_names.exe 0xc0000005  test_rule_parsing_and_symmetries
+test_malformed_rules_and_rles
+test_compiled_kernels_all_512
+B3/S23
+B36/S23
+B3/S2-i34q
+B3aijr4cek/S2-i3-a4q
+gcc suite_logic_names.exe 0xc0000005  test_rule_parsing_and_symmetries
+test_malformed_rules_and_rles
+test_compiled_kernels_all_512
+B3/S23
+B36/S23
+B3/S2-i34q
+B3aijr4cek/S2-i3-a4q
+gcc suite_stream_names.exe 0xc0000005  test_rule_parsing_and_symmetries
+test_malformed_rules_and_rles
+test_compiled_kernels_all_512
+B3/S23
+B36/S23
+B3/S2-i34q
+B3aijr4cek/S2-i3-a4q
+gcc suite_rows_names.exe 0xc0000005  test_rule_parsing_and_symmetries
+test_malformed_rules_and_rles
+test_compiled_kernels_all_512
+B3/S23
+B36/S23
+B3/S2-i34q
+B3aijr4cek/S2-i3-a4q
+clang suite_stock.exe 0x0 [test_rules] ALL TESTS PASSED 
+clang suite_logic.exe 0x0 [test_rules] ALL TESTS PASSED 
+clang suite_stream.exe 0x0 [test_rules] ALL TESTS PASSED 
+clang suite_rows.exe 0x0 [test_rules] ALL TESTS PASSED 

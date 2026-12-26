@@ -1,4 +1,6 @@
-# Zen 4 向量计算优化实测 · 从 AVX-512 到生命游戏搜索
+# 应用案例 · 从 AVX-512 到生命游戏搜索
+
+[返回通用 SIMD 指南](GUIDE.md) · [查看测试代码](experiments/gol) · [复现实验](REPRODUCE.md)
 
 在 Ryzen 7 8745H 的单线程测试中，Clang 编译的 gol-search 八盘演化内核从 **297.07 提到 344.50 Gcell/s**，完整搜索的配对中位增益为 **1.56%**。分段计时给出了解释。八盘演化只占约 2% 的搜索时间，接近八成的时间花在后续稀疏棋盘的四代更新函数里。
 
@@ -221,4 +223,4 @@ Clang 的种子组 4 和 11 分别为 −0.11% 与 −0.02%，实际接近持平
 - `combined.patch` 修改两处判定式和通用接口的遍历方式。与上面两份有重叠，请独立使用。
 - `six-only.patch` 同时改变两处判定，`stream-extra.patch` 在该版本之上增加逐行复用。两步合起来与 `combined.patch` 相同。
 
-这些文件名对应本地实验包。GitHub 报告仓库仅收录研究报告与阅读说明。所有修改都在实验副本中完成，未提交至 gol-search。
+以上版本可从[案例实验包](https://github.com/JDK8u341/zen4-vector-lab/releases/download/v1.0.0/Zen4-vs-gol-search.zip)下载。改动在实验副本中完成，未提交至 gol-search。

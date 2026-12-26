@@ -1,0 +1,9 @@
+# tag KiB A_kernel A_probe_delta A_step B_kernel B_probe_delta B_step
+k4096_fix 4096 api_sqz 0 256 api_after_sqz 0 256
+k4096_native 4096 api_sqy 0 256 api_after_sqz 0 256
+k4096_pair 4096 replay_orig 0 256 replay_seq 0 256
+k4096_null 4096 replay_orig 0 256 replay_orig2 0 256
+k65536_fix 65536 api_sqz 0 256 api_after_sqz 0 256
+k65536_native 65536 api_sqy 0 256 api_after_sqz 0 256
+k65536_pair 65536 replay_orig 0 256 replay_seq 0 256
+k65536_null 65536 replay_orig 0 256 replay_orig2 0 256

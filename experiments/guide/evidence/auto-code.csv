@@ -1,0 +1,25 @@
+method,operation,xmm_mentions,ymm_mentions,zmm_mentions,instructions
+g_auto_base,squares,87,23,5,vaddsd vfmadd231sd vmulpd
+g_auto_base,pop64,30,10,5,popcnt vpaddq vpopcntq
+g_auto_base,bytesum,301,281,61,vpaddq
+g_auto_fast,squares,60,14,9,vaddpd vfmadd132pd vfmadd231pd vfmadd231sd
+g_256_base,squares,51,10,0,vaddsd vfmadd231sd vmulpd
+g_256_base,pop64,15,5,0,popcnt vpaddq vpopcntq
+g_256_base,bytesum,288,61,0,vpaddq
+g_256_fast,squares,45,8,0,vaddpd vfmadd231sd vmulpd
+g_512_base,squares,87,23,5,vaddsd vfmadd231sd vmulpd
+g_512_base,pop64,30,10,5,popcnt vpaddq vpopcntq
+g_512_base,bytesum,301,281,61,vpaddq
+g_512_fast,squares,60,14,9,vaddpd vfmadd132pd vfmadd231pd vfmadd231sd
+c_auto_base,squares,81,0,0,vfmadd213sd vfmadd231sd
+c_auto_base,pop64,37,7,29,popcnt vpaddq vpopcntq
+c_auto_base,bytesum,37,4,37,vpaddq
+c_auto_fast,squares,57,11,45,vaddpd vaddsd vfmadd231pd vfmadd231sd
+c_256_base,squares,81,0,0,vfmadd213sd vfmadd231sd
+c_256_base,pop64,37,31,0,popcnt vpaddq vpopcntq
+c_256_base,bytesum,37,31,0,vpaddq
+c_256_fast,squares,57,51,0,vaddpd vaddsd vfmadd231pd vfmadd231sd
+c_512_base,squares,81,0,0,vfmadd213sd vfmadd231sd
+c_512_base,pop64,37,7,29,popcnt vpaddq vpopcntq
+c_512_base,bytesum,37,4,37,vpaddq
+c_512_fast,squares,57,11,45,vaddpd vaddsd vfmadd231pd vfmadd231sd
