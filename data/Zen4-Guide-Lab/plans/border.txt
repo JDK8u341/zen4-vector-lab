@@ -1,0 +1,26 @@
+# tag KiB A_kernel A_probe_delta A_step B_kernel B_probe_delta B_step
+same 65536 byte 0 256 byte 0 256
+inside 65536 byte 448 256 byte 511 256
+prev 65536 byte 447 256 byte 448 256
+exact 65536 byte 511 256 byte 512 256
+after 65536 byte 512 256 byte 575 256
+next 65536 byte 575 256 byte 576 256
+plus10 65536 byte 639 256 byte 640 256
+minus8 65536 byte -448 256 byte -449 256
+minus9 65536 byte -512 256 byte -513 256
+minus10 65536 byte -576 256 byte -577 256
+rev8 65536 revbyte -448 256 revbyte -449 256
+rev7 65536 revbyte -384 256 revbyte -385 256
+rev9 65536 revbyte -512 256 revbyte -513 256
+rev10 65536 revbyte 639 256 revbyte 640 256
+late8 65536 late 511 256 late 512 256
+late9 65536 late 575 256 late 576 256
+late_minus8 65536 late -448 256 late -449 256
+late_minus9 65536 late -512 256 late -513 256
+base 65536 z 0 256 byte 0 256
+hot 65536 z 0 256 zhot 0 256
+hot_ctrl 65536 step 0 0 step 0 256
+end7 65536 z 0 256 byte 511 256
+start8 65536 z 0 256 byte 512 256
+base_dummy 65536 z 0 256 extra_nop 0 256
+self 65536 z 0 256 z 0 256

@@ -1,0 +1,26 @@
+g++ (x86_64-posix-seh-rev0, Built by MinGW-Builds project) 15.2.0
+g++ -std=c++17 -O3 -Wall -Wextra examples.cpp -o check-header.exe
+Zen 4 sample ISA supported: yes
+sum of squares = 25.0, set bits = 5
+133776 checks passed, including odd lengths and offsets.
+g++ -std=c++17 -O3 -Wall -Wextra -DZ4GUIDE_TEST_SCALAR examples.cpp -o check-header.exe
+Zen 4 sample ISA supported: no, using scalar code
+sum of squares = 25.0, set bits = 5
+133776 checks passed, including odd lengths and offsets.
+g++ -std=c++17 -O3 -Wall -Wextra boundary.cpp -o check-header.exe
+24590 boundary checks passed. Page size 4096 B.
+g++ -std=c++17 -O3 -Wall -Wextra -DZ4GUIDE_TEST_SCALAR boundary.cpp -o check-header.exe
+24590 boundary checks passed. Page size 4096 B.
+clang version 22.1.8 (https://github.com/llvm/llvm-project ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)
+clang++ -std=c++17 -O3 -Wall -Wextra examples.cpp -o check-header.exe
+Zen 4 sample ISA supported: yes
+sum of squares = 25.0, set bits = 5
+133776 checks passed, including odd lengths and offsets.
+clang++ -std=c++17 -O3 -Wall -Wextra -DZ4GUIDE_TEST_SCALAR examples.cpp -o check-header.exe
+Zen 4 sample ISA supported: no, using scalar code
+sum of squares = 25.0, set bits = 5
+133776 checks passed, including odd lengths and offsets.
+clang++ -std=c++17 -O3 -Wall -Wextra boundary.cpp -o check-header.exe
+24590 boundary checks passed. Page size 4096 B.
+clang++ -std=c++17 -O3 -Wall -Wextra -DZ4GUIDE_TEST_SCALAR boundary.cpp -o check-header.exe
+24590 boundary checks passed. Page size 4096 B.

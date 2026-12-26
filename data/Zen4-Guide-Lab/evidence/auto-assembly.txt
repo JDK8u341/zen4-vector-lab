@@ -1,0 +1,4123 @@
+g++ (x86_64-posix-seh-rev0, Built by MinGW-Builds project) 15.2.0
+-O3 -std=c++17 -march=znver4 -DID=g_auto_base
+
+g_auto_base.o:	file format coff-x86-64
+
+Disassembly of section .text:
+
+0000000000000000 <g_auto_base_pop64>:
+       0:      	mov	r9, r8
+       3:      	shr	r9, 0x3
+       7:      	je	0x110 <g_auto_base_pop64+0x110>
+       d:      	lea	rax, [r9 - 0x1]
+      11:      	cmp	rax, 0x6
+      15:      	jbe	0x113 <g_auto_base_pop64+0x113>
+      1b:      	mov	rdx, r8
+      1e:      	and	r8, -0x40
+      22:      	mov	rax, rcx
+      25:      	vpxor	xmm0, xmm0, xmm0
+      29:      	shr	rdx, 0x6
+      2d:      	add	r8, rcx
+      30:      	nop	dword ptr [rax + rax]
+      35:      	nop	word ptr cs:[rax + rax]
+      40:      	vpopcntq	zmm1, zmmword ptr [rax]
+      46:      	add	rax, 0x40
+      4a:      	vpaddq	zmm0, zmm0, zmm1
+      50:      	cmp	rax, r8
+      53:      	jne	0x40 <g_auto_base_pop64+0x40>
+      55:      	vextracti64x4	ymm1, zmm0, 0x1
+      5c:      	vpaddq	ymm1, ymm1, ymm0
+      60:      	vextracti64x2	xmm0, ymm1, 0x1
+      67:      	vpaddq	xmm0, xmm0, xmm1
+      6b:      	shl	rdx, 0x3
+      6f:      	vpsrldq	xmm2, xmm0, 0x8         # xmm2 = xmm0[8,9,10,11,12,13,14,15],zero,zero,zero,zero,zero,zero,zero,zero
+      74:      	vpaddq	xmm0, xmm0, xmm2
+      78:      	vmovq	rax, xmm0
+      7d:      	cmp	r9, rdx
+      80:      	je	0x100 <g_auto_base_pop64+0x100>
+      82:      	mov	r8, r9
+      85:      	sub	r8, rdx
+      88:      	lea	r10, [r8 - 0x1]
+      8c:      	cmp	r10, 0x2
+      90:      	jbe	0xc3 <g_auto_base_pop64+0xc3>
+      92:      	vpopcntq	ymm0, ymmword ptr [rcx + 8*rdx]
+      99:      	vpaddq	ymm1, ymm0, ymm1
+      9d:      	vextracti64x2	xmm0, ymm1, 0x1
+      a4:      	vpaddq	xmm0, xmm0, xmm1
+      a8:      	vpsrldq	xmm1, xmm0, 0x8         # xmm1 = xmm0[8,9,10,11,12,13,14,15],zero,zero,zero,zero,zero,zero,zero,zero
+      ad:      	vpaddq	xmm0, xmm0, xmm1
+      b1:      	vmovq	rax, xmm0
+      b6:      	test	r8b, 0x3
+      ba:      	je	0x100 <g_auto_base_pop64+0x100>
+      bc:      	and	r8, -0x4
+      c0:      	add	rdx, r8
+      c3:      	popcnt	r10, qword ptr [rcx + 8*rdx]
+      c9:      	add	rax, r10
+      cc:      	lea	r10, [rdx + 0x1]
+      d0:      	lea	r8, [8*rdx]
+      d8:      	cmp	r10, r9
+      db:      	jae	0x100 <g_auto_base_pop64+0x100>
+      dd:      	add	rdx, 0x2
+      e1:      	popcnt	r10, qword ptr [rcx + r8 + 0x8]
+      e8:      	add	rax, r10
+      eb:      	cmp	rdx, r9
+      ee:      	jae	0x100 <g_auto_base_pop64+0x100>
+      f0:      	popcnt	rdx, qword ptr [rcx + r8 + 0x10]
+      f7:      	add	rax, rdx
+      fa:      	vzeroupper
+      fd:      	ret
+      fe:      	nop
+     100:      	vzeroupper
+     103:      	ret
+     104:      	nop
+     105:      	nop	word ptr cs:[rax + rax]
+     110:      	xor	eax, eax
+     112:      	ret
+     113:      	vpxor	xmm1, xmm1, xmm1
+     117:      	xor	edx, edx
+     119:      	xor	eax, eax
+     11b:      	jmp	0x82 <g_auto_base_pop64+0x82>
+     120:      	nop	word ptr cs:[rax + rax]
+     12a:      	nop	word ptr cs:[rax + rax]
+     135:      	nop	word ptr cs:[rax + rax]
+
+0000000000000140 <g_auto_base_bytesum>:
+     140:      	push	rbx
+     141:      	mov	r11, rcx
+     144:      	test	r8, r8
+     147:      	je	0x550 <g_auto_base_bytesum+0x410>
+     14d:      	lea	rax, [r8 - 0x1]
+     151:      	cmp	rax, 0x3e
+     155:      	jbe	0x554 <g_auto_base_bytesum+0x414>
+     15b:      	mov	r9, r8
+     15e:      	mov	rax, rcx
+     161:      	vpxor	xmm5, xmm5, xmm5
+     165:      	and	r9, -0x40
+     169:      	lea	rdx, [r9 + rcx]
+     16d:      	nop	dword ptr [rax]
+     170:      	vmovdqu8	zmm1, zmmword ptr [rax]
+     176:      	add	rax, 0x40
+     17a:      	vpmovzxbw	zmm2, ymm1      # zmm2 = ymm1[0],zero,ymm1[1],zero,ymm1[2],zero,ymm1[3],zero,ymm1[4],zero,ymm1[5],zero,ymm1[6],zero,ymm1[7],zero,ymm1[8],zero,ymm1[9],zero,ymm1[10],zero,ymm1[11],zero,ymm1[12],zero,ymm1[13],zero,ymm1[14],zero,ymm1[15],zero,ymm1[16],zero,ymm1[17],zero,ymm1[18],zero,ymm1[19],zero,ymm1[20],zero,ymm1[21],zero,ymm1[22],zero,ymm1[23],zero,ymm1[24],zero,ymm1[25],zero,ymm1[26],zero,ymm1[27],zero,ymm1[28],zero,ymm1[29],zero,ymm1[30],zero,ymm1[31],zero
+     180:      	vextracti64x4	ymm1, zmm1, 0x1
+     187:      	vpmovzxbw	zmm1, ymm1      # zmm1 = ymm1[0],zero,ymm1[1],zero,ymm1[2],zero,ymm1[3],zero,ymm1[4],zero,ymm1[5],zero,ymm1[6],zero,ymm1[7],zero,ymm1[8],zero,ymm1[9],zero,ymm1[10],zero,ymm1[11],zero,ymm1[12],zero,ymm1[13],zero,ymm1[14],zero,ymm1[15],zero,ymm1[16],zero,ymm1[17],zero,ymm1[18],zero,ymm1[19],zero,ymm1[20],zero,ymm1[21],zero,ymm1[22],zero,ymm1[23],zero,ymm1[24],zero,ymm1[25],zero,ymm1[26],zero,ymm1[27],zero,ymm1[28],zero,ymm1[29],zero,ymm1[30],zero,ymm1[31],zero
+     18d:      	vpmovzxwd	zmm4, ymm2      # zmm4 = ymm2[0],zero,ymm2[1],zero,ymm2[2],zero,ymm2[3],zero,ymm2[4],zero,ymm2[5],zero,ymm2[6],zero,ymm2[7],zero,ymm2[8],zero,ymm2[9],zero,ymm2[10],zero,ymm2[11],zero,ymm2[12],zero,ymm2[13],zero,ymm2[14],zero,ymm2[15],zero
+     193:      	vextracti64x4	ymm2, zmm2, 0x1
+     19a:      	vpmovzxwd	zmm2, ymm2      # zmm2 = ymm2[0],zero,ymm2[1],zero,ymm2[2],zero,ymm2[3],zero,ymm2[4],zero,ymm2[5],zero,ymm2[6],zero,ymm2[7],zero,ymm2[8],zero,ymm2[9],zero,ymm2[10],zero,ymm2[11],zero,ymm2[12],zero,ymm2[13],zero,ymm2[14],zero,ymm2[15],zero
+     1a0:      	vpmovzxwd	zmm3, ymm1      # zmm3 = ymm1[0],zero,ymm1[1],zero,ymm1[2],zero,ymm1[3],zero,ymm1[4],zero,ymm1[5],zero,ymm1[6],zero,ymm1[7],zero,ymm1[8],zero,ymm1[9],zero,ymm1[10],zero,ymm1[11],zero,ymm1[12],zero,ymm1[13],zero,ymm1[14],zero,ymm1[15],zero
+     1a6:      	vpmovzxdq	zmm0, ymm4      # zmm0 = ymm4[0],zero,ymm4[1],zero,ymm4[2],zero,ymm4[3],zero,ymm4[4],zero,ymm4[5],zero,ymm4[6],zero,ymm4[7],zero
+     1ac:      	vextracti32x8	ymm4, zmm4, 0x1
+     1b3:      	vpmovzxdq	zmm4, ymm4      # zmm4 = ymm4[0],zero,ymm4[1],zero,ymm4[2],zero,ymm4[3],zero,ymm4[4],zero,ymm4[5],zero,ymm4[6],zero,ymm4[7],zero
+     1b9:      	vextracti64x4	ymm1, zmm1, 0x1
+     1c0:      	vpmovzxwd	zmm1, ymm1      # zmm1 = ymm1[0],zero,ymm1[1],zero,ymm1[2],zero,ymm1[3],zero,ymm1[4],zero,ymm1[5],zero,ymm1[6],zero,ymm1[7],zero,ymm1[8],zero,ymm1[9],zero,ymm1[10],zero,ymm1[11],zero,ymm1[12],zero,ymm1[13],zero,ymm1[14],zero,ymm1[15],zero
+     1c6:      	vpaddq	zmm0, zmm0, zmm4
+     1cc:      	vpmovzxdq	zmm4, ymm2      # zmm4 = ymm2[0],zero,ymm2[1],zero,ymm2[2],zero,ymm2[3],zero,ymm2[4],zero,ymm2[5],zero,ymm2[6],zero,ymm2[7],zero
+     1d2:      	vextracti32x8	ymm2, zmm2, 0x1
+     1d9:      	vpmovzxdq	zmm2, ymm2      # zmm2 = ymm2[0],zero,ymm2[1],zero,ymm2[2],zero,ymm2[3],zero,ymm2[4],zero,ymm2[5],zero,ymm2[6],zero,ymm2[7],zero
+     1df:      	vpaddq	zmm0, zmm0, zmm4
+     1e5:      	vpaddq	zmm0, zmm0, zmm2
+     1eb:      	vpmovzxdq	zmm2, ymm3      # zmm2 = ymm3[0],zero,ymm3[1],zero,ymm3[2],zero,ymm3[3],zero,ymm3[4],zero,ymm3[5],zero,ymm3[6],zero,ymm3[7],zero
+     1f1:      	vextracti32x8	ymm3, zmm3, 0x1
+     1f8:      	vpmovzxdq	zmm3, ymm3      # zmm3 = ymm3[0],zero,ymm3[1],zero,ymm3[2],zero,ymm3[3],zero,ymm3[4],zero,ymm3[5],zero,ymm3[6],zero,ymm3[7],zero
+     1fe:      	vpaddq	zmm0, zmm0, zmm2
+     204:      	vpmovzxdq	zmm2, ymm1      # zmm2 = ymm1[0],zero,ymm1[1],zero,ymm1[2],zero,ymm1[3],zero,ymm1[4],zero,ymm1[5],zero,ymm1[6],zero,ymm1[7],zero
+     20a:      	vextracti32x8	ymm1, zmm1, 0x1
+     211:      	vpmovzxdq	zmm1, ymm1      # zmm1 = ymm1[0],zero,ymm1[1],zero,ymm1[2],zero,ymm1[3],zero,ymm1[4],zero,ymm1[5],zero,ymm1[6],zero,ymm1[7],zero
+     217:      	vpaddq	zmm0, zmm0, zmm3
+     21d:      	vpaddq	zmm0, zmm0, zmm2
+     223:      	vpaddq	zmm0, zmm0, zmm1
+     229:      	vpaddq	zmm5, zmm5, zmm0
+     22f:      	cmp	rdx, rax
+     232:      	jne	0x170 <g_auto_base_bytesum+0x30>
+     238:      	vextracti64x4	ymm0, zmm5, 0x1
+     23f:      	vpaddq	ymm0, ymm0, ymm5
+     243:      	vextracti64x2	xmm1, ymm0, 0x1
+     24a:      	vpaddq	xmm1, xmm1, xmm0
+     24e:      	vpsrldq	xmm2, xmm1, 0x8         # xmm2 = xmm1[8,9,10,11,12,13,14,15],zero,zero,zero,zero,zero,zero,zero,zero
+     253:      	vpaddq	xmm1, xmm1, xmm2
+     257:      	vmovq	rax, xmm1
+     25c:      	cmp	r8, r9
+     25f:      	je	0x540 <g_auto_base_bytesum+0x400>
+     265:      	vmovdqa	ymm4, ymm0
+     269:      	mov	rcx, r8
+     26c:      	sub	rcx, r9
+     26f:      	lea	rdx, [rcx - 0x1]
+     273:      	cmp	rdx, 0x1e
+     277:      	jbe	0x562 <g_auto_base_bytesum+0x422>
+     27d:      	vmovdqu8	ymm0, ymmword ptr [r11 + r9]
+     284:      	vpmovzxbw	ymm1, xmm0      # ymm1 = xmm0[0],zero,xmm0[1],zero,xmm0[2],zero,xmm0[3],zero,xmm0[4],zero,xmm0[5],zero,xmm0[6],zero,xmm0[7],zero,xmm0[8],zero,xmm0[9],zero,xmm0[10],zero,xmm0[11],zero,xmm0[12],zero,xmm0[13],zero,xmm0[14],zero,xmm0[15],zero
+     289:      	vextracti32x4	xmm0, ymm0, 0x1
+     290:      	vpmovzxwd	ymm3, xmm1      # ymm3 = xmm1[0],zero,xmm1[1],zero,xmm1[2],zero,xmm1[3],zero,xmm1[4],zero,xmm1[5],zero,xmm1[6],zero,xmm1[7],zero
+     295:      	vextracti32x4	xmm1, ymm1, 0x1
+     29c:      	vpmovzxdq	ymm5, xmm3      # ymm5 = xmm3[0],zero,xmm3[1],zero,xmm3[2],zero,xmm3[3],zero
+     2a1:      	vextracti32x4	xmm3, ymm3, 0x1
+     2a8:      	vpmovzxdq	ymm3, xmm3      # ymm3 = xmm3[0],zero,xmm3[1],zero,xmm3[2],zero,xmm3[3],zero
+     2ad:      	vpmovzxwd	ymm1, xmm1      # ymm1 = xmm1[0],zero,xmm1[1],zero,xmm1[2],zero,xmm1[3],zero,xmm1[4],zero,xmm1[5],zero,xmm1[6],zero,xmm1[7],zero
+     2b2:      	vpaddq	ymm3, ymm5, ymm3
+     2b6:      	vpmovzxbw	ymm0, xmm0      # ymm0 = xmm0[0],zero,xmm0[1],zero,xmm0[2],zero,xmm0[3],zero,xmm0[4],zero,xmm0[5],zero,xmm0[6],zero,xmm0[7],zero,xmm0[8],zero,xmm0[9],zero,xmm0[10],zero,xmm0[11],zero,xmm0[12],zero,xmm0[13],zero,xmm0[14],zero,xmm0[15],zero
+     2bb:      	vpaddq	ymm3, ymm3, ymm4
+     2bf:      	vpmovzxdq	ymm4, xmm1      # ymm4 = xmm1[0],zero,xmm1[1],zero,xmm1[2],zero,xmm1[3],zero
+     2c4:      	vextracti32x4	xmm1, ymm1, 0x1
+     2cb:      	vpmovzxwd	ymm2, xmm0      # ymm2 = xmm0[0],zero,xmm0[1],zero,xmm0[2],zero,xmm0[3],zero,xmm0[4],zero,xmm0[5],zero,xmm0[6],zero,xmm0[7],zero
+     2d0:      	vpaddq	ymm3, ymm4, ymm3
+     2d4:      	vpmovzxdq	ymm1, xmm1      # ymm1 = xmm1[0],zero,xmm1[1],zero,xmm1[2],zero,xmm1[3],zero
+     2d9:      	vpaddq	ymm1, ymm1, ymm3
+     2dd:      	vextracti32x4	xmm0, ymm0, 0x1
+     2e4:      	vpmovzxdq	ymm3, xmm2      # ymm3 = xmm2[0],zero,xmm2[1],zero,xmm2[2],zero,xmm2[3],zero
+     2e9:      	vextracti32x4	xmm2, ymm2, 0x1
+     2f0:      	vpmovzxwd	ymm0, xmm0      # ymm0 = xmm0[0],zero,xmm0[1],zero,xmm0[2],zero,xmm0[3],zero,xmm0[4],zero,xmm0[5],zero,xmm0[6],zero,xmm0[7],zero
+     2f5:      	vpaddq	ymm1, ymm3, ymm1
+     2f9:      	vpmovzxdq	ymm2, xmm2      # ymm2 = xmm2[0],zero,xmm2[1],zero,xmm2[2],zero,xmm2[3],zero
+     2fe:      	vpaddq	ymm2, ymm2, ymm1
+     302:      	vpmovzxdq	ymm1, xmm0      # ymm1 = xmm0[0],zero,xmm0[1],zero,xmm0[2],zero,xmm0[3],zero
+     307:      	vextracti32x4	xmm0, ymm0, 0x1
+     30e:      	vpaddq	ymm1, ymm1, ymm2
+     312:      	vpmovzxdq	ymm0, xmm0      # ymm0 = xmm0[0],zero,xmm0[1],zero,xmm0[2],zero,xmm0[3],zero
+     317:      	vpaddq	ymm0, ymm0, ymm1
+     31b:      	vextracti64x2	xmm1, ymm0, 0x1
+     322:      	vpaddq	xmm0, xmm1, xmm0
+     326:      	vpsrldq	xmm1, xmm0, 0x8         # xmm1 = xmm0[8,9,10,11,12,13,14,15],zero,zero,zero,zero,zero,zero,zero,zero
+     32b:      	vpaddq	xmm1, xmm0, xmm1
+     32f:      	vmovq	rax, xmm1
+     334:      	test	cl, 0x1f
+     337:      	je	0x540 <g_auto_base_bytesum+0x400>
+     33d:      	mov	r10, rcx
+     340:      	vmovdqa	xmm3, xmm0
+     344:      	and	r10, -0x20
+     348:      	lea	rdx, [r9 + r10]
+     34c:      	sub	rcx, r10
+     34f:      	lea	rbx, [rcx - 0x1]
+     353:      	cmp	rbx, 0xe
+     357:      	jbe	0x40e <g_auto_base_bytesum+0x2ce>
+     35d:      	add	r9, r11
+     360:      	vmovdqu8	xmm0, xmmword ptr [r9 + r10]
+     367:      	vpmovzxbw	xmm1, xmm0      # xmm1 = xmm0[0],zero,xmm0[1],zero,xmm0[2],zero,xmm0[3],zero,xmm0[4],zero,xmm0[5],zero,xmm0[6],zero,xmm0[7],zero
+     36c:      	vpsrldq	xmm0, xmm0, 0x8         # xmm0 = xmm0[8,9,10,11,12,13,14,15],zero,zero,zero,zero,zero,zero,zero,zero
+     371:      	vpmovzxbw	xmm0, xmm0      # xmm0 = xmm0[0],zero,xmm0[1],zero,xmm0[2],zero,xmm0[3],zero,xmm0[4],zero,xmm0[5],zero,xmm0[6],zero,xmm0[7],zero
+     376:      	vpmovzxwd	xmm4, xmm1      # xmm4 = xmm1[0],zero,xmm1[1],zero,xmm1[2],zero,xmm1[3],zero
+     37b:      	vpsrldq	xmm1, xmm1, 0x8         # xmm1 = xmm1[8,9,10,11,12,13,14,15],zero,zero,zero,zero,zero,zero,zero,zero
+     380:      	vpmovzxwd	xmm1, xmm1      # xmm1 = xmm1[0],zero,xmm1[1],zero,xmm1[2],zero,xmm1[3],zero
+     385:      	vpmovzxdq	xmm5, xmm4      # xmm5 = xmm4[0],zero,xmm4[1],zero
+     38a:      	vpsrldq	xmm4, xmm4, 0x8         # xmm4 = xmm4[8,9,10,11,12,13,14,15],zero,zero,zero,zero,zero,zero,zero,zero
+     38f:      	vpmovzxdq	xmm4, xmm4      # xmm4 = xmm4[0],zero,xmm4[1],zero
+     394:      	vpaddq	xmm4, xmm5, xmm4
+     398:      	vpmovzxwd	xmm2, xmm0      # xmm2 = xmm0[0],zero,xmm0[1],zero,xmm0[2],zero,xmm0[3],zero
+     39d:      	vpsrldq	xmm0, xmm0, 0x8         # xmm0 = xmm0[8,9,10,11,12,13,14,15],zero,zero,zero,zero,zero,zero,zero,zero
+     3a2:      	vpmovzxwd	xmm0, xmm0      # xmm0 = xmm0[0],zero,xmm0[1],zero,xmm0[2],zero,xmm0[3],zero
+     3a7:      	vpaddq	xmm3, xmm4, xmm3
+     3ab:      	vpmovzxdq	xmm4, xmm1      # xmm4 = xmm1[0],zero,xmm1[1],zero
+     3b0:      	vpsrldq	xmm1, xmm1, 0x8         # xmm1 = xmm1[8,9,10,11,12,13,14,15],zero,zero,zero,zero,zero,zero,zero,zero
+     3b5:      	vpmovzxdq	xmm1, xmm1      # xmm1 = xmm1[0],zero,xmm1[1],zero
+     3ba:      	vpaddq	xmm3, xmm4, xmm3
+     3be:      	vpaddq	xmm1, xmm1, xmm3
+     3c2:      	vpmovzxdq	xmm3, xmm2      # xmm3 = xmm2[0],zero,xmm2[1],zero
+     3c7:      	vpsrldq	xmm2, xmm2, 0x8         # xmm2 = xmm2[8,9,10,11,12,13,14,15],zero,zero,zero,zero,zero,zero,zero,zero
+     3cc:      	vpmovzxdq	xmm2, xmm2      # xmm2 = xmm2[0],zero,xmm2[1],zero
+     3d1:      	vpaddq	xmm1, xmm3, xmm1
+     3d5:      	vpaddq	xmm2, xmm2, xmm1
+     3d9:      	vpmovzxdq	xmm1, xmm0      # xmm1 = xmm0[0],zero,xmm0[1],zero
+     3de:      	vpsrldq	xmm0, xmm0, 0x8         # xmm0 = xmm0[8,9,10,11,12,13,14,15],zero,zero,zero,zero,zero,zero,zero,zero
+     3e3:      	vpmovzxdq	xmm0, xmm0      # xmm0 = xmm0[0],zero,xmm0[1],zero
+     3e8:      	vpaddq	xmm1, xmm1, xmm2
+     3ec:      	vpaddq	xmm0, xmm0, xmm1
+     3f0:      	vpsrldq	xmm1, xmm0, 0x8         # xmm1 = xmm0[8,9,10,11,12,13,14,15],zero,zero,zero,zero,zero,zero,zero,zero
+     3f5:      	vpaddq	xmm0, xmm0, xmm1
+     3f9:      	vmovq	rax, xmm0
+     3fe:      	test	cl, 0xf
+     401:      	je	0x540 <g_auto_base_bytesum+0x400>
+     407:      	and	rcx, -0x10
+     40b:      	add	rdx, rcx
+     40e:      	movzx	ecx, byte ptr [r11 + rdx]
+     413:      	add	rax, rcx
+     416:      	lea	rcx, [rdx + 0x1]
+     41a:      	cmp	rcx, r8
+     41d:      	jae	0x540 <g_auto_base_bytesum+0x400>
+     423:      	movzx	ecx, byte ptr [r11 + rdx + 0x1]
+     429:      	add	rax, rcx
+     42c:      	lea	rcx, [rdx + 0x2]
+     430:      	cmp	rcx, r8
+     433:      	jae	0x540 <g_auto_base_bytesum+0x400>
+     439:      	movzx	ecx, byte ptr [r11 + rdx + 0x2]
+     43f:      	add	rax, rcx
+     442:      	lea	rcx, [rdx + 0x3]
+     446:      	cmp	rcx, r8
+     449:      	jae	0x540 <g_auto_base_bytesum+0x400>
+     44f:      	movzx	ecx, byte ptr [r11 + rdx + 0x3]
+     455:      	add	rax, rcx
+     458:      	lea	rcx, [rdx + 0x4]
+     45c:      	cmp	rcx, r8
+     45f:      	jae	0x540 <g_auto_base_bytesum+0x400>
+     465:      	movzx	ecx, byte ptr [r11 + rdx + 0x4]
+     46b:      	add	rax, rcx
+     46e:      	lea	rcx, [rdx + 0x5]
+     472:      	cmp	rcx, r8
+     475:      	jae	0x540 <g_auto_base_bytesum+0x400>
+     47b:      	movzx	ecx, byte ptr [r11 + rdx + 0x5]
+     481:      	add	rax, rcx
+     484:      	lea	rcx, [rdx + 0x6]
+     488:      	cmp	rcx, r8
+     48b:      	jae	0x540 <g_auto_base_bytesum+0x400>
+     491:      	movzx	ecx, byte ptr [r11 + rdx + 0x6]
+     497:      	add	rax, rcx
+     49a:      	lea	rcx, [rdx + 0x7]
+     49e:      	cmp	rcx, r8
+     4a1:      	jae	0x540 <g_auto_base_bytesum+0x400>
+     4a7:      	movzx	ecx, byte ptr [r11 + rdx + 0x7]
+     4ad:      	add	rax, rcx
+     4b0:      	lea	rcx, [rdx + 0x8]
+     4b4:      	cmp	rcx, r8
+     4b7:      	jae	0x540 <g_auto_base_bytesum+0x400>
+     4bd:      	movzx	ecx, byte ptr [r11 + rdx + 0x8]
+     4c3:      	add	rax, rcx
+     4c6:      	lea	rcx, [rdx + 0x9]
+     4ca:      	cmp	rcx, r8
+     4cd:      	jae	0x540 <g_auto_base_bytesum+0x400>
+     4cf:      	movzx	ecx, byte ptr [r11 + rdx + 0x9]
+     4d5:      	add	rax, rcx
+     4d8:      	lea	rcx, [rdx + 0xa]
+     4dc:      	cmp	rcx, r8
+     4df:      	jae	0x540 <g_auto_base_bytesum+0x400>
+     4e1:      	movzx	ecx, byte ptr [r11 + rdx + 0xa]
+     4e7:      	add	rax, rcx
+     4ea:      	lea	rcx, [rdx + 0xb]
+     4ee:      	cmp	rcx, r8
+     4f1:      	jae	0x540 <g_auto_base_bytesum+0x400>
+     4f3:      	movzx	ecx, byte ptr [r11 + rdx + 0xb]
+     4f9:      	add	rax, rcx
+     4fc:      	lea	rcx, [rdx + 0xc]
+     500:      	cmp	rcx, r8
+     503:      	jae	0x540 <g_auto_base_bytesum+0x400>
+     505:      	movzx	ecx, byte ptr [r11 + rdx + 0xc]
+     50b:      	add	rax, rcx
+     50e:      	lea	rcx, [rdx + 0xd]
+     512:      	cmp	rcx, r8
+     515:      	jae	0x540 <g_auto_base_bytesum+0x400>
+     517:      	movzx	ecx, byte ptr [r11 + rdx + 0xd]
+     51d:      	add	rdx, 0xe
+     521:      	add	rax, rcx
+     524:      	cmp	rdx, r8
+     527:      	jae	0x540 <g_auto_base_bytesum+0x400>
+     529:      	movzx	edx, byte ptr [r11 + rdx]
+     52e:      	add	rax, rdx
+     531:      	vzeroupper
+     534:      	pop	rbx
+     535:      	ret
+     536:      	nop	word ptr cs:[rax + rax]
+     540:      	vzeroupper
+     543:      	pop	rbx
+     544:      	ret
+     545:      	nop	word ptr cs:[rax + rax]
+     550:      	xor	eax, eax
+     552:      	pop	rbx
+     553:      	ret
+     554:      	vpxor	xmm4, xmm4, xmm4
+     558:      	xor	r9d, r9d
+     55b:      	xor	eax, eax
+     55d:      	jmp	0x269 <g_auto_base_bytesum+0x129>
+     562:      	vmovq	xmm3, rax
+     567:      	mov	rdx, r9
+     56a:      	xor	r10d, r10d
+     56d:      	jmp	0x34c <g_auto_base_bytesum+0x20c>
+     572:      	nop	dword ptr [rax]
+     575:      	nop	word ptr cs:[rax + rax]
+
+0000000000000580 <g_auto_base_double>:
+     580:      	test	rdx, rdx
+     583:      	je	0x6b0 <g_auto_base_double+0x130>
+     589:      	lea	rax, [rdx - 0x1]
+     58d:      	cmp	rax, 0x6
+     591:      	jbe	0x6b5 <g_auto_base_double+0x135>
+     597:      	mov	r8, rdx
+     59a:      	mov	rax, rcx
+     59d:      	vxorpd	xmm0, xmm0, xmm0
+     5a1:      	shr	r8, 0x3
+     5a5:      	shl	r8, 0x6
+     5a9:      	add	r8, rcx
+     5ac:      	nop	dword ptr [rax]
+     5b0:      	vmovupd	zmm1, zmmword ptr [rax]
+     5b6:      	add	rax, 0x40
+     5ba:      	vmulpd	zmm1, zmm1, zmm1
+     5c0:      	vaddsd	xmm0, xmm0, xmm1
+     5c4:      	vunpckhpd	xmm3, xmm1, xmm1 # xmm3 = xmm1[1,1]
+     5c8:      	valignq	ymm2, ymm1, ymm1, 0x3   # ymm2 = ymm1[3,0,1,2]
+     5cf:      	vaddsd	xmm0, xmm0, xmm3
+     5d3:      	vextractf64x2	xmm3, ymm1, 0x1
+     5da:      	vextractf64x4	ymm1, zmm1, 0x1
+     5e1:      	vaddsd	xmm0, xmm0, xmm3
+     5e5:      	vaddsd	xmm0, xmm0, xmm2
+     5e9:      	vunpckhpd	xmm2, xmm1, xmm1 # xmm2 = xmm1[1,1]
+     5ed:      	vaddsd	xmm0, xmm0, xmm1
+     5f1:      	vaddsd	xmm0, xmm0, xmm2
+     5f5:      	vextractf64x2	xmm2, ymm1, 0x1
+     5fc:      	valignq	ymm1, ymm1, ymm1, 0x3   # ymm1 = ymm1[3,0,1,2]
+     603:      	vaddsd	xmm0, xmm0, xmm2
+     607:      	vaddsd	xmm0, xmm0, xmm1
+     60b:      	cmp	rax, r8
+     60e:      	jne	0x5b0 <g_auto_base_double+0x30>
+     610:      	test	dl, 0x7
+     613:      	je	0x6a0 <g_auto_base_double+0x120>
+     619:      	mov	rax, rdx
+     61c:      	and	rax, -0x8
+     620:      	mov	r8, rdx
+     623:      	sub	r8, rax
+     626:      	lea	r9, [r8 - 0x1]
+     62a:      	cmp	r9, 0x2
+     62e:      	jbe	0x668 <g_auto_base_double+0xe8>
+     630:      	vmovupd	ymm1, ymmword ptr [rcx + 8*rax]
+     635:      	vmulpd	ymm1, ymm1, ymm1
+     639:      	vaddsd	xmm0, xmm0, xmm1
+     63d:      	vunpckhpd	xmm2, xmm1, xmm1 # xmm2 = xmm1[1,1]
+     641:      	vaddsd	xmm0, xmm0, xmm2
+     645:      	vextractf64x2	xmm2, ymm1, 0x1
+     64c:      	valignq	ymm1, ymm1, ymm1, 0x3   # ymm1 = ymm1[3,0,1,2]
+     653:      	vaddsd	xmm0, xmm0, xmm2
+     657:      	vaddsd	xmm0, xmm0, xmm1
+     65b:      	test	r8b, 0x3
+     65f:      	je	0x6a0 <g_auto_base_double+0x120>
+     661:      	and	r8, -0x4
+     665:      	add	rax, r8
+     668:      	vmovsd	xmm1, qword ptr [rcx + 8*rax]
+     66d:      	lea	r8, [rax + 0x1]
+     671:      	vfmadd231sd	xmm0, xmm1, xmm1 # xmm0 = (xmm1 * xmm1) + xmm0
+     676:      	cmp	r8, rdx
+     679:      	jae	0x6a0 <g_auto_base_double+0x120>
+     67b:      	vmovsd	xmm1, qword ptr [rcx + 8*rax + 0x8]
+     681:      	lea	r8, [rax + 0x2]
+     685:      	vfmadd231sd	xmm0, xmm1, xmm1 # xmm0 = (xmm1 * xmm1) + xmm0
+     68a:      	cmp	r8, rdx
+     68d:      	jae	0x6a0 <g_auto_base_double+0x120>
+     68f:      	vmovsd	xmm1, qword ptr [rcx + 8*rax + 0x10]
+     695:      	vfmadd231sd	xmm0, xmm1, xmm1 # xmm0 = (xmm1 * xmm1) + xmm0
+     69a:      	vzeroupper
+     69d:      	ret
+     69e:      	nop
+     6a0:      	vzeroupper
+     6a3:      	ret
+     6a4:      	nop
+     6a5:      	nop	word ptr cs:[rax + rax]
+     6b0:      	vxorpd	xmm0, xmm0, xmm0
+     6b4:      	ret
+     6b5:      	xor	eax, eax
+     6b7:      	vxorpd	xmm0, xmm0, xmm0
+     6bb:      	jmp	0x620 <g_auto_base_double+0xa0>
+
+00000000000006c0 <g_auto_base_squares>:
+     6c0:      	sub	rsp, 0x28
+     6c4:      	mov	rdx, r8
+     6c7:      	shr	rdx, 0x3
+     6cb:      	call	0x580 <g_auto_base_double>
+     6d0:      	vcvttsd2usi	rax, xmm0
+     6d6:      	add	rsp, 0x28
+     6da:      	ret
+     6db:      	nop
+     6dc:      	nop
+     6dd:      	nop
+     6de:      	nop
+     6df:      	nop
+     6e0:      	nop
+     6e1:      	nop
+     6e2:      	nop
+     6e3:      	nop
+     6e4:      	nop
+     6e5:      	nop
+     6e6:      	nop
+     6e7:      	nop
+     6e8:      	nop
+     6e9:      	nop
+     6ea:      	nop
+     6eb:      	nop
+     6ec:      	nop
+     6ed:      	nop
+     6ee:      	nop
+     6ef:      	nop
+     6f0:      	nop
+     6f1:      	nop
+     6f2:      	nop
+     6f3:      	nop
+     6f4:      	nop
+     6f5:      	nop
+     6f6:      	nop
+     6f7:      	nop
+     6f8:      	nop
+     6f9:      	nop
+     6fa:      	nop
+     6fb:      	nop
+     6fc:      	nop
+     6fd:      	nop
+     6fe:      	nop
+     6ff:      	nop
+
+g++ (x86_64-posix-seh-rev0, Built by MinGW-Builds project) 15.2.0
+-O3 -std=c++17 -march=znver4 -DID=g_auto_fast -ffast-math -DRELAXED
+
+g_auto_fast.o:	file format coff-x86-64
+
+Disassembly of section .text:
+
+0000000000000000 <g_auto_fast_double>:
+       0:      	test	rdx, rdx
+       3:      	je	0x100 <g_auto_fast_double+0x100>
+       9:      	lea	rax, [rdx - 0x1]
+       d:      	cmp	rax, 0x6
+      11:      	jbe	0x105 <g_auto_fast_double+0x105>
+      17:      	mov	r8, rdx
+      1a:      	mov	rax, rcx
+      1d:      	vxorpd	xmm1, xmm1, xmm1
+      21:      	shr	r8, 0x3
+      25:      	shl	r8, 0x6
+      29:      	add	r8, rcx
+      2c:      	nop	word ptr [rax + rax]
+      35:      	nop	word ptr cs:[rax + rax]
+      40:      	vmovupd	zmm0, zmmword ptr [rax]
+      46:      	add	rax, 0x40
+      4a:      	vfmadd231pd	zmm1, zmm0, zmm0 # zmm1 = (zmm0 * zmm0) + zmm1
+      50:      	cmp	rax, r8
+      53:      	jne	0x40 <g_auto_fast_double+0x40>
+      55:      	vextractf64x4	ymm0, zmm1, 0x1
+      5c:      	vaddpd	ymm1, ymm0, ymm1
+      60:      	vextractf64x2	xmm2, ymm1, 0x1
+      67:      	vaddpd	xmm2, xmm2, xmm1
+      6b:      	vunpckhpd	xmm0, xmm2, xmm2 # xmm0 = xmm2[1,1]
+      6f:      	vaddpd	xmm0, xmm0, xmm2
+      73:      	test	dl, 0x7
+      76:      	je	0xf0 <g_auto_fast_double+0xf0>
+      78:      	mov	rax, rdx
+      7b:      	and	rax, -0x8
+      7f:      	mov	r8, rdx
+      82:      	sub	r8, rax
+      85:      	lea	r9, [r8 - 0x1]
+      89:      	cmp	r9, 0x2
+      8d:      	jbe	0xb9 <g_auto_fast_double+0xb9>
+      8f:      	vmovupd	ymm0, ymmword ptr [rcx + 8*rax]
+      94:      	vfmadd132pd	ymm0, ymm1, ymm0 # ymm0 = (ymm0 * ymm0) + ymm1
+      99:      	vextractf64x2	xmm1, ymm0, 0x1
+      a0:      	vaddpd	xmm1, xmm1, xmm0
+      a4:      	vunpckhpd	xmm0, xmm1, xmm1 # xmm0 = xmm1[1,1]
+      a8:      	vaddpd	xmm0, xmm0, xmm1
+      ac:      	test	r8b, 0x3
+      b0:      	je	0xf0 <g_auto_fast_double+0xf0>
+      b2:      	and	r8, -0x4
+      b6:      	add	rax, r8
+      b9:      	vmovsd	xmm1, qword ptr [rcx + 8*rax]
+      be:      	lea	r8, [rax + 0x1]
+      c2:      	vfmadd231sd	xmm0, xmm1, xmm1 # xmm0 = (xmm1 * xmm1) + xmm0
+      c7:      	cmp	r8, rdx
+      ca:      	jae	0xf0 <g_auto_fast_double+0xf0>
+      cc:      	vmovsd	xmm1, qword ptr [rcx + 8*rax + 0x8]
+      d2:      	lea	r8, [rax + 0x2]
+      d6:      	vfmadd231sd	xmm0, xmm1, xmm1 # xmm0 = (xmm1 * xmm1) + xmm0
+      db:      	cmp	r8, rdx
+      de:      	jae	0xf0 <g_auto_fast_double+0xf0>
+      e0:      	vmovsd	xmm1, qword ptr [rcx + 8*rax + 0x10]
+      e6:      	vfmadd231sd	xmm0, xmm1, xmm1 # xmm0 = (xmm1 * xmm1) + xmm0
+      eb:      	vzeroupper
+      ee:      	ret
+      ef:      	nop
+      f0:      	vzeroupper
+      f3:      	ret
+      f4:      	nop
+      f5:      	nop	word ptr cs:[rax + rax]
+     100:      	vxorpd	xmm0, xmm0, xmm0
+     104:      	ret
+     105:      	vxorpd	xmm1, xmm1, xmm1
+     109:      	xor	eax, eax
+     10b:      	vxorpd	xmm0, xmm0, xmm0
+     10f:      	jmp	0x7f <g_auto_fast_double+0x7f>
+     114:      	nop	word ptr cs:[rax + rax]
+     11f:      	nop	word ptr cs:[rax + rax]
+     12a:      	nop	word ptr cs:[rax + rax]
+     135:      	nop	word ptr cs:[rax + rax]
+
+0000000000000140 <g_auto_fast_squares>:
+     140:      	sub	rsp, 0x28
+     144:      	mov	rdx, r8
+     147:      	shr	rdx, 0x3
+     14b:      	call	0x0 <g_auto_fast_double>
+     150:      	vcvttsd2usi	rax, xmm0
+     156:      	add	rsp, 0x28
+     15a:      	ret
+     15b:      	nop
+     15c:      	nop
+     15d:      	nop
+     15e:      	nop
+     15f:      	nop
+     160:      	nop
+     161:      	nop
+     162:      	nop
+     163:      	nop
+     164:      	nop
+     165:      	nop
+     166:      	nop
+     167:      	nop
+     168:      	nop
+     169:      	nop
+     16a:      	nop
+     16b:      	nop
+     16c:      	nop
+     16d:      	nop
+     16e:      	nop
+     16f:      	nop
+     170:      	nop
+     171:      	nop
+     172:      	nop
+     173:      	nop
+     174:      	nop
+     175:      	nop
+     176:      	nop
+     177:      	nop
+     178:      	nop
+     179:      	nop
+     17a:      	nop
+     17b:      	nop
+     17c:      	nop
+     17d:      	nop
+     17e:      	nop
+     17f:      	nop
+
+g++ (x86_64-posix-seh-rev0, Built by MinGW-Builds project) 15.2.0
+-O3 -std=c++17 -march=znver4 -DID=g_256_base -mprefer-vector-width=256
+
+g_256_base.o:	file format coff-x86-64
+
+Disassembly of section .text:
+
+0000000000000000 <g_256_base_pop64>:
+       0:      	mov	r9, r8
+       3:      	shr	r9, 0x3
+       7:      	je	0xc0 <g_256_base_pop64+0xc0>
+       d:      	lea	rax, [r9 - 0x1]
+      11:      	cmp	rax, 0x2
+      15:      	jbe	0xc3 <g_256_base_pop64+0xc3>
+      1b:      	mov	rdx, r8
+      1e:      	and	r8, -0x20
+      22:      	mov	rax, rcx
+      25:      	vpxor	xmm0, xmm0, xmm0
+      29:      	shr	rdx, 0x5
+      2d:      	add	r8, rcx
+      30:      	nop	dword ptr [rax + rax]
+      35:      	nop	word ptr cs:[rax + rax]
+      40:      	vpopcntq	ymm1, ymmword ptr [rax]
+      46:      	add	rax, 0x20
+      4a:      	vpaddq	ymm0, ymm0, ymm1
+      4e:      	cmp	rax, r8
+      51:      	jne	0x40 <g_256_base_pop64+0x40>
+      53:      	vextracti64x2	xmm1, ymm0, 0x1
+      5a:      	vpaddq	xmm0, xmm1, xmm0
+      5e:      	shl	rdx, 0x2
+      62:      	vpsrldq	xmm1, xmm0, 0x8         # xmm1 = xmm0[8,9,10,11,12,13,14,15],zero,zero,zero,zero,zero,zero,zero,zero
+      67:      	vpaddq	xmm0, xmm0, xmm1
+      6b:      	vmovq	rax, xmm0
+      70:      	cmp	r9, rdx
+      73:      	je	0xb0 <g_256_base_pop64+0xb0>
+      75:      	vzeroupper
+      78:      	popcnt	r10, qword ptr [rcx + 8*rdx]
+      7e:      	add	rax, r10
+      81:      	lea	r10, [rdx + 0x1]
+      85:      	lea	r8, [8*rdx]
+      8d:      	cmp	r10, r9
+      90:      	jae	0xaf <g_256_base_pop64+0xaf>
+      92:      	add	rdx, 0x2
+      96:      	popcnt	r10, qword ptr [rcx + r8 + 0x8]
+      9d:      	add	rax, r10
+      a0:      	cmp	rdx, r9
+      a3:      	jae	0xaf <g_256_base_pop64+0xaf>
+      a5:      	popcnt	rdx, qword ptr [rcx + r8 + 0x10]
+      ac:      	add	rax, rdx
+      af:      	ret
+      b0:      	vzeroupper
+      b3:      	ret
+      b4:      	nop
+      b5:      	nop	word ptr cs:[rax + rax]
+      c0:      	xor	eax, eax
+      c2:      	ret
+      c3:      	xor	edx, edx
+      c5:      	xor	eax, eax
+      c7:      	jmp	0x78 <g_256_base_pop64+0x78>
+      c9:      	nop	word ptr cs:[rax + rax]
+      d4:      	nop	word ptr cs:[rax + rax]
+      df:      	nop	word ptr cs:[rax + rax]
+      ea:      	nop	word ptr cs:[rax + rax]
+      f5:      	nop	word ptr cs:[rax + rax]
+
+0000000000000100 <g_256_base_bytesum>:
+     100:      	mov	r9, rcx
+     103:      	test	r8, r8
+     106:      	je	0x3f0 <g_256_base_bytesum+0x2f0>
+     10c:      	lea	rax, [r8 - 0x1]
+     110:      	cmp	rax, 0x1e
+     114:      	jbe	0x3f3 <g_256_base_bytesum+0x2f3>
+     11a:      	mov	rdx, r8
+     11d:      	mov	rax, rcx
+     120:      	vpxor	xmm5, xmm5, xmm5
+     124:      	and	rdx, -0x20
+     128:      	lea	rcx, [rdx + rcx]
+     12c:      	nop	dword ptr [rax]
+     130:      	vmovdqu8	ymm1, ymmword ptr [rax]
+     136:      	add	rax, 0x20
+     13a:      	vpmovzxbw	ymm2, xmm1      # ymm2 = xmm1[0],zero,xmm1[1],zero,xmm1[2],zero,xmm1[3],zero,xmm1[4],zero,xmm1[5],zero,xmm1[6],zero,xmm1[7],zero,xmm1[8],zero,xmm1[9],zero,xmm1[10],zero,xmm1[11],zero,xmm1[12],zero,xmm1[13],zero,xmm1[14],zero,xmm1[15],zero
+     13f:      	vextracti32x4	xmm1, ymm1, 0x1
+     146:      	vpmovzxwd	ymm4, xmm2      # ymm4 = xmm2[0],zero,xmm2[1],zero,xmm2[2],zero,xmm2[3],zero,xmm2[4],zero,xmm2[5],zero,xmm2[6],zero,xmm2[7],zero
+     14b:      	vextracti32x4	xmm2, ymm2, 0x1
+     152:      	vpmovzxdq	ymm0, xmm4      # ymm0 = xmm4[0],zero,xmm4[1],zero,xmm4[2],zero,xmm4[3],zero
+     157:      	vextracti32x4	xmm4, ymm4, 0x1
+     15e:      	vpmovzxwd	ymm2, xmm2      # ymm2 = xmm2[0],zero,xmm2[1],zero,xmm2[2],zero,xmm2[3],zero,xmm2[4],zero,xmm2[5],zero,xmm2[6],zero,xmm2[7],zero
+     163:      	vpmovzxdq	ymm4, xmm4      # ymm4 = xmm4[0],zero,xmm4[1],zero,xmm4[2],zero,xmm4[3],zero
+     168:      	vpmovzxbw	ymm1, xmm1      # ymm1 = xmm1[0],zero,xmm1[1],zero,xmm1[2],zero,xmm1[3],zero,xmm1[4],zero,xmm1[5],zero,xmm1[6],zero,xmm1[7],zero,xmm1[8],zero,xmm1[9],zero,xmm1[10],zero,xmm1[11],zero,xmm1[12],zero,xmm1[13],zero,xmm1[14],zero,xmm1[15],zero
+     16d:      	vpaddq	ymm0, ymm0, ymm4
+     171:      	vpmovzxdq	ymm4, xmm2      # ymm4 = xmm2[0],zero,xmm2[1],zero,xmm2[2],zero,xmm2[3],zero
+     176:      	vextracti32x4	xmm2, ymm2, 0x1
+     17d:      	vpmovzxwd	ymm3, xmm1      # ymm3 = xmm1[0],zero,xmm1[1],zero,xmm1[2],zero,xmm1[3],zero,xmm1[4],zero,xmm1[5],zero,xmm1[6],zero,xmm1[7],zero
+     182:      	vpaddq	ymm0, ymm0, ymm4
+     186:      	vpmovzxdq	ymm2, xmm2      # ymm2 = xmm2[0],zero,xmm2[1],zero,xmm2[2],zero,xmm2[3],zero
+     18b:      	vextracti32x4	xmm1, ymm1, 0x1
+     192:      	vpaddq	ymm0, ymm0, ymm2
+     196:      	vpmovzxdq	ymm2, xmm3      # ymm2 = xmm3[0],zero,xmm3[1],zero,xmm3[2],zero,xmm3[3],zero
+     19b:      	vextracti32x4	xmm3, ymm3, 0x1
+     1a2:      	vpmovzxwd	ymm1, xmm1      # ymm1 = xmm1[0],zero,xmm1[1],zero,xmm1[2],zero,xmm1[3],zero,xmm1[4],zero,xmm1[5],zero,xmm1[6],zero,xmm1[7],zero
+     1a7:      	vpaddq	ymm0, ymm0, ymm2
+     1ab:      	vpmovzxdq	ymm3, xmm3      # ymm3 = xmm3[0],zero,xmm3[1],zero,xmm3[2],zero,xmm3[3],zero
+     1b0:      	vpmovzxdq	ymm2, xmm1      # ymm2 = xmm1[0],zero,xmm1[1],zero,xmm1[2],zero,xmm1[3],zero
+     1b5:      	vpaddq	ymm0, ymm0, ymm3
+     1b9:      	vextracti32x4	xmm1, ymm1, 0x1
+     1c0:      	vpaddq	ymm0, ymm0, ymm2
+     1c4:      	vpmovzxdq	ymm1, xmm1      # ymm1 = xmm1[0],zero,xmm1[1],zero,xmm1[2],zero,xmm1[3],zero
+     1c9:      	vpaddq	ymm0, ymm0, ymm1
+     1cd:      	vpaddq	ymm5, ymm5, ymm0
+     1d1:      	cmp	rax, rcx
+     1d4:      	jne	0x130 <g_256_base_bytesum+0x30>
+     1da:      	vextracti64x2	xmm0, ymm5, 0x1
+     1e1:      	vpaddq	xmm0, xmm0, xmm5
+     1e5:      	vpsrldq	xmm1, xmm0, 0x8         # xmm1 = xmm0[8,9,10,11,12,13,14,15],zero,zero,zero,zero,zero,zero,zero,zero
+     1ea:      	vpaddq	xmm1, xmm0, xmm1
+     1ee:      	vmovq	rax, xmm1
+     1f3:      	cmp	r8, rdx
+     1f6:      	je	0x400 <g_256_base_bytesum+0x300>
+     1fc:      	vmovdqa	xmm3, xmm0
+     200:      	vzeroupper
+     203:      	mov	rcx, r8
+     206:      	sub	rcx, rdx
+     209:      	lea	r10, [rcx - 0x1]
+     20d:      	cmp	r10, 0xe
+     211:      	jbe	0x2c5 <g_256_base_bytesum+0x1c5>
+     217:      	vmovdqu8	xmm0, xmmword ptr [r9 + rdx]
+     21e:      	vpmovzxbw	xmm1, xmm0      # xmm1 = xmm0[0],zero,xmm0[1],zero,xmm0[2],zero,xmm0[3],zero,xmm0[4],zero,xmm0[5],zero,xmm0[6],zero,xmm0[7],zero
+     223:      	vpsrldq	xmm0, xmm0, 0x8         # xmm0 = xmm0[8,9,10,11,12,13,14,15],zero,zero,zero,zero,zero,zero,zero,zero
+     228:      	vpmovzxbw	xmm0, xmm0      # xmm0 = xmm0[0],zero,xmm0[1],zero,xmm0[2],zero,xmm0[3],zero,xmm0[4],zero,xmm0[5],zero,xmm0[6],zero,xmm0[7],zero
+     22d:      	vpmovzxwd	xmm4, xmm1      # xmm4 = xmm1[0],zero,xmm1[1],zero,xmm1[2],zero,xmm1[3],zero
+     232:      	vpsrldq	xmm1, xmm1, 0x8         # xmm1 = xmm1[8,9,10,11,12,13,14,15],zero,zero,zero,zero,zero,zero,zero,zero
+     237:      	vpmovzxwd	xmm1, xmm1      # xmm1 = xmm1[0],zero,xmm1[1],zero,xmm1[2],zero,xmm1[3],zero
+     23c:      	vpmovzxdq	xmm5, xmm4      # xmm5 = xmm4[0],zero,xmm4[1],zero
+     241:      	vpsrldq	xmm4, xmm4, 0x8         # xmm4 = xmm4[8,9,10,11,12,13,14,15],zero,zero,zero,zero,zero,zero,zero,zero
+     246:      	vpmovzxdq	xmm4, xmm4      # xmm4 = xmm4[0],zero,xmm4[1],zero
+     24b:      	vpaddq	xmm4, xmm5, xmm4
+     24f:      	vpmovzxwd	xmm2, xmm0      # xmm2 = xmm0[0],zero,xmm0[1],zero,xmm0[2],zero,xmm0[3],zero
+     254:      	vpsrldq	xmm0, xmm0, 0x8         # xmm0 = xmm0[8,9,10,11,12,13,14,15],zero,zero,zero,zero,zero,zero,zero,zero
+     259:      	vpmovzxwd	xmm0, xmm0      # xmm0 = xmm0[0],zero,xmm0[1],zero,xmm0[2],zero,xmm0[3],zero
+     25e:      	vpaddq	xmm3, xmm4, xmm3
+     262:      	vpmovzxdq	xmm4, xmm1      # xmm4 = xmm1[0],zero,xmm1[1],zero
+     267:      	vpsrldq	xmm1, xmm1, 0x8         # xmm1 = xmm1[8,9,10,11,12,13,14,15],zero,zero,zero,zero,zero,zero,zero,zero
+     26c:      	vpmovzxdq	xmm1, xmm1      # xmm1 = xmm1[0],zero,xmm1[1],zero
+     271:      	vpaddq	xmm3, xmm4, xmm3
+     275:      	vpaddq	xmm1, xmm1, xmm3
+     279:      	vpmovzxdq	xmm3, xmm2      # xmm3 = xmm2[0],zero,xmm2[1],zero
+     27e:      	vpsrldq	xmm2, xmm2, 0x8         # xmm2 = xmm2[8,9,10,11,12,13,14,15],zero,zero,zero,zero,zero,zero,zero,zero
+     283:      	vpmovzxdq	xmm2, xmm2      # xmm2 = xmm2[0],zero,xmm2[1],zero
+     288:      	vpaddq	xmm1, xmm3, xmm1
+     28c:      	vpaddq	xmm2, xmm2, xmm1
+     290:      	vpmovzxdq	xmm1, xmm0      # xmm1 = xmm0[0],zero,xmm0[1],zero
+     295:      	vpsrldq	xmm0, xmm0, 0x8         # xmm0 = xmm0[8,9,10,11,12,13,14,15],zero,zero,zero,zero,zero,zero,zero,zero
+     29a:      	vpmovzxdq	xmm0, xmm0      # xmm0 = xmm0[0],zero,xmm0[1],zero
+     29f:      	vpaddq	xmm1, xmm1, xmm2
+     2a3:      	vpaddq	xmm0, xmm0, xmm1
+     2a7:      	vpsrldq	xmm1, xmm0, 0x8         # xmm1 = xmm0[8,9,10,11,12,13,14,15],zero,zero,zero,zero,zero,zero,zero,zero
+     2ac:      	vpaddq	xmm0, xmm0, xmm1
+     2b0:      	vmovq	rax, xmm0
+     2b5:      	test	cl, 0xf
+     2b8:      	je	0x3e4 <g_256_base_bytesum+0x2e4>
+     2be:      	and	rcx, -0x10
+     2c2:      	add	rdx, rcx
+     2c5:      	movzx	ecx, byte ptr [r9 + rdx]
+     2ca:      	add	rax, rcx
+     2cd:      	lea	rcx, [rdx + 0x1]
+     2d1:      	cmp	rcx, r8
+     2d4:      	jae	0x3e4 <g_256_base_bytesum+0x2e4>
+     2da:      	movzx	ecx, byte ptr [r9 + rdx + 0x1]
+     2e0:      	add	rax, rcx
+     2e3:      	lea	rcx, [rdx + 0x2]
+     2e7:      	cmp	rcx, r8
+     2ea:      	jae	0x3e4 <g_256_base_bytesum+0x2e4>
+     2f0:      	movzx	ecx, byte ptr [r9 + rdx + 0x2]
+     2f6:      	add	rax, rcx
+     2f9:      	lea	rcx, [rdx + 0x3]
+     2fd:      	cmp	rcx, r8
+     300:      	jae	0x3e4 <g_256_base_bytesum+0x2e4>
+     306:      	movzx	ecx, byte ptr [r9 + rdx + 0x3]
+     30c:      	add	rax, rcx
+     30f:      	lea	rcx, [rdx + 0x4]
+     313:      	cmp	rcx, r8
+     316:      	jae	0x3e4 <g_256_base_bytesum+0x2e4>
+     31c:      	movzx	ecx, byte ptr [r9 + rdx + 0x4]
+     322:      	add	rax, rcx
+     325:      	lea	rcx, [rdx + 0x5]
+     329:      	cmp	rcx, r8
+     32c:      	jae	0x3e4 <g_256_base_bytesum+0x2e4>
+     332:      	movzx	ecx, byte ptr [r9 + rdx + 0x5]
+     338:      	add	rax, rcx
+     33b:      	lea	rcx, [rdx + 0x6]
+     33f:      	cmp	rcx, r8
+     342:      	jae	0x3e4 <g_256_base_bytesum+0x2e4>
+     348:      	movzx	ecx, byte ptr [r9 + rdx + 0x6]
+     34e:      	add	rax, rcx
+     351:      	lea	rcx, [rdx + 0x7]
+     355:      	cmp	rcx, r8
+     358:      	jae	0x3e4 <g_256_base_bytesum+0x2e4>
+     35e:      	movzx	ecx, byte ptr [r9 + rdx + 0x7]
+     364:      	add	rax, rcx
+     367:      	lea	rcx, [rdx + 0x8]
+     36b:      	cmp	rcx, r8
+     36e:      	jae	0x3e4 <g_256_base_bytesum+0x2e4>
+     370:      	movzx	ecx, byte ptr [r9 + rdx + 0x8]
+     376:      	add	rax, rcx
+     379:      	lea	rcx, [rdx + 0x9]
+     37d:      	cmp	rcx, r8
+     380:      	jae	0x3e4 <g_256_base_bytesum+0x2e4>
+     382:      	movzx	ecx, byte ptr [r9 + rdx + 0x9]
+     388:      	add	rax, rcx
+     38b:      	lea	rcx, [rdx + 0xa]
+     38f:      	cmp	rcx, r8
+     392:      	jae	0x3e4 <g_256_base_bytesum+0x2e4>
+     394:      	movzx	ecx, byte ptr [r9 + rdx + 0xa]
+     39a:      	add	rax, rcx
+     39d:      	lea	rcx, [rdx + 0xb]
+     3a1:      	cmp	rcx, r8
+     3a4:      	jae	0x3e4 <g_256_base_bytesum+0x2e4>
+     3a6:      	movzx	ecx, byte ptr [r9 + rdx + 0xb]
+     3ac:      	add	rax, rcx
+     3af:      	lea	rcx, [rdx + 0xc]
+     3b3:      	cmp	rcx, r8
+     3b6:      	jae	0x3e4 <g_256_base_bytesum+0x2e4>
+     3b8:      	movzx	ecx, byte ptr [r9 + rdx + 0xc]
+     3be:      	add	rax, rcx
+     3c1:      	lea	rcx, [rdx + 0xd]
+     3c5:      	cmp	rcx, r8
+     3c8:      	jae	0x3e4 <g_256_base_bytesum+0x2e4>
+     3ca:      	movzx	ecx, byte ptr [r9 + rdx + 0xd]
+     3d0:      	add	rdx, 0xe
+     3d4:      	add	rax, rcx
+     3d7:      	cmp	rdx, r8
+     3da:      	jae	0x3e4 <g_256_base_bytesum+0x2e4>
+     3dc:      	movzx	edx, byte ptr [r9 + rdx]
+     3e1:      	add	rax, rdx
+     3e4:      	ret
+     3e5:      	nop	word ptr cs:[rax + rax]
+     3f0:      	xor	eax, eax
+     3f2:      	ret
+     3f3:      	vpxor	xmm3, xmm3, xmm3
+     3f7:      	xor	edx, edx
+     3f9:      	xor	eax, eax
+     3fb:      	jmp	0x203 <g_256_base_bytesum+0x103>
+     400:      	vzeroupper
+     403:      	ret
+     404:      	nop	dword ptr [rax + rax]
+     409:      	nop	word ptr cs:[rax + rax]
+     414:      	nop	word ptr cs:[rax + rax]
+     41f:      	nop	word ptr cs:[rax + rax]
+     42a:      	nop	word ptr cs:[rax + rax]
+     435:      	nop	word ptr cs:[rax + rax]
+
+0000000000000440 <g_256_base_double>:
+     440:      	test	rdx, rdx
+     443:      	je	0x510 <g_256_base_double+0xd0>
+     449:      	lea	rax, [rdx - 0x1]
+     44d:      	cmp	rax, 0x2
+     451:      	jbe	0x515 <g_256_base_double+0xd5>
+     457:      	mov	r8, rdx
+     45a:      	mov	rax, rcx
+     45d:      	vxorpd	xmm0, xmm0, xmm0
+     461:      	shr	r8, 0x2
+     465:      	shl	r8, 0x5
+     469:      	add	r8, rcx
+     46c:      	nop	word ptr [rax + rax]
+     475:      	nop	word ptr cs:[rax + rax]
+     480:      	vmovupd	ymm1, ymmword ptr [rax]
+     484:      	add	rax, 0x20
+     488:      	vmulpd	ymm1, ymm1, ymm1
+     48c:      	vaddsd	xmm0, xmm0, xmm1
+     490:      	vunpckhpd	xmm2, xmm1, xmm1 # xmm2 = xmm1[1,1]
+     494:      	vaddsd	xmm0, xmm0, xmm2
+     498:      	vextractf64x2	xmm2, ymm1, 0x1
+     49f:      	valignq	ymm1, ymm1, ymm1, 0x3   # ymm1 = ymm1[3,0,1,2]
+     4a6:      	vaddsd	xmm0, xmm0, xmm2
+     4aa:      	vaddsd	xmm0, xmm0, xmm1
+     4ae:      	cmp	rax, r8
+     4b1:      	jne	0x480 <g_256_base_double+0x40>
+     4b3:      	test	dl, 0x3
+     4b6:      	je	0x500 <g_256_base_double+0xc0>
+     4b8:      	mov	rax, rdx
+     4bb:      	and	rax, -0x4
+     4bf:      	vzeroupper
+     4c2:      	vmovsd	xmm1, qword ptr [rcx + 8*rax]
+     4c7:      	lea	r8, [rax + 0x1]
+     4cb:      	vfmadd231sd	xmm0, xmm1, xmm1 # xmm0 = (xmm1 * xmm1) + xmm0
+     4d0:      	cmp	r8, rdx
+     4d3:      	jae	0x4f4 <g_256_base_double+0xb4>
+     4d5:      	vmovsd	xmm1, qword ptr [rcx + 8*rax + 0x8]
+     4db:      	lea	r8, [rax + 0x2]
+     4df:      	vfmadd231sd	xmm0, xmm1, xmm1 # xmm0 = (xmm1 * xmm1) + xmm0
+     4e4:      	cmp	r8, rdx
+     4e7:      	jae	0x4f4 <g_256_base_double+0xb4>
+     4e9:      	vmovsd	xmm1, qword ptr [rcx + 8*rax + 0x10]
+     4ef:      	vfmadd231sd	xmm0, xmm1, xmm1 # xmm0 = (xmm1 * xmm1) + xmm0
+     4f4:      	ret
+     4f5:      	nop	word ptr cs:[rax + rax]
+     500:      	vzeroupper
+     503:      	ret
+     504:      	nop
+     505:      	nop	word ptr cs:[rax + rax]
+     510:      	vxorpd	xmm0, xmm0, xmm0
+     514:      	ret
+     515:      	xor	eax, eax
+     517:      	vxorpd	xmm0, xmm0, xmm0
+     51b:      	jmp	0x4c2 <g_256_base_double+0x82>
+     51d:      	nop
+     51f:      	nop	word ptr cs:[rax + rax]
+     52a:      	nop	word ptr cs:[rax + rax]
+     535:      	nop	word ptr cs:[rax + rax]
+
+0000000000000540 <g_256_base_squares>:
+     540:      	sub	rsp, 0x28
+     544:      	mov	rdx, r8
+     547:      	shr	rdx, 0x3
+     54b:      	call	0x440 <g_256_base_double>
+     550:      	vcvttsd2usi	rax, xmm0
+     556:      	add	rsp, 0x28
+     55a:      	ret
+     55b:      	nop
+     55c:      	nop
+     55d:      	nop
+     55e:      	nop
+     55f:      	nop
+     560:      	nop
+     561:      	nop
+     562:      	nop
+     563:      	nop
+     564:      	nop
+     565:      	nop
+     566:      	nop
+     567:      	nop
+     568:      	nop
+     569:      	nop
+     56a:      	nop
+     56b:      	nop
+     56c:      	nop
+     56d:      	nop
+     56e:      	nop
+     56f:      	nop
+     570:      	nop
+     571:      	nop
+     572:      	nop
+     573:      	nop
+     574:      	nop
+     575:      	nop
+     576:      	nop
+     577:      	nop
+     578:      	nop
+     579:      	nop
+     57a:      	nop
+     57b:      	nop
+     57c:      	nop
+     57d:      	nop
+     57e:      	nop
+     57f:      	nop
+
+g++ (x86_64-posix-seh-rev0, Built by MinGW-Builds project) 15.2.0
+-O3 -std=c++17 -march=znver4 -DID=g_256_fast -mprefer-vector-width=256 -ffast-math -DRELAXED
+
+g_256_fast.o:	file format coff-x86-64
+
+Disassembly of section .text:
+
+0000000000000000 <g_256_fast_double>:
+       0:      	test	rdx, rdx
+       3:      	je	0xc0 <g_256_fast_double+0xc0>
+       9:      	lea	rax, [rdx - 0x1]
+       d:      	cmp	rax, 0x2
+      11:      	jbe	0xc5 <g_256_fast_double+0xc5>
+      17:      	mov	r8, rdx
+      1a:      	mov	rax, rcx
+      1d:      	vxorpd	xmm1, xmm1, xmm1
+      21:      	shr	r8, 0x2
+      25:      	shl	r8, 0x5
+      29:      	add	r8, rcx
+      2c:      	nop	word ptr [rax + rax]
+      35:      	nop	word ptr cs:[rax + rax]
+      40:      	vmovupd	ymm0, ymmword ptr [rax]
+      44:      	add	rax, 0x20
+      48:      	vmulpd	ymm0, ymm0, ymm0
+      4c:      	vaddpd	ymm1, ymm1, ymm0
+      50:      	cmp	rax, r8
+      53:      	jne	0x40 <g_256_fast_double+0x40>
+      55:      	vextractf64x2	xmm0, ymm1, 0x1
+      5c:      	vaddpd	xmm1, xmm0, xmm1
+      60:      	vunpckhpd	xmm0, xmm1, xmm1 # xmm0 = xmm1[1,1]
+      64:      	vaddpd	xmm0, xmm0, xmm1
+      68:      	test	dl, 0x3
+      6b:      	je	0xb0 <g_256_fast_double+0xb0>
+      6d:      	mov	rax, rdx
+      70:      	and	rax, -0x4
+      74:      	vzeroupper
+      77:      	vmovsd	xmm1, qword ptr [rcx + 8*rax]
+      7c:      	lea	r8, [rax + 0x1]
+      80:      	vfmadd231sd	xmm0, xmm1, xmm1 # xmm0 = (xmm1 * xmm1) + xmm0
+      85:      	cmp	r8, rdx
+      88:      	jae	0xa9 <g_256_fast_double+0xa9>
+      8a:      	vmovsd	xmm1, qword ptr [rcx + 8*rax + 0x8]
+      90:      	lea	r8, [rax + 0x2]
+      94:      	vfmadd231sd	xmm0, xmm1, xmm1 # xmm0 = (xmm1 * xmm1) + xmm0
+      99:      	cmp	r8, rdx
+      9c:      	jae	0xa9 <g_256_fast_double+0xa9>
+      9e:      	vmovsd	xmm1, qword ptr [rcx + 8*rax + 0x10]
+      a4:      	vfmadd231sd	xmm0, xmm1, xmm1 # xmm0 = (xmm1 * xmm1) + xmm0
+      a9:      	ret
+      aa:      	nop	word ptr [rax + rax]
+      b0:      	vzeroupper
+      b3:      	ret
+      b4:      	nop
+      b5:      	nop	word ptr cs:[rax + rax]
+      c0:      	vxorpd	xmm0, xmm0, xmm0
+      c4:      	ret
+      c5:      	xor	eax, eax
+      c7:      	vxorpd	xmm0, xmm0, xmm0
+      cb:      	jmp	0x77 <g_256_fast_double+0x77>
+      cd:      	nop	dword ptr [rax]
+      d4:      	nop	word ptr cs:[rax + rax]
+      df:      	nop	word ptr cs:[rax + rax]
+      ea:      	nop	word ptr cs:[rax + rax]
+      f5:      	nop	word ptr cs:[rax + rax]
+
+0000000000000100 <g_256_fast_squares>:
+     100:      	sub	rsp, 0x28
+     104:      	mov	rdx, r8
+     107:      	shr	rdx, 0x3
+     10b:      	call	0x0 <g_256_fast_double>
+     110:      	vcvttsd2usi	rax, xmm0
+     116:      	add	rsp, 0x28
+     11a:      	ret
+     11b:      	nop
+     11c:      	nop
+     11d:      	nop
+     11e:      	nop
+     11f:      	nop
+     120:      	nop
+     121:      	nop
+     122:      	nop
+     123:      	nop
+     124:      	nop
+     125:      	nop
+     126:      	nop
+     127:      	nop
+     128:      	nop
+     129:      	nop
+     12a:      	nop
+     12b:      	nop
+     12c:      	nop
+     12d:      	nop
+     12e:      	nop
+     12f:      	nop
+     130:      	nop
+     131:      	nop
+     132:      	nop
+     133:      	nop
+     134:      	nop
+     135:      	nop
+     136:      	nop
+     137:      	nop
+     138:      	nop
+     139:      	nop
+     13a:      	nop
+     13b:      	nop
+     13c:      	nop
+     13d:      	nop
+     13e:      	nop
+     13f:      	nop
+
+g++ (x86_64-posix-seh-rev0, Built by MinGW-Builds project) 15.2.0
+-O3 -std=c++17 -march=znver4 -DID=g_512_base -mprefer-vector-width=512
+
+g_512_base.o:	file format coff-x86-64
+
+Disassembly of section .text:
+
+0000000000000000 <g_512_base_pop64>:
+       0:      	mov	r9, r8
+       3:      	shr	r9, 0x3
+       7:      	je	0x110 <g_512_base_pop64+0x110>
+       d:      	lea	rax, [r9 - 0x1]
+      11:      	cmp	rax, 0x6
+      15:      	jbe	0x113 <g_512_base_pop64+0x113>
+      1b:      	mov	rdx, r8
+      1e:      	and	r8, -0x40
+      22:      	mov	rax, rcx
+      25:      	vpxor	xmm0, xmm0, xmm0
+      29:      	shr	rdx, 0x6
+      2d:      	add	r8, rcx
+      30:      	nop	dword ptr [rax + rax]
+      35:      	nop	word ptr cs:[rax + rax]
+      40:      	vpopcntq	zmm1, zmmword ptr [rax]
+      46:      	add	rax, 0x40
+      4a:      	vpaddq	zmm0, zmm0, zmm1
+      50:      	cmp	rax, r8
+      53:      	jne	0x40 <g_512_base_pop64+0x40>
+      55:      	vextracti64x4	ymm1, zmm0, 0x1
+      5c:      	vpaddq	ymm1, ymm1, ymm0
+      60:      	vextracti64x2	xmm0, ymm1, 0x1
+      67:      	vpaddq	xmm0, xmm0, xmm1
+      6b:      	shl	rdx, 0x3
+      6f:      	vpsrldq	xmm2, xmm0, 0x8         # xmm2 = xmm0[8,9,10,11,12,13,14,15],zero,zero,zero,zero,zero,zero,zero,zero
+      74:      	vpaddq	xmm0, xmm0, xmm2
+      78:      	vmovq	rax, xmm0
+      7d:      	cmp	r9, rdx
+      80:      	je	0x100 <g_512_base_pop64+0x100>
+      82:      	mov	r8, r9
+      85:      	sub	r8, rdx
+      88:      	lea	r10, [r8 - 0x1]
+      8c:      	cmp	r10, 0x2
+      90:      	jbe	0xc3 <g_512_base_pop64+0xc3>
+      92:      	vpopcntq	ymm0, ymmword ptr [rcx + 8*rdx]
+      99:      	vpaddq	ymm1, ymm0, ymm1
+      9d:      	vextracti64x2	xmm0, ymm1, 0x1
+      a4:      	vpaddq	xmm0, xmm0, xmm1
+      a8:      	vpsrldq	xmm1, xmm0, 0x8         # xmm1 = xmm0[8,9,10,11,12,13,14,15],zero,zero,zero,zero,zero,zero,zero,zero
+      ad:      	vpaddq	xmm0, xmm0, xmm1
+      b1:      	vmovq	rax, xmm0
+      b6:      	test	r8b, 0x3
+      ba:      	je	0x100 <g_512_base_pop64+0x100>
+      bc:      	and	r8, -0x4
+      c0:      	add	rdx, r8
+      c3:      	popcnt	r10, qword ptr [rcx + 8*rdx]
+      c9:      	add	rax, r10
+      cc:      	lea	r10, [rdx + 0x1]
+      d0:      	lea	r8, [8*rdx]
+      d8:      	cmp	r10, r9
+      db:      	jae	0x100 <g_512_base_pop64+0x100>
+      dd:      	add	rdx, 0x2
+      e1:      	popcnt	r10, qword ptr [rcx + r8 + 0x8]
+      e8:      	add	rax, r10
+      eb:      	cmp	rdx, r9
+      ee:      	jae	0x100 <g_512_base_pop64+0x100>
+      f0:      	popcnt	rdx, qword ptr [rcx + r8 + 0x10]
+      f7:      	add	rax, rdx
+      fa:      	vzeroupper
+      fd:      	ret
+      fe:      	nop
+     100:      	vzeroupper
+     103:      	ret
+     104:      	nop
+     105:      	nop	word ptr cs:[rax + rax]
+     110:      	xor	eax, eax
+     112:      	ret
+     113:      	vpxor	xmm1, xmm1, xmm1
+     117:      	xor	edx, edx
+     119:      	xor	eax, eax
+     11b:      	jmp	0x82 <g_512_base_pop64+0x82>
+     120:      	nop	word ptr cs:[rax + rax]
+     12a:      	nop	word ptr cs:[rax + rax]
+     135:      	nop	word ptr cs:[rax + rax]
+
+0000000000000140 <g_512_base_bytesum>:
+     140:      	push	rbx
+     141:      	mov	r11, rcx
+     144:      	test	r8, r8
+     147:      	je	0x550 <g_512_base_bytesum+0x410>
+     14d:      	lea	rax, [r8 - 0x1]
+     151:      	cmp	rax, 0x3e
+     155:      	jbe	0x554 <g_512_base_bytesum+0x414>
+     15b:      	mov	r9, r8
+     15e:      	mov	rax, rcx
+     161:      	vpxor	xmm5, xmm5, xmm5
+     165:      	and	r9, -0x40
+     169:      	lea	rdx, [r9 + rcx]
+     16d:      	nop	dword ptr [rax]
+     170:      	vmovdqu8	zmm1, zmmword ptr [rax]
+     176:      	add	rax, 0x40
+     17a:      	vpmovzxbw	zmm2, ymm1      # zmm2 = ymm1[0],zero,ymm1[1],zero,ymm1[2],zero,ymm1[3],zero,ymm1[4],zero,ymm1[5],zero,ymm1[6],zero,ymm1[7],zero,ymm1[8],zero,ymm1[9],zero,ymm1[10],zero,ymm1[11],zero,ymm1[12],zero,ymm1[13],zero,ymm1[14],zero,ymm1[15],zero,ymm1[16],zero,ymm1[17],zero,ymm1[18],zero,ymm1[19],zero,ymm1[20],zero,ymm1[21],zero,ymm1[22],zero,ymm1[23],zero,ymm1[24],zero,ymm1[25],zero,ymm1[26],zero,ymm1[27],zero,ymm1[28],zero,ymm1[29],zero,ymm1[30],zero,ymm1[31],zero
+     180:      	vextracti64x4	ymm1, zmm1, 0x1
+     187:      	vpmovzxbw	zmm1, ymm1      # zmm1 = ymm1[0],zero,ymm1[1],zero,ymm1[2],zero,ymm1[3],zero,ymm1[4],zero,ymm1[5],zero,ymm1[6],zero,ymm1[7],zero,ymm1[8],zero,ymm1[9],zero,ymm1[10],zero,ymm1[11],zero,ymm1[12],zero,ymm1[13],zero,ymm1[14],zero,ymm1[15],zero,ymm1[16],zero,ymm1[17],zero,ymm1[18],zero,ymm1[19],zero,ymm1[20],zero,ymm1[21],zero,ymm1[22],zero,ymm1[23],zero,ymm1[24],zero,ymm1[25],zero,ymm1[26],zero,ymm1[27],zero,ymm1[28],zero,ymm1[29],zero,ymm1[30],zero,ymm1[31],zero
+     18d:      	vpmovzxwd	zmm4, ymm2      # zmm4 = ymm2[0],zero,ymm2[1],zero,ymm2[2],zero,ymm2[3],zero,ymm2[4],zero,ymm2[5],zero,ymm2[6],zero,ymm2[7],zero,ymm2[8],zero,ymm2[9],zero,ymm2[10],zero,ymm2[11],zero,ymm2[12],zero,ymm2[13],zero,ymm2[14],zero,ymm2[15],zero
+     193:      	vextracti64x4	ymm2, zmm2, 0x1
+     19a:      	vpmovzxwd	zmm2, ymm2      # zmm2 = ymm2[0],zero,ymm2[1],zero,ymm2[2],zero,ymm2[3],zero,ymm2[4],zero,ymm2[5],zero,ymm2[6],zero,ymm2[7],zero,ymm2[8],zero,ymm2[9],zero,ymm2[10],zero,ymm2[11],zero,ymm2[12],zero,ymm2[13],zero,ymm2[14],zero,ymm2[15],zero
+     1a0:      	vpmovzxwd	zmm3, ymm1      # zmm3 = ymm1[0],zero,ymm1[1],zero,ymm1[2],zero,ymm1[3],zero,ymm1[4],zero,ymm1[5],zero,ymm1[6],zero,ymm1[7],zero,ymm1[8],zero,ymm1[9],zero,ymm1[10],zero,ymm1[11],zero,ymm1[12],zero,ymm1[13],zero,ymm1[14],zero,ymm1[15],zero
+     1a6:      	vpmovzxdq	zmm0, ymm4      # zmm0 = ymm4[0],zero,ymm4[1],zero,ymm4[2],zero,ymm4[3],zero,ymm4[4],zero,ymm4[5],zero,ymm4[6],zero,ymm4[7],zero
+     1ac:      	vextracti32x8	ymm4, zmm4, 0x1
+     1b3:      	vpmovzxdq	zmm4, ymm4      # zmm4 = ymm4[0],zero,ymm4[1],zero,ymm4[2],zero,ymm4[3],zero,ymm4[4],zero,ymm4[5],zero,ymm4[6],zero,ymm4[7],zero
+     1b9:      	vextracti64x4	ymm1, zmm1, 0x1
+     1c0:      	vpmovzxwd	zmm1, ymm1      # zmm1 = ymm1[0],zero,ymm1[1],zero,ymm1[2],zero,ymm1[3],zero,ymm1[4],zero,ymm1[5],zero,ymm1[6],zero,ymm1[7],zero,ymm1[8],zero,ymm1[9],zero,ymm1[10],zero,ymm1[11],zero,ymm1[12],zero,ymm1[13],zero,ymm1[14],zero,ymm1[15],zero
+     1c6:      	vpaddq	zmm0, zmm0, zmm4
+     1cc:      	vpmovzxdq	zmm4, ymm2      # zmm4 = ymm2[0],zero,ymm2[1],zero,ymm2[2],zero,ymm2[3],zero,ymm2[4],zero,ymm2[5],zero,ymm2[6],zero,ymm2[7],zero
+     1d2:      	vextracti32x8	ymm2, zmm2, 0x1
+     1d9:      	vpmovzxdq	zmm2, ymm2      # zmm2 = ymm2[0],zero,ymm2[1],zero,ymm2[2],zero,ymm2[3],zero,ymm2[4],zero,ymm2[5],zero,ymm2[6],zero,ymm2[7],zero
+     1df:      	vpaddq	zmm0, zmm0, zmm4
+     1e5:      	vpaddq	zmm0, zmm0, zmm2
+     1eb:      	vpmovzxdq	zmm2, ymm3      # zmm2 = ymm3[0],zero,ymm3[1],zero,ymm3[2],zero,ymm3[3],zero,ymm3[4],zero,ymm3[5],zero,ymm3[6],zero,ymm3[7],zero
+     1f1:      	vextracti32x8	ymm3, zmm3, 0x1
+     1f8:      	vpmovzxdq	zmm3, ymm3      # zmm3 = ymm3[0],zero,ymm3[1],zero,ymm3[2],zero,ymm3[3],zero,ymm3[4],zero,ymm3[5],zero,ymm3[6],zero,ymm3[7],zero
+     1fe:      	vpaddq	zmm0, zmm0, zmm2
+     204:      	vpmovzxdq	zmm2, ymm1      # zmm2 = ymm1[0],zero,ymm1[1],zero,ymm1[2],zero,ymm1[3],zero,ymm1[4],zero,ymm1[5],zero,ymm1[6],zero,ymm1[7],zero
+     20a:      	vextracti32x8	ymm1, zmm1, 0x1
+     211:      	vpmovzxdq	zmm1, ymm1      # zmm1 = ymm1[0],zero,ymm1[1],zero,ymm1[2],zero,ymm1[3],zero,ymm1[4],zero,ymm1[5],zero,ymm1[6],zero,ymm1[7],zero
+     217:      	vpaddq	zmm0, zmm0, zmm3
+     21d:      	vpaddq	zmm0, zmm0, zmm2
+     223:      	vpaddq	zmm0, zmm0, zmm1
+     229:      	vpaddq	zmm5, zmm5, zmm0
+     22f:      	cmp	rdx, rax
+     232:      	jne	0x170 <g_512_base_bytesum+0x30>
+     238:      	vextracti64x4	ymm0, zmm5, 0x1
+     23f:      	vpaddq	ymm0, ymm0, ymm5
+     243:      	vextracti64x2	xmm1, ymm0, 0x1
+     24a:      	vpaddq	xmm1, xmm1, xmm0
+     24e:      	vpsrldq	xmm2, xmm1, 0x8         # xmm2 = xmm1[8,9,10,11,12,13,14,15],zero,zero,zero,zero,zero,zero,zero,zero
+     253:      	vpaddq	xmm1, xmm1, xmm2
+     257:      	vmovq	rax, xmm1
+     25c:      	cmp	r8, r9
+     25f:      	je	0x540 <g_512_base_bytesum+0x400>
+     265:      	vmovdqa	ymm4, ymm0
+     269:      	mov	rcx, r8
+     26c:      	sub	rcx, r9
+     26f:      	lea	rdx, [rcx - 0x1]
+     273:      	cmp	rdx, 0x1e
+     277:      	jbe	0x562 <g_512_base_bytesum+0x422>
+     27d:      	vmovdqu8	ymm0, ymmword ptr [r11 + r9]
+     284:      	vpmovzxbw	ymm1, xmm0      # ymm1 = xmm0[0],zero,xmm0[1],zero,xmm0[2],zero,xmm0[3],zero,xmm0[4],zero,xmm0[5],zero,xmm0[6],zero,xmm0[7],zero,xmm0[8],zero,xmm0[9],zero,xmm0[10],zero,xmm0[11],zero,xmm0[12],zero,xmm0[13],zero,xmm0[14],zero,xmm0[15],zero
+     289:      	vextracti32x4	xmm0, ymm0, 0x1
+     290:      	vpmovzxwd	ymm3, xmm1      # ymm3 = xmm1[0],zero,xmm1[1],zero,xmm1[2],zero,xmm1[3],zero,xmm1[4],zero,xmm1[5],zero,xmm1[6],zero,xmm1[7],zero
+     295:      	vextracti32x4	xmm1, ymm1, 0x1
+     29c:      	vpmovzxdq	ymm5, xmm3      # ymm5 = xmm3[0],zero,xmm3[1],zero,xmm3[2],zero,xmm3[3],zero
+     2a1:      	vextracti32x4	xmm3, ymm3, 0x1
+     2a8:      	vpmovzxdq	ymm3, xmm3      # ymm3 = xmm3[0],zero,xmm3[1],zero,xmm3[2],zero,xmm3[3],zero
+     2ad:      	vpmovzxwd	ymm1, xmm1      # ymm1 = xmm1[0],zero,xmm1[1],zero,xmm1[2],zero,xmm1[3],zero,xmm1[4],zero,xmm1[5],zero,xmm1[6],zero,xmm1[7],zero
+     2b2:      	vpaddq	ymm3, ymm5, ymm3
+     2b6:      	vpmovzxbw	ymm0, xmm0      # ymm0 = xmm0[0],zero,xmm0[1],zero,xmm0[2],zero,xmm0[3],zero,xmm0[4],zero,xmm0[5],zero,xmm0[6],zero,xmm0[7],zero,xmm0[8],zero,xmm0[9],zero,xmm0[10],zero,xmm0[11],zero,xmm0[12],zero,xmm0[13],zero,xmm0[14],zero,xmm0[15],zero
+     2bb:      	vpaddq	ymm3, ymm3, ymm4
+     2bf:      	vpmovzxdq	ymm4, xmm1      # ymm4 = xmm1[0],zero,xmm1[1],zero,xmm1[2],zero,xmm1[3],zero
+     2c4:      	vextracti32x4	xmm1, ymm1, 0x1
+     2cb:      	vpmovzxwd	ymm2, xmm0      # ymm2 = xmm0[0],zero,xmm0[1],zero,xmm0[2],zero,xmm0[3],zero,xmm0[4],zero,xmm0[5],zero,xmm0[6],zero,xmm0[7],zero
+     2d0:      	vpaddq	ymm3, ymm4, ymm3
+     2d4:      	vpmovzxdq	ymm1, xmm1      # ymm1 = xmm1[0],zero,xmm1[1],zero,xmm1[2],zero,xmm1[3],zero
+     2d9:      	vpaddq	ymm1, ymm1, ymm3
+     2dd:      	vextracti32x4	xmm0, ymm0, 0x1
+     2e4:      	vpmovzxdq	ymm3, xmm2      # ymm3 = xmm2[0],zero,xmm2[1],zero,xmm2[2],zero,xmm2[3],zero
+     2e9:      	vextracti32x4	xmm2, ymm2, 0x1
+     2f0:      	vpmovzxwd	ymm0, xmm0      # ymm0 = xmm0[0],zero,xmm0[1],zero,xmm0[2],zero,xmm0[3],zero,xmm0[4],zero,xmm0[5],zero,xmm0[6],zero,xmm0[7],zero
+     2f5:      	vpaddq	ymm1, ymm3, ymm1
+     2f9:      	vpmovzxdq	ymm2, xmm2      # ymm2 = xmm2[0],zero,xmm2[1],zero,xmm2[2],zero,xmm2[3],zero
+     2fe:      	vpaddq	ymm2, ymm2, ymm1
+     302:      	vpmovzxdq	ymm1, xmm0      # ymm1 = xmm0[0],zero,xmm0[1],zero,xmm0[2],zero,xmm0[3],zero
+     307:      	vextracti32x4	xmm0, ymm0, 0x1
+     30e:      	vpaddq	ymm1, ymm1, ymm2
+     312:      	vpmovzxdq	ymm0, xmm0      # ymm0 = xmm0[0],zero,xmm0[1],zero,xmm0[2],zero,xmm0[3],zero
+     317:      	vpaddq	ymm0, ymm0, ymm1
+     31b:      	vextracti64x2	xmm1, ymm0, 0x1
+     322:      	vpaddq	xmm0, xmm1, xmm0
+     326:      	vpsrldq	xmm1, xmm0, 0x8         # xmm1 = xmm0[8,9,10,11,12,13,14,15],zero,zero,zero,zero,zero,zero,zero,zero
+     32b:      	vpaddq	xmm1, xmm0, xmm1
+     32f:      	vmovq	rax, xmm1
+     334:      	test	cl, 0x1f
+     337:      	je	0x540 <g_512_base_bytesum+0x400>
+     33d:      	mov	r10, rcx
+     340:      	vmovdqa	xmm3, xmm0
+     344:      	and	r10, -0x20
+     348:      	lea	rdx, [r9 + r10]
+     34c:      	sub	rcx, r10
+     34f:      	lea	rbx, [rcx - 0x1]
+     353:      	cmp	rbx, 0xe
+     357:      	jbe	0x40e <g_512_base_bytesum+0x2ce>
+     35d:      	add	r9, r11
+     360:      	vmovdqu8	xmm0, xmmword ptr [r9 + r10]
+     367:      	vpmovzxbw	xmm1, xmm0      # xmm1 = xmm0[0],zero,xmm0[1],zero,xmm0[2],zero,xmm0[3],zero,xmm0[4],zero,xmm0[5],zero,xmm0[6],zero,xmm0[7],zero
+     36c:      	vpsrldq	xmm0, xmm0, 0x8         # xmm0 = xmm0[8,9,10,11,12,13,14,15],zero,zero,zero,zero,zero,zero,zero,zero
+     371:      	vpmovzxbw	xmm0, xmm0      # xmm0 = xmm0[0],zero,xmm0[1],zero,xmm0[2],zero,xmm0[3],zero,xmm0[4],zero,xmm0[5],zero,xmm0[6],zero,xmm0[7],zero
+     376:      	vpmovzxwd	xmm4, xmm1      # xmm4 = xmm1[0],zero,xmm1[1],zero,xmm1[2],zero,xmm1[3],zero
+     37b:      	vpsrldq	xmm1, xmm1, 0x8         # xmm1 = xmm1[8,9,10,11,12,13,14,15],zero,zero,zero,zero,zero,zero,zero,zero
+     380:      	vpmovzxwd	xmm1, xmm1      # xmm1 = xmm1[0],zero,xmm1[1],zero,xmm1[2],zero,xmm1[3],zero
+     385:      	vpmovzxdq	xmm5, xmm4      # xmm5 = xmm4[0],zero,xmm4[1],zero
+     38a:      	vpsrldq	xmm4, xmm4, 0x8         # xmm4 = xmm4[8,9,10,11,12,13,14,15],zero,zero,zero,zero,zero,zero,zero,zero
+     38f:      	vpmovzxdq	xmm4, xmm4      # xmm4 = xmm4[0],zero,xmm4[1],zero
+     394:      	vpaddq	xmm4, xmm5, xmm4
+     398:      	vpmovzxwd	xmm2, xmm0      # xmm2 = xmm0[0],zero,xmm0[1],zero,xmm0[2],zero,xmm0[3],zero
+     39d:      	vpsrldq	xmm0, xmm0, 0x8         # xmm0 = xmm0[8,9,10,11,12,13,14,15],zero,zero,zero,zero,zero,zero,zero,zero
+     3a2:      	vpmovzxwd	xmm0, xmm0      # xmm0 = xmm0[0],zero,xmm0[1],zero,xmm0[2],zero,xmm0[3],zero
+     3a7:      	vpaddq	xmm3, xmm4, xmm3
+     3ab:      	vpmovzxdq	xmm4, xmm1      # xmm4 = xmm1[0],zero,xmm1[1],zero
+     3b0:      	vpsrldq	xmm1, xmm1, 0x8         # xmm1 = xmm1[8,9,10,11,12,13,14,15],zero,zero,zero,zero,zero,zero,zero,zero
+     3b5:      	vpmovzxdq	xmm1, xmm1      # xmm1 = xmm1[0],zero,xmm1[1],zero
+     3ba:      	vpaddq	xmm3, xmm4, xmm3
+     3be:      	vpaddq	xmm1, xmm1, xmm3
+     3c2:      	vpmovzxdq	xmm3, xmm2      # xmm3 = xmm2[0],zero,xmm2[1],zero
+     3c7:      	vpsrldq	xmm2, xmm2, 0x8         # xmm2 = xmm2[8,9,10,11,12,13,14,15],zero,zero,zero,zero,zero,zero,zero,zero
+     3cc:      	vpmovzxdq	xmm2, xmm2      # xmm2 = xmm2[0],zero,xmm2[1],zero
+     3d1:      	vpaddq	xmm1, xmm3, xmm1
+     3d5:      	vpaddq	xmm2, xmm2, xmm1
+     3d9:      	vpmovzxdq	xmm1, xmm0      # xmm1 = xmm0[0],zero,xmm0[1],zero
+     3de:      	vpsrldq	xmm0, xmm0, 0x8         # xmm0 = xmm0[8,9,10,11,12,13,14,15],zero,zero,zero,zero,zero,zero,zero,zero
+     3e3:      	vpmovzxdq	xmm0, xmm0      # xmm0 = xmm0[0],zero,xmm0[1],zero
+     3e8:      	vpaddq	xmm1, xmm1, xmm2
+     3ec:      	vpaddq	xmm0, xmm0, xmm1
+     3f0:      	vpsrldq	xmm1, xmm0, 0x8         # xmm1 = xmm0[8,9,10,11,12,13,14,15],zero,zero,zero,zero,zero,zero,zero,zero
+     3f5:      	vpaddq	xmm0, xmm0, xmm1
+     3f9:      	vmovq	rax, xmm0
+     3fe:      	test	cl, 0xf
+     401:      	je	0x540 <g_512_base_bytesum+0x400>
+     407:      	and	rcx, -0x10
+     40b:      	add	rdx, rcx
+     40e:      	movzx	ecx, byte ptr [r11 + rdx]
+     413:      	add	rax, rcx
+     416:      	lea	rcx, [rdx + 0x1]
+     41a:      	cmp	rcx, r8
+     41d:      	jae	0x540 <g_512_base_bytesum+0x400>
+     423:      	movzx	ecx, byte ptr [r11 + rdx + 0x1]
+     429:      	add	rax, rcx
+     42c:      	lea	rcx, [rdx + 0x2]
+     430:      	cmp	rcx, r8
+     433:      	jae	0x540 <g_512_base_bytesum+0x400>
+     439:      	movzx	ecx, byte ptr [r11 + rdx + 0x2]
+     43f:      	add	rax, rcx
+     442:      	lea	rcx, [rdx + 0x3]
+     446:      	cmp	rcx, r8
+     449:      	jae	0x540 <g_512_base_bytesum+0x400>
+     44f:      	movzx	ecx, byte ptr [r11 + rdx + 0x3]
+     455:      	add	rax, rcx
+     458:      	lea	rcx, [rdx + 0x4]
+     45c:      	cmp	rcx, r8
+     45f:      	jae	0x540 <g_512_base_bytesum+0x400>
+     465:      	movzx	ecx, byte ptr [r11 + rdx + 0x4]
+     46b:      	add	rax, rcx
+     46e:      	lea	rcx, [rdx + 0x5]
+     472:      	cmp	rcx, r8
+     475:      	jae	0x540 <g_512_base_bytesum+0x400>
+     47b:      	movzx	ecx, byte ptr [r11 + rdx + 0x5]
+     481:      	add	rax, rcx
+     484:      	lea	rcx, [rdx + 0x6]
+     488:      	cmp	rcx, r8
+     48b:      	jae	0x540 <g_512_base_bytesum+0x400>
+     491:      	movzx	ecx, byte ptr [r11 + rdx + 0x6]
+     497:      	add	rax, rcx
+     49a:      	lea	rcx, [rdx + 0x7]
+     49e:      	cmp	rcx, r8
+     4a1:      	jae	0x540 <g_512_base_bytesum+0x400>
+     4a7:      	movzx	ecx, byte ptr [r11 + rdx + 0x7]
+     4ad:      	add	rax, rcx
+     4b0:      	lea	rcx, [rdx + 0x8]
+     4b4:      	cmp	rcx, r8
+     4b7:      	jae	0x540 <g_512_base_bytesum+0x400>
+     4bd:      	movzx	ecx, byte ptr [r11 + rdx + 0x8]
+     4c3:      	add	rax, rcx
+     4c6:      	lea	rcx, [rdx + 0x9]
+     4ca:      	cmp	rcx, r8
+     4cd:      	jae	0x540 <g_512_base_bytesum+0x400>
+     4cf:      	movzx	ecx, byte ptr [r11 + rdx + 0x9]
+     4d5:      	add	rax, rcx
+     4d8:      	lea	rcx, [rdx + 0xa]
+     4dc:      	cmp	rcx, r8
+     4df:      	jae	0x540 <g_512_base_bytesum+0x400>
+     4e1:      	movzx	ecx, byte ptr [r11 + rdx + 0xa]
+     4e7:      	add	rax, rcx
+     4ea:      	lea	rcx, [rdx + 0xb]
+     4ee:      	cmp	rcx, r8
+     4f1:      	jae	0x540 <g_512_base_bytesum+0x400>
+     4f3:      	movzx	ecx, byte ptr [r11 + rdx + 0xb]
+     4f9:      	add	rax, rcx
+     4fc:      	lea	rcx, [rdx + 0xc]
+     500:      	cmp	rcx, r8
+     503:      	jae	0x540 <g_512_base_bytesum+0x400>
+     505:      	movzx	ecx, byte ptr [r11 + rdx + 0xc]
+     50b:      	add	rax, rcx
+     50e:      	lea	rcx, [rdx + 0xd]
+     512:      	cmp	rcx, r8
+     515:      	jae	0x540 <g_512_base_bytesum+0x400>
+     517:      	movzx	ecx, byte ptr [r11 + rdx + 0xd]
+     51d:      	add	rdx, 0xe
+     521:      	add	rax, rcx
+     524:      	cmp	rdx, r8
+     527:      	jae	0x540 <g_512_base_bytesum+0x400>
+     529:      	movzx	edx, byte ptr [r11 + rdx]
+     52e:      	add	rax, rdx
+     531:      	vzeroupper
+     534:      	pop	rbx
+     535:      	ret
+     536:      	nop	word ptr cs:[rax + rax]
+     540:      	vzeroupper
+     543:      	pop	rbx
+     544:      	ret
+     545:      	nop	word ptr cs:[rax + rax]
+     550:      	xor	eax, eax
+     552:      	pop	rbx
+     553:      	ret
+     554:      	vpxor	xmm4, xmm4, xmm4
+     558:      	xor	r9d, r9d
+     55b:      	xor	eax, eax
+     55d:      	jmp	0x269 <g_512_base_bytesum+0x129>
+     562:      	vmovq	xmm3, rax
+     567:      	mov	rdx, r9
+     56a:      	xor	r10d, r10d
+     56d:      	jmp	0x34c <g_512_base_bytesum+0x20c>
+     572:      	nop	dword ptr [rax]
+     575:      	nop	word ptr cs:[rax + rax]
+
+0000000000000580 <g_512_base_double>:
+     580:      	test	rdx, rdx
+     583:      	je	0x6b0 <g_512_base_double+0x130>
+     589:      	lea	rax, [rdx - 0x1]
+     58d:      	cmp	rax, 0x6
+     591:      	jbe	0x6b5 <g_512_base_double+0x135>
+     597:      	mov	r8, rdx
+     59a:      	mov	rax, rcx
+     59d:      	vxorpd	xmm0, xmm0, xmm0
+     5a1:      	shr	r8, 0x3
+     5a5:      	shl	r8, 0x6
+     5a9:      	add	r8, rcx
+     5ac:      	nop	dword ptr [rax]
+     5b0:      	vmovupd	zmm1, zmmword ptr [rax]
+     5b6:      	add	rax, 0x40
+     5ba:      	vmulpd	zmm1, zmm1, zmm1
+     5c0:      	vaddsd	xmm0, xmm0, xmm1
+     5c4:      	vunpckhpd	xmm3, xmm1, xmm1 # xmm3 = xmm1[1,1]
+     5c8:      	valignq	ymm2, ymm1, ymm1, 0x3   # ymm2 = ymm1[3,0,1,2]
+     5cf:      	vaddsd	xmm0, xmm0, xmm3
+     5d3:      	vextractf64x2	xmm3, ymm1, 0x1
+     5da:      	vextractf64x4	ymm1, zmm1, 0x1
+     5e1:      	vaddsd	xmm0, xmm0, xmm3
+     5e5:      	vaddsd	xmm0, xmm0, xmm2
+     5e9:      	vunpckhpd	xmm2, xmm1, xmm1 # xmm2 = xmm1[1,1]
+     5ed:      	vaddsd	xmm0, xmm0, xmm1
+     5f1:      	vaddsd	xmm0, xmm0, xmm2
+     5f5:      	vextractf64x2	xmm2, ymm1, 0x1
+     5fc:      	valignq	ymm1, ymm1, ymm1, 0x3   # ymm1 = ymm1[3,0,1,2]
+     603:      	vaddsd	xmm0, xmm0, xmm2
+     607:      	vaddsd	xmm0, xmm0, xmm1
+     60b:      	cmp	rax, r8
+     60e:      	jne	0x5b0 <g_512_base_double+0x30>
+     610:      	test	dl, 0x7
+     613:      	je	0x6a0 <g_512_base_double+0x120>
+     619:      	mov	rax, rdx
+     61c:      	and	rax, -0x8
+     620:      	mov	r8, rdx
+     623:      	sub	r8, rax
+     626:      	lea	r9, [r8 - 0x1]
+     62a:      	cmp	r9, 0x2
+     62e:      	jbe	0x668 <g_512_base_double+0xe8>
+     630:      	vmovupd	ymm1, ymmword ptr [rcx + 8*rax]
+     635:      	vmulpd	ymm1, ymm1, ymm1
+     639:      	vaddsd	xmm0, xmm0, xmm1
+     63d:      	vunpckhpd	xmm2, xmm1, xmm1 # xmm2 = xmm1[1,1]
+     641:      	vaddsd	xmm0, xmm0, xmm2
+     645:      	vextractf64x2	xmm2, ymm1, 0x1
+     64c:      	valignq	ymm1, ymm1, ymm1, 0x3   # ymm1 = ymm1[3,0,1,2]
+     653:      	vaddsd	xmm0, xmm0, xmm2
+     657:      	vaddsd	xmm0, xmm0, xmm1
+     65b:      	test	r8b, 0x3
+     65f:      	je	0x6a0 <g_512_base_double+0x120>
+     661:      	and	r8, -0x4
+     665:      	add	rax, r8
+     668:      	vmovsd	xmm1, qword ptr [rcx + 8*rax]
+     66d:      	lea	r8, [rax + 0x1]
+     671:      	vfmadd231sd	xmm0, xmm1, xmm1 # xmm0 = (xmm1 * xmm1) + xmm0
+     676:      	cmp	r8, rdx
+     679:      	jae	0x6a0 <g_512_base_double+0x120>
+     67b:      	vmovsd	xmm1, qword ptr [rcx + 8*rax + 0x8]
+     681:      	lea	r8, [rax + 0x2]
+     685:      	vfmadd231sd	xmm0, xmm1, xmm1 # xmm0 = (xmm1 * xmm1) + xmm0
+     68a:      	cmp	r8, rdx
+     68d:      	jae	0x6a0 <g_512_base_double+0x120>
+     68f:      	vmovsd	xmm1, qword ptr [rcx + 8*rax + 0x10]
+     695:      	vfmadd231sd	xmm0, xmm1, xmm1 # xmm0 = (xmm1 * xmm1) + xmm0
+     69a:      	vzeroupper
+     69d:      	ret
+     69e:      	nop
+     6a0:      	vzeroupper
+     6a3:      	ret
+     6a4:      	nop
+     6a5:      	nop	word ptr cs:[rax + rax]
+     6b0:      	vxorpd	xmm0, xmm0, xmm0
+     6b4:      	ret
+     6b5:      	xor	eax, eax
+     6b7:      	vxorpd	xmm0, xmm0, xmm0
+     6bb:      	jmp	0x620 <g_512_base_double+0xa0>
+
+00000000000006c0 <g_512_base_squares>:
+     6c0:      	sub	rsp, 0x28
+     6c4:      	mov	rdx, r8
+     6c7:      	shr	rdx, 0x3
+     6cb:      	call	0x580 <g_512_base_double>
+     6d0:      	vcvttsd2usi	rax, xmm0
+     6d6:      	add	rsp, 0x28
+     6da:      	ret
+     6db:      	nop
+     6dc:      	nop
+     6dd:      	nop
+     6de:      	nop
+     6df:      	nop
+     6e0:      	nop
+     6e1:      	nop
+     6e2:      	nop
+     6e3:      	nop
+     6e4:      	nop
+     6e5:      	nop
+     6e6:      	nop
+     6e7:      	nop
+     6e8:      	nop
+     6e9:      	nop
+     6ea:      	nop
+     6eb:      	nop
+     6ec:      	nop
+     6ed:      	nop
+     6ee:      	nop
+     6ef:      	nop
+     6f0:      	nop
+     6f1:      	nop
+     6f2:      	nop
+     6f3:      	nop
+     6f4:      	nop
+     6f5:      	nop
+     6f6:      	nop
+     6f7:      	nop
+     6f8:      	nop
+     6f9:      	nop
+     6fa:      	nop
+     6fb:      	nop
+     6fc:      	nop
+     6fd:      	nop
+     6fe:      	nop
+     6ff:      	nop
+
+g++ (x86_64-posix-seh-rev0, Built by MinGW-Builds project) 15.2.0
+-O3 -std=c++17 -march=znver4 -DID=g_512_fast -mprefer-vector-width=512 -ffast-math -DRELAXED
+
+g_512_fast.o:	file format coff-x86-64
+
+Disassembly of section .text:
+
+0000000000000000 <g_512_fast_double>:
+       0:      	test	rdx, rdx
+       3:      	je	0x100 <g_512_fast_double+0x100>
+       9:      	lea	rax, [rdx - 0x1]
+       d:      	cmp	rax, 0x6
+      11:      	jbe	0x105 <g_512_fast_double+0x105>
+      17:      	mov	r8, rdx
+      1a:      	mov	rax, rcx
+      1d:      	vxorpd	xmm1, xmm1, xmm1
+      21:      	shr	r8, 0x3
+      25:      	shl	r8, 0x6
+      29:      	add	r8, rcx
+      2c:      	nop	word ptr [rax + rax]
+      35:      	nop	word ptr cs:[rax + rax]
+      40:      	vmovupd	zmm0, zmmword ptr [rax]
+      46:      	add	rax, 0x40
+      4a:      	vfmadd231pd	zmm1, zmm0, zmm0 # zmm1 = (zmm0 * zmm0) + zmm1
+      50:      	cmp	rax, r8
+      53:      	jne	0x40 <g_512_fast_double+0x40>
+      55:      	vextractf64x4	ymm0, zmm1, 0x1
+      5c:      	vaddpd	ymm1, ymm0, ymm1
+      60:      	vextractf64x2	xmm2, ymm1, 0x1
+      67:      	vaddpd	xmm2, xmm2, xmm1
+      6b:      	vunpckhpd	xmm0, xmm2, xmm2 # xmm0 = xmm2[1,1]
+      6f:      	vaddpd	xmm0, xmm0, xmm2
+      73:      	test	dl, 0x7
+      76:      	je	0xf0 <g_512_fast_double+0xf0>
+      78:      	mov	rax, rdx
+      7b:      	and	rax, -0x8
+      7f:      	mov	r8, rdx
+      82:      	sub	r8, rax
+      85:      	lea	r9, [r8 - 0x1]
+      89:      	cmp	r9, 0x2
+      8d:      	jbe	0xb9 <g_512_fast_double+0xb9>
+      8f:      	vmovupd	ymm0, ymmword ptr [rcx + 8*rax]
+      94:      	vfmadd132pd	ymm0, ymm1, ymm0 # ymm0 = (ymm0 * ymm0) + ymm1
+      99:      	vextractf64x2	xmm1, ymm0, 0x1
+      a0:      	vaddpd	xmm1, xmm1, xmm0
+      a4:      	vunpckhpd	xmm0, xmm1, xmm1 # xmm0 = xmm1[1,1]
+      a8:      	vaddpd	xmm0, xmm0, xmm1
+      ac:      	test	r8b, 0x3
+      b0:      	je	0xf0 <g_512_fast_double+0xf0>
+      b2:      	and	r8, -0x4
+      b6:      	add	rax, r8
+      b9:      	vmovsd	xmm1, qword ptr [rcx + 8*rax]
+      be:      	lea	r8, [rax + 0x1]
+      c2:      	vfmadd231sd	xmm0, xmm1, xmm1 # xmm0 = (xmm1 * xmm1) + xmm0
+      c7:      	cmp	r8, rdx
+      ca:      	jae	0xf0 <g_512_fast_double+0xf0>
+      cc:      	vmovsd	xmm1, qword ptr [rcx + 8*rax + 0x8]
+      d2:      	lea	r8, [rax + 0x2]
+      d6:      	vfmadd231sd	xmm0, xmm1, xmm1 # xmm0 = (xmm1 * xmm1) + xmm0
+      db:      	cmp	r8, rdx
+      de:      	jae	0xf0 <g_512_fast_double+0xf0>
+      e0:      	vmovsd	xmm1, qword ptr [rcx + 8*rax + 0x10]
+      e6:      	vfmadd231sd	xmm0, xmm1, xmm1 # xmm0 = (xmm1 * xmm1) + xmm0
+      eb:      	vzeroupper
+      ee:      	ret
+      ef:      	nop
+      f0:      	vzeroupper
+      f3:      	ret
+      f4:      	nop
+      f5:      	nop	word ptr cs:[rax + rax]
+     100:      	vxorpd	xmm0, xmm0, xmm0
+     104:      	ret
+     105:      	vxorpd	xmm1, xmm1, xmm1
+     109:      	xor	eax, eax
+     10b:      	vxorpd	xmm0, xmm0, xmm0
+     10f:      	jmp	0x7f <g_512_fast_double+0x7f>
+     114:      	nop	word ptr cs:[rax + rax]
+     11f:      	nop	word ptr cs:[rax + rax]
+     12a:      	nop	word ptr cs:[rax + rax]
+     135:      	nop	word ptr cs:[rax + rax]
+
+0000000000000140 <g_512_fast_squares>:
+     140:      	sub	rsp, 0x28
+     144:      	mov	rdx, r8
+     147:      	shr	rdx, 0x3
+     14b:      	call	0x0 <g_512_fast_double>
+     150:      	vcvttsd2usi	rax, xmm0
+     156:      	add	rsp, 0x28
+     15a:      	ret
+     15b:      	nop
+     15c:      	nop
+     15d:      	nop
+     15e:      	nop
+     15f:      	nop
+     160:      	nop
+     161:      	nop
+     162:      	nop
+     163:      	nop
+     164:      	nop
+     165:      	nop
+     166:      	nop
+     167:      	nop
+     168:      	nop
+     169:      	nop
+     16a:      	nop
+     16b:      	nop
+     16c:      	nop
+     16d:      	nop
+     16e:      	nop
+     16f:      	nop
+     170:      	nop
+     171:      	nop
+     172:      	nop
+     173:      	nop
+     174:      	nop
+     175:      	nop
+     176:      	nop
+     177:      	nop
+     178:      	nop
+     179:      	nop
+     17a:      	nop
+     17b:      	nop
+     17c:      	nop
+     17d:      	nop
+     17e:      	nop
+     17f:      	nop
+
+
+g_sum.o:	file format coff-x86-64
+
+Disassembly of section .text:
+
+0000000000000000 <g_sumy>:
+       0:      	push	rbx
+       1:      	sub	rsp, 0x60
+       5:      	movaps	xmmword ptr [rsp + 0x30], xmm6
+       a:      	movaps	xmmword ptr [rsp + 0x40], xmm7
+       f:      	movaps	xmmword ptr [rsp + 0x50], xmm8
+      15:      	cmp	r8, 0x7f
+      19:      	mov	r9, rcx
+      1c:      	ja	0x248 <g_sumy+0x248>
+      22:      	test	r8, r8
+      25:      	je	0x310 <g_sumy+0x310>
+      2b:      	lea	rax, [r8 - 0x1]
+      2f:      	cmp	rax, 0xe
+      33:      	jbe	0x320 <g_sumy+0x320>
+      39:      	mov	rdx, r8
+      3c:      	mov	rax, r9
+      3f:      	pxor	xmm4, xmm4
+      43:      	pxor	xmm6, xmm6
+      47:      	and	rdx, -0x10
+      4b:      	pxor	xmm5, xmm5
+      4f:      	pxor	xmm3, xmm3
+      53:      	lea	rcx, [r9 + rdx]
+      57:      	nop	word ptr [rax + rax]
+      60:      	movdqu	xmm2, xmmword ptr [rax]
+      64:      	add	rax, 0x10
+      68:      	cmp	rax, rcx
+      6b:      	movdqa	xmm0, xmm2
+      6f:      	punpckhbw	xmm2, xmm6      # xmm2 = xmm2[8],xmm6[8],xmm2[9],xmm6[9],xmm2[10],xmm6[10],xmm2[11],xmm6[11],xmm2[12],xmm6[12],xmm2[13],xmm6[13],xmm2[14],xmm6[14],xmm2[15],xmm6[15]
+      73:      	movdqa	xmm7, xmm2
+      77:      	punpckhwd	xmm2, xmm5      # xmm2 = xmm2[4],xmm5[4],xmm2[5],xmm5[5],xmm2[6],xmm5[6],xmm2[7],xmm5[7]
+      7b:      	punpcklbw	xmm0, xmm6      # xmm0 = xmm0[0],xmm6[0],xmm0[1],xmm6[1],xmm0[2],xmm6[2],xmm0[3],xmm6[3],xmm0[4],xmm6[4],xmm0[5],xmm6[5],xmm0[6],xmm6[6],xmm0[7],xmm6[7]
+      7f:      	movdqa	xmm1, xmm0
+      83:      	punpcklwd	xmm7, xmm5      # xmm7 = xmm7[0],xmm5[0],xmm7[1],xmm5[1],xmm7[2],xmm5[2],xmm7[3],xmm5[3]
+      87:      	punpckhwd	xmm0, xmm5      # xmm0 = xmm0[4],xmm5[4],xmm0[5],xmm5[5],xmm0[6],xmm5[6],xmm0[7],xmm5[7]
+      8b:      	punpcklwd	xmm1, xmm5      # xmm1 = xmm1[0],xmm5[0],xmm1[1],xmm5[1],xmm1[2],xmm5[2],xmm1[3],xmm5[3]
+      8f:      	movdqa	xmm8, xmm1
+      94:      	punpckhdq	xmm1, xmm3      # xmm1 = xmm1[2],xmm3[2],xmm1[3],xmm3[3]
+      98:      	punpckldq	xmm8, xmm3      # xmm8 = xmm8[0],xmm3[0],xmm8[1],xmm3[1]
+      9d:      	paddq	xmm1, xmm8
+      a2:      	movdqa	xmm8, xmm7
+      a7:      	punpckhdq	xmm7, xmm3      # xmm7 = xmm7[2],xmm3[2],xmm7[3],xmm3[3]
+      ab:      	punpckldq	xmm8, xmm3      # xmm8 = xmm8[0],xmm3[0],xmm8[1],xmm3[1]
+      b0:      	paddq	xmm1, xmm8
+      b5:      	movdqa	xmm8, xmm2
+      ba:      	punpckhdq	xmm2, xmm3      # xmm2 = xmm2[2],xmm3[2],xmm2[3],xmm3[3]
+      be:      	punpckldq	xmm8, xmm3      # xmm8 = xmm8[0],xmm3[0],xmm8[1],xmm3[1]
+      c3:      	paddq	xmm1, xmm8
+      c8:      	movdqa	xmm8, xmm0
+      cd:      	punpckldq	xmm0, xmm3      # xmm0 = xmm0[0],xmm3[0],xmm0[1],xmm3[1]
+      d1:      	punpckhdq	xmm8, xmm3      # xmm8 = xmm8[2],xmm3[2],xmm8[3],xmm3[3]
+      d6:      	paddq	xmm0, xmm8
+      db:      	paddq	xmm0, xmm7
+      df:      	paddq	xmm0, xmm2
+      e3:      	paddq	xmm1, xmm0
+      e7:      	paddq	xmm4, xmm1
+      eb:      	jne	0x60 <g_sumy+0x60>
+      f1:      	movdqa	xmm0, xmm4
+      f5:      	cmp	r8, rdx
+      f8:      	psrldq	xmm0, 0x8               # xmm0 = xmm0[8,9,10,11,12,13,14,15],zero,zero,zero,zero,zero,zero,zero,zero
+      fd:      	paddq	xmm4, xmm0
+     101:      	movq	rax, xmm4
+     106:      	je	0x22c <g_sumy+0x22c>
+     10c:      	movzx	ecx, byte ptr [r9 + rdx]
+     111:      	add	rax, rcx
+     114:      	lea	rcx, [rdx + 0x1]
+     118:      	cmp	rcx, r8
+     11b:      	jae	0x22c <g_sumy+0x22c>
+     121:      	movzx	ecx, byte ptr [r9 + rdx + 0x1]
+     127:      	add	rax, rcx
+     12a:      	lea	rcx, [rdx + 0x2]
+     12e:      	cmp	rcx, r8
+     131:      	jae	0x22c <g_sumy+0x22c>
+     137:      	movzx	ecx, byte ptr [r9 + rdx + 0x2]
+     13d:      	add	rax, rcx
+     140:      	lea	rcx, [rdx + 0x3]
+     144:      	cmp	rcx, r8
+     147:      	jae	0x22c <g_sumy+0x22c>
+     14d:      	movzx	ecx, byte ptr [r9 + rdx + 0x3]
+     153:      	add	rax, rcx
+     156:      	lea	rcx, [rdx + 0x4]
+     15a:      	cmp	rcx, r8
+     15d:      	jae	0x22c <g_sumy+0x22c>
+     163:      	movzx	ecx, byte ptr [r9 + rdx + 0x4]
+     169:      	add	rax, rcx
+     16c:      	lea	rcx, [rdx + 0x5]
+     170:      	cmp	rcx, r8
+     173:      	jae	0x22c <g_sumy+0x22c>
+     179:      	movzx	ecx, byte ptr [r9 + rdx + 0x5]
+     17f:      	add	rax, rcx
+     182:      	lea	rcx, [rdx + 0x6]
+     186:      	cmp	rcx, r8
+     189:      	jae	0x22c <g_sumy+0x22c>
+     18f:      	movzx	ecx, byte ptr [r9 + rdx + 0x6]
+     195:      	add	rax, rcx
+     198:      	lea	rcx, [rdx + 0x7]
+     19c:      	cmp	rcx, r8
+     19f:      	jae	0x22c <g_sumy+0x22c>
+     1a5:      	movzx	ecx, byte ptr [r9 + rdx + 0x7]
+     1ab:      	add	rax, rcx
+     1ae:      	lea	rcx, [rdx + 0x8]
+     1b2:      	cmp	rcx, r8
+     1b5:      	jae	0x22c <g_sumy+0x22c>
+     1b7:      	movzx	ecx, byte ptr [r9 + rdx + 0x8]
+     1bd:      	add	rax, rcx
+     1c0:      	lea	rcx, [rdx + 0x9]
+     1c4:      	cmp	rcx, r8
+     1c7:      	jae	0x22c <g_sumy+0x22c>
+     1c9:      	movzx	ecx, byte ptr [r9 + rdx + 0x9]
+     1cf:      	add	rax, rcx
+     1d2:      	lea	rcx, [rdx + 0xa]
+     1d6:      	cmp	rcx, r8
+     1d9:      	jae	0x22c <g_sumy+0x22c>
+     1db:      	movzx	ecx, byte ptr [r9 + rdx + 0xa]
+     1e1:      	add	rax, rcx
+     1e4:      	lea	rcx, [rdx + 0xb]
+     1e8:      	cmp	rcx, r8
+     1eb:      	jae	0x22c <g_sumy+0x22c>
+     1ed:      	movzx	ecx, byte ptr [r9 + rdx + 0xb]
+     1f3:      	add	rax, rcx
+     1f6:      	lea	rcx, [rdx + 0xc]
+     1fa:      	cmp	rcx, r8
+     1fd:      	jae	0x22c <g_sumy+0x22c>
+     1ff:      	movzx	ecx, byte ptr [r9 + rdx + 0xc]
+     205:      	add	rax, rcx
+     208:      	lea	rcx, [rdx + 0xd]
+     20c:      	cmp	rcx, r8
+     20f:      	jae	0x22c <g_sumy+0x22c>
+     211:      	movzx	ecx, byte ptr [r9 + rdx + 0xd]
+     217:      	add	rax, rcx
+     21a:      	lea	rcx, [rdx + 0xe]
+     21e:      	cmp	rcx, r8
+     221:      	jae	0x22c <g_sumy+0x22c>
+     223:      	movzx	edx, byte ptr [r9 + rdx + 0xe]
+     229:      	add	rax, rdx
+     22c:      	movaps	xmm6, xmmword ptr [rsp + 0x30]
+     231:      	movaps	xmm7, xmmword ptr [rsp + 0x40]
+     236:      	movaps	xmm8, xmmword ptr [rsp + 0x50]
+     23c:      	add	rsp, 0x60
+     240:      	pop	rbx
+     241:      	ret
+     242:      	nop	word ptr [rax + rax]
+     248:      	movzx	eax, byte ptr [rip]     # 0x24f <g_sumy+0x24f>
+     24f:      	test	al, al
+     251:      	je	0x280 <g_sumy+0x280>
+     253:      	cmp	byte ptr [rip - 0x1], 0x0 # 0x259 <g_sumy+0x259>
+     25a:      	je	0x39 <g_sumy+0x39>
+     260:      	movaps	xmm6, xmmword ptr [rsp + 0x30]
+     265:      	mov	rdx, r8
+     268:      	mov	rcx, r9
+     26b:      	movaps	xmm7, xmmword ptr [rsp + 0x40]
+     270:      	movaps	xmm8, xmmword ptr [rsp + 0x50]
+     276:      	add	rsp, 0x60
+     27a:      	pop	rbx
+     27b:      	jmp	0x280 <g_sumy+0x280>
+     280:      	mov	qword ptr [rsp + 0x20], rcx
+     285:      	lea	rcx, [rip]              # 0x28c <g_sumy+0x28c>
+     28c:      	mov	qword ptr [rsp + 0x28], r8
+     291:      	call	0x296 <g_sumy+0x296>
+     296:      	mov	r9, qword ptr [rsp + 0x20]
+     29b:      	test	eax, eax
+     29d:      	mov	r8, qword ptr [rsp + 0x28]
+     2a2:      	je	0x253 <g_sumy+0x253>
+     2a4:      	xor	eax, eax
+     2a6:      	xor	ecx, ecx
+     2a8:      	cpuid
+     2aa:      	xor	r11d, r11d
+     2ad:      	cmp	eax, 0x6
+     2b0:      	jbe	0x2e2 <g_sumy+0x2e2>
+     2b2:      	mov	eax, 0x1
+     2b7:      	xor	ecx, ecx
+     2b9:      	cpuid
+     2bb:      	not	ecx
+     2bd:      	and	ecx, 0x18000000
+     2c3:      	jne	0x2e2 <g_sumy+0x2e2>
+     2c5:      	xor	ecx, ecx
+     2c7:      	xgetbv
+     2ca:      	not	eax
+     2cc:      	test	al, 0x6
+     2ce:      	jne	0x2e2 <g_sumy+0x2e2>
+     2d0:      	mov	eax, 0x7
+     2d5:      	cpuid
+     2d7:      	mov	r11d, ebx
+     2da:      	shr	r11d, 0x5
+     2de:      	and	r11d, 0x1
+     2e2:      	lea	rcx, [rip]              # 0x2e9 <g_sumy+0x2e9>
+     2e9:      	mov	qword ptr [rsp + 0x28], r8
+     2ee:      	mov	qword ptr [rsp + 0x20], r9
+     2f3:      	mov	byte ptr [rip], r11b    # 0x2fa <g_sumy+0x2fa>
+     2fa:      	call	0x2ff <g_sumy+0x2ff>
+     2ff:      	mov	r8, qword ptr [rsp + 0x28]
+     304:      	mov	r9, qword ptr [rsp + 0x20]
+     309:      	jmp	0x253 <g_sumy+0x253>
+     30e:      	nop
+     310:      	xor	eax, eax
+     312:      	jmp	0x22c <g_sumy+0x22c>
+     317:      	nop	word ptr [rax + rax]
+     320:      	xor	eax, eax
+     322:      	xor	edx, edx
+     324:      	jmp	0x10c <g_sumy+0x10c>
+     329:      	nop
+     32a:      	nop	word ptr cs:[rax + rax]
+     335:      	nop	word ptr cs:[rax + rax]
+
+0000000000000340 <g_sumz>:
+     340:      	push	rbx
+     341:      	sub	rsp, 0x60
+     345:      	movaps	xmmword ptr [rsp + 0x30], xmm6
+     34a:      	movaps	xmmword ptr [rsp + 0x40], xmm7
+     34f:      	movaps	xmmword ptr [rsp + 0x50], xmm8
+     355:      	cmp	r8, 0xff
+     35c:      	mov	r9, rcx
+     35f:      	ja	0x590 <g_sumz+0x250>
+     365:      	cmp	r8, 0x7f
+     369:      	ja	0x5d0 <g_sumz+0x290>
+     36f:      	test	r8, r8
+     372:      	je	0x688 <g_sumz+0x348>
+     378:      	lea	rax, [r8 - 0x1]
+     37c:      	cmp	rax, 0xe
+     380:      	jbe	0x705 <g_sumz+0x3c5>
+     386:      	mov	rdx, r8
+     389:      	mov	rax, r9
+     38c:      	pxor	xmm4, xmm4
+     390:      	pxor	xmm6, xmm6
+     394:      	and	rdx, -0x10
+     398:      	pxor	xmm5, xmm5
+     39c:      	pxor	xmm3, xmm3
+     3a0:      	lea	rcx, [r9 + rdx]
+     3a4:      	nop	dword ptr [rax]
+     3a8:      	movdqu	xmm2, xmmword ptr [rax]
+     3ac:      	add	rax, 0x10
+     3b0:      	cmp	rax, rcx
+     3b3:      	movdqa	xmm0, xmm2
+     3b7:      	punpckhbw	xmm2, xmm6      # xmm2 = xmm2[8],xmm6[8],xmm2[9],xmm6[9],xmm2[10],xmm6[10],xmm2[11],xmm6[11],xmm2[12],xmm6[12],xmm2[13],xmm6[13],xmm2[14],xmm6[14],xmm2[15],xmm6[15]
+     3bb:      	movdqa	xmm7, xmm2
+     3bf:      	punpckhwd	xmm2, xmm5      # xmm2 = xmm2[4],xmm5[4],xmm2[5],xmm5[5],xmm2[6],xmm5[6],xmm2[7],xmm5[7]
+     3c3:      	punpcklbw	xmm0, xmm6      # xmm0 = xmm0[0],xmm6[0],xmm0[1],xmm6[1],xmm0[2],xmm6[2],xmm0[3],xmm6[3],xmm0[4],xmm6[4],xmm0[5],xmm6[5],xmm0[6],xmm6[6],xmm0[7],xmm6[7]
+     3c7:      	movdqa	xmm1, xmm0
+     3cb:      	punpcklwd	xmm7, xmm5      # xmm7 = xmm7[0],xmm5[0],xmm7[1],xmm5[1],xmm7[2],xmm5[2],xmm7[3],xmm5[3]
+     3cf:      	punpckhwd	xmm0, xmm5      # xmm0 = xmm0[4],xmm5[4],xmm0[5],xmm5[5],xmm0[6],xmm5[6],xmm0[7],xmm5[7]
+     3d3:      	punpcklwd	xmm1, xmm5      # xmm1 = xmm1[0],xmm5[0],xmm1[1],xmm5[1],xmm1[2],xmm5[2],xmm1[3],xmm5[3]
+     3d7:      	movdqa	xmm8, xmm1
+     3dc:      	punpckhdq	xmm1, xmm3      # xmm1 = xmm1[2],xmm3[2],xmm1[3],xmm3[3]
+     3e0:      	punpckldq	xmm8, xmm3      # xmm8 = xmm8[0],xmm3[0],xmm8[1],xmm3[1]
+     3e5:      	paddq	xmm1, xmm8
+     3ea:      	movdqa	xmm8, xmm7
+     3ef:      	punpckhdq	xmm7, xmm3      # xmm7 = xmm7[2],xmm3[2],xmm7[3],xmm3[3]
+     3f3:      	punpckldq	xmm8, xmm3      # xmm8 = xmm8[0],xmm3[0],xmm8[1],xmm3[1]
+     3f8:      	paddq	xmm1, xmm8
+     3fd:      	movdqa	xmm8, xmm2
+     402:      	punpckhdq	xmm2, xmm3      # xmm2 = xmm2[2],xmm3[2],xmm2[3],xmm3[3]
+     406:      	punpckldq	xmm8, xmm3      # xmm8 = xmm8[0],xmm3[0],xmm8[1],xmm3[1]
+     40b:      	paddq	xmm1, xmm8
+     410:      	movdqa	xmm8, xmm0
+     415:      	punpckhdq	xmm0, xmm3      # xmm0 = xmm0[2],xmm3[2],xmm0[3],xmm3[3]
+     419:      	punpckldq	xmm8, xmm3      # xmm8 = xmm8[0],xmm3[0],xmm8[1],xmm3[1]
+     41e:      	paddq	xmm0, xmm8
+     423:      	paddq	xmm0, xmm7
+     427:      	paddq	xmm0, xmm2
+     42b:      	paddq	xmm1, xmm0
+     42f:      	paddq	xmm4, xmm1
+     433:      	jne	0x3a8 <g_sumz+0x68>
+     439:      	movdqa	xmm0, xmm4
+     43d:      	cmp	r8, rdx
+     440:      	psrldq	xmm0, 0x8               # xmm0 = xmm0[8,9,10,11,12,13,14,15],zero,zero,zero,zero,zero,zero,zero,zero
+     445:      	paddq	xmm4, xmm0
+     449:      	movq	rax, xmm4
+     44e:      	je	0x574 <g_sumz+0x234>
+     454:      	movzx	ecx, byte ptr [r9 + rdx]
+     459:      	add	rax, rcx
+     45c:      	lea	rcx, [rdx + 0x1]
+     460:      	cmp	rcx, r8
+     463:      	jae	0x574 <g_sumz+0x234>
+     469:      	movzx	ecx, byte ptr [r9 + rdx + 0x1]
+     46f:      	add	rax, rcx
+     472:      	lea	rcx, [rdx + 0x2]
+     476:      	cmp	rcx, r8
+     479:      	jae	0x574 <g_sumz+0x234>
+     47f:      	movzx	ecx, byte ptr [r9 + rdx + 0x2]
+     485:      	add	rax, rcx
+     488:      	lea	rcx, [rdx + 0x3]
+     48c:      	cmp	rcx, r8
+     48f:      	jae	0x574 <g_sumz+0x234>
+     495:      	movzx	ecx, byte ptr [r9 + rdx + 0x3]
+     49b:      	add	rax, rcx
+     49e:      	lea	rcx, [rdx + 0x4]
+     4a2:      	cmp	rcx, r8
+     4a5:      	jae	0x574 <g_sumz+0x234>
+     4ab:      	movzx	ecx, byte ptr [r9 + rdx + 0x4]
+     4b1:      	add	rax, rcx
+     4b4:      	lea	rcx, [rdx + 0x5]
+     4b8:      	cmp	rcx, r8
+     4bb:      	jae	0x574 <g_sumz+0x234>
+     4c1:      	movzx	ecx, byte ptr [r9 + rdx + 0x5]
+     4c7:      	add	rax, rcx
+     4ca:      	lea	rcx, [rdx + 0x6]
+     4ce:      	cmp	rcx, r8
+     4d1:      	jae	0x574 <g_sumz+0x234>
+     4d7:      	movzx	ecx, byte ptr [r9 + rdx + 0x6]
+     4dd:      	add	rax, rcx
+     4e0:      	lea	rcx, [rdx + 0x7]
+     4e4:      	cmp	rcx, r8
+     4e7:      	jae	0x574 <g_sumz+0x234>
+     4ed:      	movzx	ecx, byte ptr [r9 + rdx + 0x7]
+     4f3:      	add	rax, rcx
+     4f6:      	lea	rcx, [rdx + 0x8]
+     4fa:      	cmp	rcx, r8
+     4fd:      	jae	0x574 <g_sumz+0x234>
+     4ff:      	movzx	ecx, byte ptr [r9 + rdx + 0x8]
+     505:      	add	rax, rcx
+     508:      	lea	rcx, [rdx + 0x9]
+     50c:      	cmp	rcx, r8
+     50f:      	jae	0x574 <g_sumz+0x234>
+     511:      	movzx	ecx, byte ptr [r9 + rdx + 0x9]
+     517:      	add	rax, rcx
+     51a:      	lea	rcx, [rdx + 0xa]
+     51e:      	cmp	rcx, r8
+     521:      	jae	0x574 <g_sumz+0x234>
+     523:      	movzx	ecx, byte ptr [r9 + rdx + 0xa]
+     529:      	add	rax, rcx
+     52c:      	lea	rcx, [rdx + 0xb]
+     530:      	cmp	rcx, r8
+     533:      	jae	0x574 <g_sumz+0x234>
+     535:      	movzx	ecx, byte ptr [r9 + rdx + 0xb]
+     53b:      	add	rax, rcx
+     53e:      	lea	rcx, [rdx + 0xc]
+     542:      	cmp	rcx, r8
+     545:      	jae	0x574 <g_sumz+0x234>
+     547:      	movzx	ecx, byte ptr [r9 + rdx + 0xc]
+     54d:      	add	rax, rcx
+     550:      	lea	rcx, [rdx + 0xd]
+     554:      	cmp	rcx, r8
+     557:      	jae	0x574 <g_sumz+0x234>
+     559:      	movzx	ecx, byte ptr [r9 + rdx + 0xd]
+     55f:      	add	rax, rcx
+     562:      	lea	rcx, [rdx + 0xe]
+     566:      	cmp	rcx, r8
+     569:      	jae	0x574 <g_sumz+0x234>
+     56b:      	movzx	edx, byte ptr [r9 + rdx + 0xe]
+     571:      	add	rax, rdx
+     574:      	movaps	xmm6, xmmword ptr [rsp + 0x30]
+     579:      	movaps	xmm7, xmmword ptr [rsp + 0x40]
+     57e:      	movaps	xmm8, xmmword ptr [rsp + 0x50]
+     584:      	add	rsp, 0x60
+     588:      	pop	rbx
+     589:      	ret
+     58a:      	nop	word ptr [rax + rax]
+     590:      	movzx	eax, byte ptr [rip]     # 0x597 <g_sumz+0x257>
+     597:      	test	al, al
+     599:      	je	0x690 <g_sumz+0x350>
+     59f:      	cmp	byte ptr [rip - 0x1], 0x0 # 0x5a5 <g_sumz+0x265>
+     5a6:      	je	0x5d0 <g_sumz+0x290>
+     5a8:      	movaps	xmm6, xmmword ptr [rsp + 0x30]
+     5ad:      	mov	rdx, r8
+     5b0:      	mov	rcx, r9
+     5b3:      	movaps	xmm7, xmmword ptr [rsp + 0x40]
+     5b8:      	movaps	xmm8, xmmword ptr [rsp + 0x50]
+     5be:      	add	rsp, 0x60
+     5c2:      	pop	rbx
+     5c3:      	jmp	0x5c8 <g_sumz+0x288>
+     5c8:      	nop	dword ptr [rax + rax]
+     5d0:      	movzx	eax, byte ptr [rip]     # 0x5d7 <g_sumz+0x297>
+     5d7:      	test	al, al
+     5d9:      	je	0x610 <g_sumz+0x2d0>
+     5db:      	cmp	byte ptr [rip - 0x1], 0x0 # 0x5e1 <g_sumz+0x2a1>
+     5e2:      	je	0x386 <g_sumz+0x46>
+     5e8:      	movaps	xmm6, xmmword ptr [rsp + 0x30]
+     5ed:      	mov	rdx, r8
+     5f0:      	mov	rcx, r9
+     5f3:      	movaps	xmm7, xmmword ptr [rsp + 0x40]
+     5f8:      	movaps	xmm8, xmmword ptr [rsp + 0x50]
+     5fe:      	add	rsp, 0x60
+     602:      	pop	rbx
+     603:      	jmp	0x608 <g_sumz+0x2c8>
+     608:      	nop	dword ptr [rax + rax]
+     610:      	lea	rcx, [rip]              # 0x617 <g_sumz+0x2d7>
+     617:      	mov	qword ptr [rsp + 0x28], r8
+     61c:      	mov	qword ptr [rsp + 0x20], r9
+     621:      	call	0x626 <g_sumz+0x2e6>
+     626:      	mov	r9, qword ptr [rsp + 0x20]
+     62b:      	test	eax, eax
+     62d:      	mov	r8, qword ptr [rsp + 0x28]
+     632:      	je	0x5db <g_sumz+0x29b>
+     634:      	xor	eax, eax
+     636:      	xor	ecx, ecx
+     638:      	cpuid
+     63a:      	xor	r11d, r11d
+     63d:      	cmp	eax, 0x6
+     640:      	jbe	0x659 <g_sumz+0x319>
+     642:      	mov	eax, 0x1
+     647:      	xor	ecx, ecx
+     649:      	cpuid
+     64b:      	not	ecx
+     64d:      	and	ecx, 0x18000000
+     653:      	je	0x70e <g_sumz+0x3ce>
+     659:      	lea	rcx, [rip]              # 0x660 <g_sumz+0x320>
+     660:      	mov	qword ptr [rsp + 0x28], r8
+     665:      	mov	qword ptr [rsp + 0x20], r9
+     66a:      	mov	byte ptr [rip], r11b    # 0x671 <g_sumz+0x331>
+     671:      	call	0x676 <g_sumz+0x336>
+     676:      	mov	r8, qword ptr [rsp + 0x28]
+     67b:      	mov	r9, qword ptr [rsp + 0x20]
+     680:      	jmp	0x5db <g_sumz+0x29b>
+     685:      	nop	dword ptr [rax]
+     688:      	xor	eax, eax
+     68a:      	jmp	0x574 <g_sumz+0x234>
+     68f:      	nop
+     690:      	mov	qword ptr [rsp + 0x20], rcx
+     695:      	lea	rcx, [rip]              # 0x69c <g_sumz+0x35c>
+     69c:      	mov	qword ptr [rsp + 0x28], r8
+     6a1:      	call	0x6a6 <g_sumz+0x366>
+     6a6:      	mov	r9, qword ptr [rsp + 0x20]
+     6ab:      	test	eax, eax
+     6ad:      	mov	r8, qword ptr [rsp + 0x28]
+     6b2:      	je	0x59f <g_sumz+0x25f>
+     6b8:      	xor	eax, eax
+     6ba:      	xor	ecx, ecx
+     6bc:      	cpuid
+     6be:      	xor	r11d, r11d
+     6c1:      	cmp	eax, 0x6
+     6c4:      	jbe	0x6d9 <g_sumz+0x399>
+     6c6:      	mov	eax, 0x1
+     6cb:      	xor	ecx, ecx
+     6cd:      	cpuid
+     6cf:      	not	ecx
+     6d1:      	and	ecx, 0x18801000
+     6d7:      	je	0x734 <g_sumz+0x3f4>
+     6d9:      	lea	rcx, [rip]              # 0x6e0 <g_sumz+0x3a0>
+     6e0:      	mov	qword ptr [rsp + 0x28], r8
+     6e5:      	mov	qword ptr [rsp + 0x20], r9
+     6ea:      	mov	byte ptr [rip], r11b    # 0x6f1 <g_sumz+0x3b1>
+     6f1:      	call	0x6f6 <g_sumz+0x3b6>
+     6f6:      	mov	r8, qword ptr [rsp + 0x28]
+     6fb:      	mov	r9, qword ptr [rsp + 0x20]
+     700:      	jmp	0x59f <g_sumz+0x25f>
+     705:      	xor	eax, eax
+     707:      	xor	edx, edx
+     709:      	jmp	0x454 <g_sumz+0x114>
+     70e:      	xor	ecx, ecx
+     710:      	xgetbv
+     713:      	not	eax
+     715:      	test	al, 0x6
+     717:      	jne	0x659 <g_sumz+0x319>
+     71d:      	mov	eax, 0x7
+     722:      	cpuid
+     724:      	mov	r11d, ebx
+     727:      	shr	r11d, 0x5
+     72b:      	and	r11d, 0x1
+     72f:      	jmp	0x659 <g_sumz+0x319>
+     734:      	xor	ecx, ecx
+     736:      	xgetbv
+     739:      	not	eax
+     73b:      	test	al, -0x1a
+     73d:      	jne	0x6d9 <g_sumz+0x399>
+     73f:      	mov	eax, 0x7
+     744:      	cpuid
+     746:      	mov	r10d, ebx
+     749:      	mov	eax, ecx
+     74b:      	shr	eax, 0xe
+     74e:      	not	r10d
+     751:      	and	eax, 0x1
+     754:      	and	r10d, 0xc0010020
+     75b:      	cmove	r11d, eax
+     75f:      	jmp	0x6d9 <g_sumz+0x399>
+     764:      	nop
+     765:      	nop
+     766:      	nop
+     767:      	nop
+     768:      	nop
+     769:      	nop
+     76a:      	nop
+     76b:      	nop
+     76c:      	nop
+     76d:      	nop
+     76e:      	nop
+     76f:      	nop
+     770:      	nop
+     771:      	nop
+     772:      	nop
+     773:      	nop
+     774:      	nop
+     775:      	nop
+     776:      	nop
+     777:      	nop
+     778:      	nop
+     779:      	nop
+     77a:      	nop
+     77b:      	nop
+     77c:      	nop
+     77d:      	nop
+     77e:      	nop
+     77f:      	nop
+
+Disassembly of section .text$_ZN7z4guide6detail6sum256EPKhy:
+
+0000000000000000 <_ZN7z4guide6detail6sum256EPKhy>:
+       0:      	cmp	rdx, 0x7f
+       4:      	mov	r9, rcx
+       7:      	mov	r8, rdx
+       a:      	jbe	0x4ab <_ZN7z4guide6detail6sum256EPKhy+0x4ab>
+      10:      	shr	rdx, 0x7
+      14:      	vpxor	xmm3, xmm3, xmm3
+      18:      	mov	rax, r9
+      1b:      	vmovdqa	ymm2, ymm3
+      1f:      	lea	rcx, [rdx - 0x1]
+      23:      	shl	rdx, 0x7
+      27:      	vmovdqa	ymm4, ymm3
+      2b:      	vpxor	xmm0, xmm0, xmm0
+      2f:      	add	rdx, r9
+      32:      	vmovdqa	ymm1, ymm3
+      36:      	nop	word ptr cs:[rax + rax]
+      40:      	vpsadbw	ymm5, ymm0, ymmword ptr [rax]
+      44:      	sub	rax, -0x80
+      48:      	vpaddq	ymm1, ymm1, ymm5
+      4c:      	vpsadbw	ymm5, ymm0, ymmword ptr [rax - 0x60]
+      51:      	vpaddq	ymm4, ymm4, ymm5
+      55:      	vpsadbw	ymm5, ymm0, ymmword ptr [rax - 0x40]
+      5a:      	vpaddq	ymm2, ymm2, ymm5
+      5e:      	vpsadbw	ymm5, ymm0, ymmword ptr [rax - 0x20]
+      63:      	cmp	rax, rdx
+      66:      	vpaddq	ymm3, ymm3, ymm5
+      6a:      	jne	0x40 <_ZN7z4guide6detail6sum256EPKhy+0x40>
+      6c:      	mov	rax, rcx
+      6f:      	vpaddq	ymm1, ymm1, ymm4
+      73:      	and	r8d, 0x7f
+      77:      	shl	rax, 0x7
+      7b:      	vpaddq	ymm2, ymm2, ymm3
+      7f:      	lea	r9, [r9 + rax + 0x80]
+      87:      	vpaddq	ymm1, ymm1, ymm2
+      8b:      	vextracti128	xmm0, ymm1, 0x1
+      91:      	vpaddq	xmm0, xmm0, xmm1
+      95:      	test	r8, r8
+      98:      	vpsrldq	xmm1, xmm0, 0x8         # xmm1 = xmm0[8,9,10,11,12,13,14,15],zero,zero,zero,zero,zero,zero,zero,zero
+      9d:      	vpaddq	xmm0, xmm0, xmm1
+      a1:      	vmovq	rax, xmm0
+      a6:      	je	0x4a7 <_ZN7z4guide6detail6sum256EPKhy+0x4a7>
+      ac:      	lea	rdx, [r8 - 0x1]
+      b0:      	cmp	rdx, 0x1e
+      b4:      	jbe	0x4b4 <_ZN7z4guide6detail6sum256EPKhy+0x4b4>
+      ba:      	vmovdqu	ymm0, ymmword ptr [r9]
+      bf:      	mov	rdx, r8
+      c2:      	shr	rdx, 0x5
+      c6:      	vpmovzxbw	ymm3, xmm0      # ymm3 = xmm0[0],zero,xmm0[1],zero,xmm0[2],zero,xmm0[3],zero,xmm0[4],zero,xmm0[5],zero,xmm0[6],zero,xmm0[7],zero,xmm0[8],zero,xmm0[9],zero,xmm0[10],zero,xmm0[11],zero,xmm0[12],zero,xmm0[13],zero,xmm0[14],zero,xmm0[15],zero
+      cb:      	vextracti128	xmm0, ymm0, 0x1
+      d1:      	vpmovzxbw	ymm0, xmm0      # ymm0 = xmm0[0],zero,xmm0[1],zero,xmm0[2],zero,xmm0[3],zero,xmm0[4],zero,xmm0[5],zero,xmm0[6],zero,xmm0[7],zero,xmm0[8],zero,xmm0[9],zero,xmm0[10],zero,xmm0[11],zero,xmm0[12],zero,xmm0[13],zero,xmm0[14],zero,xmm0[15],zero
+      d6:      	cmp	rdx, 0x1
+      da:      	vpmovzxwd	ymm2, xmm3      # ymm2 = xmm3[0],zero,xmm3[1],zero,xmm3[2],zero,xmm3[3],zero,xmm3[4],zero,xmm3[5],zero,xmm3[6],zero,xmm3[7],zero
+      df:      	vpmovzxwd	ymm5, xmm0      # ymm5 = xmm0[0],zero,xmm0[1],zero,xmm0[2],zero,xmm0[3],zero,xmm0[4],zero,xmm0[5],zero,xmm0[6],zero,xmm0[7],zero
+      e4:      	vextracti128	xmm0, ymm0, 0x1
+      ea:      	vpmovzxwd	ymm4, xmm0      # ymm4 = xmm0[0],zero,xmm0[1],zero,xmm0[2],zero,xmm0[3],zero,xmm0[4],zero,xmm0[5],zero,xmm0[6],zero,xmm0[7],zero
+      ef:      	vpmovzxdq	ymm1, xmm2      # ymm1 = xmm2[0],zero,xmm2[1],zero,xmm2[2],zero,xmm2[3],zero
+      f4:      	vextracti128	xmm2, ymm2, 0x1
+      fa:      	vpmovzxdq	ymm2, xmm2      # ymm2 = xmm2[0],zero,xmm2[1],zero,xmm2[2],zero,xmm2[3],zero
+      ff:      	vpmovzxdq	ymm0, xmm5      # ymm0 = xmm5[0],zero,xmm5[1],zero,xmm5[2],zero,xmm5[3],zero
+     104:      	vpaddq	ymm1, ymm1, ymm2
+     108:      	vextracti128	xmm3, ymm3, 0x1
+     10e:      	vpmovzxwd	ymm3, xmm3      # ymm3 = xmm3[0],zero,xmm3[1],zero,xmm3[2],zero,xmm3[3],zero,xmm3[4],zero,xmm3[5],zero,xmm3[6],zero,xmm3[7],zero
+     113:      	vextracti128	xmm5, ymm5, 0x1
+     119:      	vpaddq	ymm1, ymm1, ymm0
+     11d:      	vpmovzxdq	ymm0, xmm4      # ymm0 = xmm4[0],zero,xmm4[1],zero,xmm4[2],zero,xmm4[3],zero
+     122:      	vpmovzxdq	ymm5, xmm5      # ymm5 = xmm5[0],zero,xmm5[1],zero,xmm5[2],zero,xmm5[3],zero
+     127:      	vextracti128	xmm4, ymm4, 0x1
+     12d:      	vpaddq	ymm1, ymm1, ymm0
+     131:      	vpmovzxdq	ymm0, xmm3      # ymm0 = xmm3[0],zero,xmm3[1],zero,xmm3[2],zero,xmm3[3],zero
+     136:      	vextracti128	xmm3, ymm3, 0x1
+     13c:      	vpmovzxdq	ymm3, xmm3      # ymm3 = xmm3[0],zero,xmm3[1],zero,xmm3[2],zero,xmm3[3],zero
+     141:      	vpaddq	ymm0, ymm0, ymm3
+     145:      	vpmovzxdq	ymm4, xmm4      # ymm4 = xmm4[0],zero,xmm4[1],zero,xmm4[2],zero,xmm4[3],zero
+     14a:      	vpaddq	ymm0, ymm0, ymm5
+     14e:      	vpaddq	ymm0, ymm0, ymm4
+     152:      	vpaddq	ymm1, ymm1, ymm0
+     156:      	je	0x292 <_ZN7z4guide6detail6sum256EPKhy+0x292>
+     15c:      	vmovdqu	ymm0, ymmword ptr [r9 + 0x20]
+     162:      	cmp	rdx, 0x3
+     166:      	vpmovzxbw	ymm2, xmm0      # ymm2 = xmm0[0],zero,xmm0[1],zero,xmm0[2],zero,xmm0[3],zero,xmm0[4],zero,xmm0[5],zero,xmm0[6],zero,xmm0[7],zero,xmm0[8],zero,xmm0[9],zero,xmm0[10],zero,xmm0[11],zero,xmm0[12],zero,xmm0[13],zero,xmm0[14],zero,xmm0[15],zero
+     16b:      	vextracti128	xmm0, ymm0, 0x1
+     171:      	vpmovzxbw	ymm0, xmm0      # ymm0 = xmm0[0],zero,xmm0[1],zero,xmm0[2],zero,xmm0[3],zero,xmm0[4],zero,xmm0[5],zero,xmm0[6],zero,xmm0[7],zero,xmm0[8],zero,xmm0[9],zero,xmm0[10],zero,xmm0[11],zero,xmm0[12],zero,xmm0[13],zero,xmm0[14],zero,xmm0[15],zero
+     176:      	vpmovzxwd	ymm5, xmm2      # ymm5 = xmm2[0],zero,xmm2[1],zero,xmm2[2],zero,xmm2[3],zero,xmm2[4],zero,xmm2[5],zero,xmm2[6],zero,xmm2[7],zero
+     17b:      	vpmovzxwd	ymm4, xmm0      # ymm4 = xmm0[0],zero,xmm0[1],zero,xmm0[2],zero,xmm0[3],zero,xmm0[4],zero,xmm0[5],zero,xmm0[6],zero,xmm0[7],zero
+     180:      	vextracti128	xmm2, ymm2, 0x1
+     186:      	vextracti128	xmm0, ymm0, 0x1
+     18c:      	vpmovzxwd	ymm3, xmm2      # ymm3 = xmm2[0],zero,xmm2[1],zero,xmm2[2],zero,xmm2[3],zero,xmm2[4],zero,xmm2[5],zero,xmm2[6],zero,xmm2[7],zero
+     191:      	vpmovzxwd	ymm2, xmm0      # ymm2 = xmm0[0],zero,xmm0[1],zero,xmm0[2],zero,xmm0[3],zero,xmm0[4],zero,xmm0[5],zero,xmm0[6],zero,xmm0[7],zero
+     196:      	vpmovzxdq	ymm0, xmm5      # ymm0 = xmm5[0],zero,xmm5[1],zero,xmm5[2],zero,xmm5[3],zero
+     19b:      	vextracti128	xmm5, ymm5, 0x1
+     1a1:      	vpmovzxdq	ymm5, xmm5      # ymm5 = xmm5[0],zero,xmm5[1],zero,xmm5[2],zero,xmm5[3],zero
+     1a6:      	vpaddq	ymm0, ymm0, ymm5
+     1aa:      	vpmovzxdq	ymm5, xmm4      # ymm5 = xmm4[0],zero,xmm4[1],zero,xmm4[2],zero,xmm4[3],zero
+     1af:      	vpaddq	ymm0, ymm0, ymm5
+     1b3:      	vpmovzxdq	ymm5, xmm2      # ymm5 = xmm2[0],zero,xmm2[1],zero,xmm2[2],zero,xmm2[3],zero
+     1b8:      	vextracti128	xmm2, ymm2, 0x1
+     1be:      	vpmovzxdq	ymm2, xmm2      # ymm2 = xmm2[0],zero,xmm2[1],zero,xmm2[2],zero,xmm2[3],zero
+     1c3:      	vpaddq	ymm0, ymm0, ymm5
+     1c7:      	vpaddq	ymm0, ymm0, ymm1
+     1cb:      	vpmovzxdq	ymm1, xmm3      # ymm1 = xmm3[0],zero,xmm3[1],zero,xmm3[2],zero,xmm3[3],zero
+     1d0:      	vextracti128	xmm3, ymm3, 0x1
+     1d6:      	vpmovzxdq	ymm3, xmm3      # ymm3 = xmm3[0],zero,xmm3[1],zero,xmm3[2],zero,xmm3[3],zero
+     1db:      	vpaddq	ymm1, ymm1, ymm3
+     1df:      	vextracti128	xmm3, ymm4, 0x1
+     1e5:      	vpmovzxdq	ymm3, xmm3      # ymm3 = xmm3[0],zero,xmm3[1],zero,xmm3[2],zero,xmm3[3],zero
+     1ea:      	vpaddq	ymm1, ymm1, ymm3
+     1ee:      	vpaddq	ymm1, ymm1, ymm2
+     1f2:      	vpaddq	ymm1, ymm1, ymm0
+     1f6:      	jne	0x292 <_ZN7z4guide6detail6sum256EPKhy+0x292>
+     1fc:      	vmovdqu	ymm0, ymmword ptr [r9 + 0x40]
+     202:      	vpmovzxbw	ymm2, xmm0      # ymm2 = xmm0[0],zero,xmm0[1],zero,xmm0[2],zero,xmm0[3],zero,xmm0[4],zero,xmm0[5],zero,xmm0[6],zero,xmm0[7],zero,xmm0[8],zero,xmm0[9],zero,xmm0[10],zero,xmm0[11],zero,xmm0[12],zero,xmm0[13],zero,xmm0[14],zero,xmm0[15],zero
+     207:      	vextracti128	xmm0, ymm0, 0x1
+     20d:      	vpmovzxbw	ymm0, xmm0      # ymm0 = xmm0[0],zero,xmm0[1],zero,xmm0[2],zero,xmm0[3],zero,xmm0[4],zero,xmm0[5],zero,xmm0[6],zero,xmm0[7],zero,xmm0[8],zero,xmm0[9],zero,xmm0[10],zero,xmm0[11],zero,xmm0[12],zero,xmm0[13],zero,xmm0[14],zero,xmm0[15],zero
+     212:      	vpmovzxwd	ymm5, xmm2      # ymm5 = xmm2[0],zero,xmm2[1],zero,xmm2[2],zero,xmm2[3],zero,xmm2[4],zero,xmm2[5],zero,xmm2[6],zero,xmm2[7],zero
+     217:      	vpmovzxwd	ymm4, xmm0      # ymm4 = xmm0[0],zero,xmm0[1],zero,xmm0[2],zero,xmm0[3],zero,xmm0[4],zero,xmm0[5],zero,xmm0[6],zero,xmm0[7],zero
+     21c:      	vextracti128	xmm2, ymm2, 0x1
+     222:      	vpmovzxwd	ymm3, xmm2      # ymm3 = xmm2[0],zero,xmm2[1],zero,xmm2[2],zero,xmm2[3],zero,xmm2[4],zero,xmm2[5],zero,xmm2[6],zero,xmm2[7],zero
+     227:      	vextracti128	xmm2, ymm5, 0x1
+     22d:      	vpmovzxdq	ymm5, xmm5      # ymm5 = xmm5[0],zero,xmm5[1],zero,xmm5[2],zero,xmm5[3],zero
+     232:      	vpmovzxdq	ymm2, xmm2      # ymm2 = xmm2[0],zero,xmm2[1],zero,xmm2[2],zero,xmm2[3],zero
+     237:      	vextracti128	xmm0, ymm0, 0x1
+     23d:      	vpaddq	ymm2, ymm2, ymm5
+     241:      	vpmovzxwd	ymm0, xmm0      # ymm0 = xmm0[0],zero,xmm0[1],zero,xmm0[2],zero,xmm0[3],zero,xmm0[4],zero,xmm0[5],zero,xmm0[6],zero,xmm0[7],zero
+     246:      	vpmovzxdq	ymm5, xmm4      # ymm5 = xmm4[0],zero,xmm4[1],zero,xmm4[2],zero,xmm4[3],zero
+     24b:      	vpaddq	ymm2, ymm2, ymm5
+     24f:      	vpmovzxdq	ymm5, xmm0      # ymm5 = xmm0[0],zero,xmm0[1],zero,xmm0[2],zero,xmm0[3],zero
+     254:      	vextracti128	xmm0, ymm0, 0x1
+     25a:      	vpmovzxdq	ymm0, xmm0      # ymm0 = xmm0[0],zero,xmm0[1],zero,xmm0[2],zero,xmm0[3],zero
+     25f:      	vpaddq	ymm2, ymm2, ymm5
+     263:      	vpaddq	ymm2, ymm2, ymm1
+     267:      	vextracti128	xmm1, ymm3, 0x1
+     26d:      	vpmovzxdq	ymm3, xmm3      # ymm3 = xmm3[0],zero,xmm3[1],zero,xmm3[2],zero,xmm3[3],zero
+     272:      	vpmovzxdq	ymm1, xmm1      # ymm1 = xmm1[0],zero,xmm1[1],zero,xmm1[2],zero,xmm1[3],zero
+     277:      	vpaddq	ymm1, ymm1, ymm3
+     27b:      	vextracti128	xmm3, ymm4, 0x1
+     281:      	vpmovzxdq	ymm3, xmm3      # ymm3 = xmm3[0],zero,xmm3[1],zero,xmm3[2],zero,xmm3[3],zero
+     286:      	vpaddq	ymm1, ymm1, ymm3
+     28a:      	vpaddq	ymm1, ymm1, ymm0
+     28e:      	vpaddq	ymm1, ymm1, ymm2
+     292:      	vextracti128	xmm0, ymm1, 0x1
+     298:      	vpaddq	xmm1, xmm0, xmm1
+     29c:      	vpsrldq	xmm0, xmm1, 0x8         # xmm0 = xmm1[8,9,10,11,12,13,14,15],zero,zero,zero,zero,zero,zero,zero,zero
+     2a1:      	vpaddq	xmm0, xmm1, xmm0
+     2a5:      	vmovq	rdx, xmm0
+     2aa:      	add	rdx, rax
+     2ad:      	test	r8b, 0x1f
+     2b1:      	je	0x4c2 <_ZN7z4guide6detail6sum256EPKhy+0x4c2>
+     2b7:      	mov	rcx, r8
+     2ba:      	vmovdqa	xmm5, xmm1
+     2be:      	and	rcx, -0x20
+     2c2:      	mov	r10, r8
+     2c5:      	sub	r10, rcx
+     2c8:      	lea	r11, [r10 - 0x1]
+     2cc:      	cmp	r11, 0xe
+     2d0:      	jbe	0x387 <_ZN7z4guide6detail6sum256EPKhy+0x387>
+     2d6:      	vmovdqu	xmm0, xmmword ptr [r9 + rcx]
+     2dc:      	vpmovzxbw	xmm3, xmm0      # xmm3 = xmm0[0],zero,xmm0[1],zero,xmm0[2],zero,xmm0[3],zero,xmm0[4],zero,xmm0[5],zero,xmm0[6],zero,xmm0[7],zero
+     2e1:      	vpsrldq	xmm0, xmm0, 0x8         # xmm0 = xmm0[8,9,10,11,12,13,14,15],zero,zero,zero,zero,zero,zero,zero,zero
+     2e6:      	vpmovzxbw	xmm0, xmm0      # xmm0 = xmm0[0],zero,xmm0[1],zero,xmm0[2],zero,xmm0[3],zero,xmm0[4],zero,xmm0[5],zero,xmm0[6],zero,xmm0[7],zero
+     2eb:      	vpmovzxwd	xmm2, xmm3      # xmm2 = xmm3[0],zero,xmm3[1],zero,xmm3[2],zero,xmm3[3],zero
+     2f0:      	vpmovzxwd	xmm4, xmm0      # xmm4 = xmm0[0],zero,xmm0[1],zero,xmm0[2],zero,xmm0[3],zero
+     2f5:      	vpsrldq	xmm0, xmm0, 0x8         # xmm0 = xmm0[8,9,10,11,12,13,14,15],zero,zero,zero,zero,zero,zero,zero,zero
+     2fa:      	vpmovzxwd	xmm1, xmm0      # xmm1 = xmm0[0],zero,xmm0[1],zero,xmm0[2],zero,xmm0[3],zero
+     2ff:      	vpsrldq	xmm3, xmm3, 0x8         # xmm3 = xmm3[8,9,10,11,12,13,14,15],zero,zero,zero,zero,zero,zero,zero,zero
+     304:      	vpmovzxdq	xmm0, xmm2      # xmm0 = xmm2[0],zero,xmm2[1],zero
+     309:      	vpsrldq	xmm2, xmm2, 0x8         # xmm2 = xmm2[8,9,10,11,12,13,14,15],zero,zero,zero,zero,zero,zero,zero,zero
+     30e:      	vpmovzxwd	xmm3, xmm3      # xmm3 = xmm3[0],zero,xmm3[1],zero,xmm3[2],zero,xmm3[3],zero
+     313:      	vpmovzxdq	xmm2, xmm2      # xmm2 = xmm2[0],zero,xmm2[1],zero
+     318:      	vpaddq	xmm0, xmm0, xmm2
+     31c:      	vpsrldq	xmm2, xmm4, 0x8         # xmm2 = xmm4[8,9,10,11,12,13,14,15],zero,zero,zero,zero,zero,zero,zero,zero
+     321:      	vpmovzxdq	xmm4, xmm4      # xmm4 = xmm4[0],zero,xmm4[1],zero
+     326:      	vpmovzxdq	xmm2, xmm2      # xmm2 = xmm2[0],zero,xmm2[1],zero
+     32b:      	vpaddq	xmm0, xmm0, xmm2
+     32f:      	vpmovzxdq	xmm2, xmm1      # xmm2 = xmm1[0],zero,xmm1[1],zero
+     334:      	vpaddq	xmm0, xmm0, xmm2
+     338:      	vpsrldq	xmm1, xmm1, 0x8         # xmm1 = xmm1[8,9,10,11,12,13,14,15],zero,zero,zero,zero,zero,zero,zero,zero
+     33d:      	vpmovzxdq	xmm2, xmm3      # xmm2 = xmm3[0],zero,xmm3[1],zero
+     342:      	vpsrldq	xmm3, xmm3, 0x8         # xmm3 = xmm3[8,9,10,11,12,13,14,15],zero,zero,zero,zero,zero,zero,zero,zero
+     347:      	vpmovzxdq	xmm1, xmm1      # xmm1 = xmm1[0],zero,xmm1[1],zero
+     34c:      	vpaddq	xmm0, xmm0, xmm5
+     350:      	vpmovzxdq	xmm3, xmm3      # xmm3 = xmm3[0],zero,xmm3[1],zero
+     355:      	vpaddq	xmm2, xmm2, xmm3
+     359:      	vpaddq	xmm2, xmm2, xmm4
+     35d:      	vpaddq	xmm1, xmm2, xmm1
+     361:      	vpaddq	xmm0, xmm0, xmm1
+     365:      	vpsrldq	xmm1, xmm0, 0x8         # xmm1 = xmm0[8,9,10,11,12,13,14,15],zero,zero,zero,zero,zero,zero,zero,zero
+     36a:      	vpaddq	xmm0, xmm0, xmm1
+     36e:      	vmovq	rdx, xmm0
+     373:      	add	rdx, rax
+     376:      	test	r10b, 0xf
+     37a:      	je	0x4c2 <_ZN7z4guide6detail6sum256EPKhy+0x4c2>
+     380:      	and	r10, -0x10
+     384:      	add	rcx, r10
+     387:      	movzx	eax, byte ptr [r9 + rcx]
+     38c:      	add	rax, rdx
+     38f:      	lea	rdx, [rcx + 0x1]
+     393:      	cmp	rdx, r8
+     396:      	jae	0x4a7 <_ZN7z4guide6detail6sum256EPKhy+0x4a7>
+     39c:      	movzx	edx, byte ptr [r9 + rcx + 0x1]
+     3a2:      	add	rax, rdx
+     3a5:      	lea	rdx, [rcx + 0x2]
+     3a9:      	cmp	rdx, r8
+     3ac:      	jae	0x4a7 <_ZN7z4guide6detail6sum256EPKhy+0x4a7>
+     3b2:      	movzx	edx, byte ptr [r9 + rcx + 0x2]
+     3b8:      	add	rax, rdx
+     3bb:      	lea	rdx, [rcx + 0x3]
+     3bf:      	cmp	rdx, r8
+     3c2:      	jae	0x4a7 <_ZN7z4guide6detail6sum256EPKhy+0x4a7>
+     3c8:      	movzx	edx, byte ptr [r9 + rcx + 0x3]
+     3ce:      	add	rax, rdx
+     3d1:      	lea	rdx, [rcx + 0x4]
+     3d5:      	cmp	rdx, r8
+     3d8:      	jae	0x4a7 <_ZN7z4guide6detail6sum256EPKhy+0x4a7>
+     3de:      	movzx	edx, byte ptr [r9 + rcx + 0x4]
+     3e4:      	add	rax, rdx
+     3e7:      	lea	rdx, [rcx + 0x5]
+     3eb:      	cmp	rdx, r8
+     3ee:      	jae	0x4a7 <_ZN7z4guide6detail6sum256EPKhy+0x4a7>
+     3f4:      	movzx	edx, byte ptr [r9 + rcx + 0x5]
+     3fa:      	add	rax, rdx
+     3fd:      	lea	rdx, [rcx + 0x6]
+     401:      	cmp	rdx, r8
+     404:      	jae	0x4a7 <_ZN7z4guide6detail6sum256EPKhy+0x4a7>
+     40a:      	movzx	edx, byte ptr [r9 + rcx + 0x6]
+     410:      	add	rax, rdx
+     413:      	lea	rdx, [rcx + 0x7]
+     417:      	cmp	rdx, r8
+     41a:      	jae	0x4a7 <_ZN7z4guide6detail6sum256EPKhy+0x4a7>
+     420:      	movzx	edx, byte ptr [r9 + rcx + 0x7]
+     426:      	add	rax, rdx
+     429:      	lea	rdx, [rcx + 0x8]
+     42d:      	cmp	rdx, r8
+     430:      	jae	0x4a7 <_ZN7z4guide6detail6sum256EPKhy+0x4a7>
+     432:      	movzx	edx, byte ptr [r9 + rcx + 0x8]
+     438:      	add	rax, rdx
+     43b:      	lea	rdx, [rcx + 0x9]
+     43f:      	cmp	rdx, r8
+     442:      	jae	0x4a7 <_ZN7z4guide6detail6sum256EPKhy+0x4a7>
+     444:      	movzx	edx, byte ptr [r9 + rcx + 0x9]
+     44a:      	add	rax, rdx
+     44d:      	lea	rdx, [rcx + 0xa]
+     451:      	cmp	rdx, r8
+     454:      	jae	0x4a7 <_ZN7z4guide6detail6sum256EPKhy+0x4a7>
+     456:      	movzx	edx, byte ptr [r9 + rcx + 0xa]
+     45c:      	add	rax, rdx
+     45f:      	lea	rdx, [rcx + 0xb]
+     463:      	cmp	rdx, r8
+     466:      	jae	0x4a7 <_ZN7z4guide6detail6sum256EPKhy+0x4a7>
+     468:      	movzx	edx, byte ptr [r9 + rcx + 0xb]
+     46e:      	add	rax, rdx
+     471:      	lea	rdx, [rcx + 0xc]
+     475:      	cmp	rdx, r8
+     478:      	jae	0x4a7 <_ZN7z4guide6detail6sum256EPKhy+0x4a7>
+     47a:      	movzx	edx, byte ptr [r9 + rcx + 0xc]
+     480:      	add	rax, rdx
+     483:      	lea	rdx, [rcx + 0xd]
+     487:      	cmp	rdx, r8
+     48a:      	jae	0x4a7 <_ZN7z4guide6detail6sum256EPKhy+0x4a7>
+     48c:      	movzx	edx, byte ptr [r9 + rcx + 0xd]
+     492:      	add	rax, rdx
+     495:      	lea	rdx, [rcx + 0xe]
+     499:      	cmp	rdx, r8
+     49c:      	jae	0x4a7 <_ZN7z4guide6detail6sum256EPKhy+0x4a7>
+     49e:      	movzx	edx, byte ptr [r9 + rcx + 0xe]
+     4a4:      	add	rax, rdx
+     4a7:      	vzeroupper
+     4aa:      	ret
+     4ab:      	vpxor	xmm1, xmm1, xmm1
+     4af:      	jmp	0x8b <_ZN7z4guide6detail6sum256EPKhy+0x8b>
+     4b4:      	mov	rdx, rax
+     4b7:      	xor	ecx, ecx
+     4b9:      	vpxor	xmm5, xmm5, xmm5
+     4bd:      	jmp	0x2c2 <_ZN7z4guide6detail6sum256EPKhy+0x2c2>
+     4c2:      	mov	rax, rdx
+     4c5:      	jmp	0x4a7 <_ZN7z4guide6detail6sum256EPKhy+0x4a7>
+     4c7:      	nop
+     4c8:      	nop
+     4c9:      	nop
+     4ca:      	nop
+     4cb:      	nop
+     4cc:      	nop
+     4cd:      	nop
+     4ce:      	nop
+     4cf:      	nop
+     4d0:      	nop
+     4d1:      	nop
+     4d2:      	nop
+     4d3:      	nop
+     4d4:      	nop
+     4d5:      	nop
+     4d6:      	nop
+     4d7:      	nop
+     4d8:      	nop
+     4d9:      	nop
+     4da:      	nop
+     4db:      	nop
+     4dc:      	nop
+     4dd:      	nop
+     4de:      	nop
+     4df:      	nop
+     4e0:      	nop
+     4e1:      	nop
+     4e2:      	nop
+     4e3:      	nop
+     4e4:      	nop
+     4e5:      	nop
+     4e6:      	nop
+     4e7:      	nop
+     4e8:      	nop
+     4e9:      	nop
+     4ea:      	nop
+     4eb:      	nop
+     4ec:      	nop
+     4ed:      	nop
+     4ee:      	nop
+     4ef:      	nop
+     4f0:      	nop
+     4f1:      	nop
+     4f2:      	nop
+     4f3:      	nop
+     4f4:      	nop
+     4f5:      	nop
+     4f6:      	nop
+     4f7:      	nop
+     4f8:      	nop
+     4f9:      	nop
+     4fa:      	nop
+     4fb:      	nop
+     4fc:      	nop
+     4fd:      	nop
+     4fe:      	nop
+     4ff:      	nop
+
+Disassembly of section .text$_ZN7z4guide6detail6sum512EPKhy:
+
+0000000000000000 <_ZN7z4guide6detail6sum512EPKhy>:
+       0:      	cmp	rdx, 0xff
+       7:      	mov	r8, rcx
+       a:      	mov	rcx, rdx
+       d:      	jbe	0x458 <_ZN7z4guide6detail6sum512EPKhy+0x458>
+      13:      	shr	rdx, 0x8
+      17:      	vpxor	xmm3, xmm3, xmm3
+      1b:      	mov	rax, r8
+      1e:      	vmovdqa64	zmm2, zmm3
+      24:      	lea	r9, [rdx - 0x1]
+      28:      	shl	rdx, 0x8
+      2c:      	vmovdqa64	zmm4, zmm3
+      32:      	vpxor	xmm0, xmm0, xmm0
+      36:      	add	rdx, r8
+      39:      	vmovdqa64	zmm1, zmm3
+      3f:      	nop
+      40:      	vpsadbw	zmm5, zmm0, zmmword ptr [rax]
+      46:      	add	rax, 0x100
+      4c:      	vpaddq	zmm1, zmm1, zmm5
+      52:      	vpsadbw	zmm5, zmm0, zmmword ptr [rax - 0xc0]
+      59:      	vpaddq	zmm4, zmm4, zmm5
+      5f:      	vpsadbw	zmm5, zmm0, zmmword ptr [rax - 0x80]
+      66:      	vpaddq	zmm2, zmm2, zmm5
+      6c:      	vpsadbw	zmm5, zmm0, zmmword ptr [rax - 0x40]
+      73:      	cmp	rax, rdx
+      76:      	vpaddq	zmm3, zmm3, zmm5
+      7c:      	jne	0x40 <_ZN7z4guide6detail6sum512EPKhy+0x40>
+      7e:      	mov	rax, r9
+      81:      	vpaddq	zmm1, zmm1, zmm4
+      87:      	movzx	ecx, cl
+      8a:      	shl	rax, 0x8
+      8e:      	vpaddq	zmm2, zmm2, zmm3
+      94:      	lea	r8, [r8 + rax + 0x100]
+      9c:      	vpaddq	zmm1, zmm1, zmm2
+      a2:      	vextracti64x4	ymm0, zmm1, 0x1
+      a9:      	vpaddq	ymm1, ymm0, ymm1
+      ad:      	test	rcx, rcx
+      b0:      	vextracti32x4	xmm0, ymm1, 0x1
+      b7:      	vpaddq	xmm0, xmm0, xmm1
+      bb:      	vpsrldq	xmm1, xmm0, 0x8         # xmm1 = xmm0[8,9,10,11,12,13,14,15],zero,zero,zero,zero,zero,zero,zero,zero
+      c0:      	vpaddq	xmm0, xmm0, xmm1
+      c4:      	vmovq	rdx, xmm0
+      c9:      	je	0x451 <_ZN7z4guide6detail6sum512EPKhy+0x451>
+      cf:      	lea	rax, [rcx - 0x1]
+      d3:      	cmp	rax, 0x3e
+      d7:      	jbe	0x466 <_ZN7z4guide6detail6sum512EPKhy+0x466>
+      dd:      	vmovdqu8	zmm1, zmmword ptr [r8]
+      e3:      	mov	rax, rcx
+      e6:      	shr	rax, 0x6
+      ea:      	vpmovzxbw	zmm2, ymm1      # zmm2 = ymm1[0],zero,ymm1[1],zero,ymm1[2],zero,ymm1[3],zero,ymm1[4],zero,ymm1[5],zero,ymm1[6],zero,ymm1[7],zero,ymm1[8],zero,ymm1[9],zero,ymm1[10],zero,ymm1[11],zero,ymm1[12],zero,ymm1[13],zero,ymm1[14],zero,ymm1[15],zero,ymm1[16],zero,ymm1[17],zero,ymm1[18],zero,ymm1[19],zero,ymm1[20],zero,ymm1[21],zero,ymm1[22],zero,ymm1[23],zero,ymm1[24],zero,ymm1[25],zero,ymm1[26],zero,ymm1[27],zero,ymm1[28],zero,ymm1[29],zero,ymm1[30],zero,ymm1[31],zero
+      f0:      	vextracti64x4	ymm1, zmm1, 0x1
+      f7:      	vpmovzxbw	zmm1, ymm1      # zmm1 = ymm1[0],zero,ymm1[1],zero,ymm1[2],zero,ymm1[3],zero,ymm1[4],zero,ymm1[5],zero,ymm1[6],zero,ymm1[7],zero,ymm1[8],zero,ymm1[9],zero,ymm1[10],zero,ymm1[11],zero,ymm1[12],zero,ymm1[13],zero,ymm1[14],zero,ymm1[15],zero,ymm1[16],zero,ymm1[17],zero,ymm1[18],zero,ymm1[19],zero,ymm1[20],zero,ymm1[21],zero,ymm1[22],zero,ymm1[23],zero,ymm1[24],zero,ymm1[25],zero,ymm1[26],zero,ymm1[27],zero,ymm1[28],zero,ymm1[29],zero,ymm1[30],zero,ymm1[31],zero
+      fd:      	cmp	rax, 0x1
+     101:      	vpmovzxwd	zmm3, ymm2      # zmm3 = ymm2[0],zero,ymm2[1],zero,ymm2[2],zero,ymm2[3],zero,ymm2[4],zero,ymm2[5],zero,ymm2[6],zero,ymm2[7],zero,ymm2[8],zero,ymm2[9],zero,ymm2[10],zero,ymm2[11],zero,ymm2[12],zero,ymm2[13],zero,ymm2[14],zero,ymm2[15],zero
+     107:      	vpmovzxwd	zmm4, ymm1      # zmm4 = ymm1[0],zero,ymm1[1],zero,ymm1[2],zero,ymm1[3],zero,ymm1[4],zero,ymm1[5],zero,ymm1[6],zero,ymm1[7],zero,ymm1[8],zero,ymm1[9],zero,ymm1[10],zero,ymm1[11],zero,ymm1[12],zero,ymm1[13],zero,ymm1[14],zero,ymm1[15],zero
+     10d:      	vextracti64x4	ymm1, zmm1, 0x1
+     114:      	vpmovzxwd	zmm1, ymm1      # zmm1 = ymm1[0],zero,ymm1[1],zero,ymm1[2],zero,ymm1[3],zero,ymm1[4],zero,ymm1[5],zero,ymm1[6],zero,ymm1[7],zero,ymm1[8],zero,ymm1[9],zero,ymm1[10],zero,ymm1[11],zero,ymm1[12],zero,ymm1[13],zero,ymm1[14],zero,ymm1[15],zero
+     11a:      	vpmovzxdq	zmm0, ymm3      # zmm0 = ymm3[0],zero,ymm3[1],zero,ymm3[2],zero,ymm3[3],zero,ymm3[4],zero,ymm3[5],zero,ymm3[6],zero,ymm3[7],zero
+     120:      	vextracti64x4	ymm3, zmm3, 0x1
+     127:      	vpmovzxdq	zmm3, ymm3      # zmm3 = ymm3[0],zero,ymm3[1],zero,ymm3[2],zero,ymm3[3],zero,ymm3[4],zero,ymm3[5],zero,ymm3[6],zero,ymm3[7],zero
+     12d:      	vextracti64x4	ymm2, zmm2, 0x1
+     134:      	vpaddq	zmm0, zmm0, zmm3
+     13a:      	vpmovzxdq	zmm3, ymm4      # zmm3 = ymm4[0],zero,ymm4[1],zero,ymm4[2],zero,ymm4[3],zero,ymm4[4],zero,ymm4[5],zero,ymm4[6],zero,ymm4[7],zero
+     140:      	vpmovzxwd	zmm2, ymm2      # zmm2 = ymm2[0],zero,ymm2[1],zero,ymm2[2],zero,ymm2[3],zero,ymm2[4],zero,ymm2[5],zero,ymm2[6],zero,ymm2[7],zero,ymm2[8],zero,ymm2[9],zero,ymm2[10],zero,ymm2[11],zero,ymm2[12],zero,ymm2[13],zero,ymm2[14],zero,ymm2[15],zero
+     146:      	vextracti64x4	ymm4, zmm4, 0x1
+     14d:      	vpaddq	zmm0, zmm0, zmm3
+     153:      	vpmovzxdq	zmm3, ymm1      # zmm3 = ymm1[0],zero,ymm1[1],zero,ymm1[2],zero,ymm1[3],zero,ymm1[4],zero,ymm1[5],zero,ymm1[6],zero,ymm1[7],zero
+     159:      	vpmovzxdq	zmm4, ymm4      # zmm4 = ymm4[0],zero,ymm4[1],zero,ymm4[2],zero,ymm4[3],zero,ymm4[4],zero,ymm4[5],zero,ymm4[6],zero,ymm4[7],zero
+     15f:      	vextracti64x4	ymm1, zmm1, 0x1
+     166:      	vpaddq	zmm0, zmm0, zmm3
+     16c:      	vpmovzxdq	zmm3, ymm2      # zmm3 = ymm2[0],zero,ymm2[1],zero,ymm2[2],zero,ymm2[3],zero,ymm2[4],zero,ymm2[5],zero,ymm2[6],zero,ymm2[7],zero
+     172:      	vextracti64x4	ymm2, zmm2, 0x1
+     179:      	vpmovzxdq	zmm2, ymm2      # zmm2 = ymm2[0],zero,ymm2[1],zero,ymm2[2],zero,ymm2[3],zero,ymm2[4],zero,ymm2[5],zero,ymm2[6],zero,ymm2[7],zero
+     17f:      	vpaddq	zmm2, zmm3, zmm2
+     185:      	vpmovzxdq	zmm1, ymm1      # zmm1 = ymm1[0],zero,ymm1[1],zero,ymm1[2],zero,ymm1[3],zero,ymm1[4],zero,ymm1[5],zero,ymm1[6],zero,ymm1[7],zero
+     18b:      	vpaddq	zmm2, zmm2, zmm4
+     191:      	vpaddq	zmm1, zmm2, zmm1
+     197:      	vpaddq	zmm0, zmm0, zmm1
+     19d:      	je	0x325 <_ZN7z4guide6detail6sum512EPKhy+0x325>
+     1a3:      	vmovdqu8	zmm1, zmmword ptr [r8 + 0x40]
+     1aa:      	cmp	rax, 0x3
+     1ae:      	vpmovzxbw	zmm2, ymm1      # zmm2 = ymm1[0],zero,ymm1[1],zero,ymm1[2],zero,ymm1[3],zero,ymm1[4],zero,ymm1[5],zero,ymm1[6],zero,ymm1[7],zero,ymm1[8],zero,ymm1[9],zero,ymm1[10],zero,ymm1[11],zero,ymm1[12],zero,ymm1[13],zero,ymm1[14],zero,ymm1[15],zero,ymm1[16],zero,ymm1[17],zero,ymm1[18],zero,ymm1[19],zero,ymm1[20],zero,ymm1[21],zero,ymm1[22],zero,ymm1[23],zero,ymm1[24],zero,ymm1[25],zero,ymm1[26],zero,ymm1[27],zero,ymm1[28],zero,ymm1[29],zero,ymm1[30],zero,ymm1[31],zero
+     1b4:      	vextracti64x4	ymm1, zmm1, 0x1
+     1bb:      	vpmovzxbw	zmm1, ymm1      # zmm1 = ymm1[0],zero,ymm1[1],zero,ymm1[2],zero,ymm1[3],zero,ymm1[4],zero,ymm1[5],zero,ymm1[6],zero,ymm1[7],zero,ymm1[8],zero,ymm1[9],zero,ymm1[10],zero,ymm1[11],zero,ymm1[12],zero,ymm1[13],zero,ymm1[14],zero,ymm1[15],zero,ymm1[16],zero,ymm1[17],zero,ymm1[18],zero,ymm1[19],zero,ymm1[20],zero,ymm1[21],zero,ymm1[22],zero,ymm1[23],zero,ymm1[24],zero,ymm1[25],zero,ymm1[26],zero,ymm1[27],zero,ymm1[28],zero,ymm1[29],zero,ymm1[30],zero,ymm1[31],zero
+     1c1:      	vpmovzxwd	zmm4, ymm2      # zmm4 = ymm2[0],zero,ymm2[1],zero,ymm2[2],zero,ymm2[3],zero,ymm2[4],zero,ymm2[5],zero,ymm2[6],zero,ymm2[7],zero,ymm2[8],zero,ymm2[9],zero,ymm2[10],zero,ymm2[11],zero,ymm2[12],zero,ymm2[13],zero,ymm2[14],zero,ymm2[15],zero
+     1c7:      	vpmovzxwd	zmm5, ymm1      # zmm5 = ymm1[0],zero,ymm1[1],zero,ymm1[2],zero,ymm1[3],zero,ymm1[4],zero,ymm1[5],zero,ymm1[6],zero,ymm1[7],zero,ymm1[8],zero,ymm1[9],zero,ymm1[10],zero,ymm1[11],zero,ymm1[12],zero,ymm1[13],zero,ymm1[14],zero,ymm1[15],zero
+     1cd:      	vextracti64x4	ymm1, zmm1, 0x1
+     1d4:      	vpmovzxwd	zmm1, ymm1      # zmm1 = ymm1[0],zero,ymm1[1],zero,ymm1[2],zero,ymm1[3],zero,ymm1[4],zero,ymm1[5],zero,ymm1[6],zero,ymm1[7],zero,ymm1[8],zero,ymm1[9],zero,ymm1[10],zero,ymm1[11],zero,ymm1[12],zero,ymm1[13],zero,ymm1[14],zero,ymm1[15],zero
+     1da:      	vpmovzxdq	zmm3, ymm4      # zmm3 = ymm4[0],zero,ymm4[1],zero,ymm4[2],zero,ymm4[3],zero,ymm4[4],zero,ymm4[5],zero,ymm4[6],zero,ymm4[7],zero
+     1e0:      	vextracti64x4	ymm4, zmm4, 0x1
+     1e7:      	vpmovzxdq	zmm4, ymm4      # zmm4 = ymm4[0],zero,ymm4[1],zero,ymm4[2],zero,ymm4[3],zero,ymm4[4],zero,ymm4[5],zero,ymm4[6],zero,ymm4[7],zero
+     1ed:      	vextracti64x4	ymm2, zmm2, 0x1
+     1f4:      	vpaddq	zmm3, zmm3, zmm4
+     1fa:      	vpmovzxdq	zmm4, ymm5      # zmm4 = ymm5[0],zero,ymm5[1],zero,ymm5[2],zero,ymm5[3],zero,ymm5[4],zero,ymm5[5],zero,ymm5[6],zero,ymm5[7],zero
+     200:      	vpmovzxwd	zmm2, ymm2      # zmm2 = ymm2[0],zero,ymm2[1],zero,ymm2[2],zero,ymm2[3],zero,ymm2[4],zero,ymm2[5],zero,ymm2[6],zero,ymm2[7],zero,ymm2[8],zero,ymm2[9],zero,ymm2[10],zero,ymm2[11],zero,ymm2[12],zero,ymm2[13],zero,ymm2[14],zero,ymm2[15],zero
+     206:      	vpaddq	zmm3, zmm3, zmm4
+     20c:      	vpmovzxdq	zmm4, ymm1      # zmm4 = ymm1[0],zero,ymm1[1],zero,ymm1[2],zero,ymm1[3],zero,ymm1[4],zero,ymm1[5],zero,ymm1[6],zero,ymm1[7],zero
+     212:      	vextracti64x4	ymm1, zmm1, 0x1
+     219:      	vpmovzxdq	zmm1, ymm1      # zmm1 = ymm1[0],zero,ymm1[1],zero,ymm1[2],zero,ymm1[3],zero,ymm1[4],zero,ymm1[5],zero,ymm1[6],zero,ymm1[7],zero
+     21f:      	vpaddq	zmm3, zmm3, zmm4
+     225:      	vpmovzxdq	zmm4, ymm2      # zmm4 = ymm2[0],zero,ymm2[1],zero,ymm2[2],zero,ymm2[3],zero,ymm2[4],zero,ymm2[5],zero,ymm2[6],zero,ymm2[7],zero
+     22b:      	vpaddq	zmm3, zmm3, zmm0
+     231:      	vextracti64x4	ymm0, zmm2, 0x1
+     238:      	vpmovzxdq	zmm0, ymm0      # zmm0 = ymm0[0],zero,ymm0[1],zero,ymm0[2],zero,ymm0[3],zero,ymm0[4],zero,ymm0[5],zero,ymm0[6],zero,ymm0[7],zero
+     23e:      	vextracti64x4	ymm2, zmm5, 0x1
+     245:      	vpaddq	zmm0, zmm4, zmm0
+     24b:      	vpmovzxdq	zmm2, ymm2      # zmm2 = ymm2[0],zero,ymm2[1],zero,ymm2[2],zero,ymm2[3],zero,ymm2[4],zero,ymm2[5],zero,ymm2[6],zero,ymm2[7],zero
+     251:      	vpaddq	zmm0, zmm0, zmm2
+     257:      	vpaddq	zmm0, zmm0, zmm1
+     25d:      	vpaddq	zmm0, zmm0, zmm3
+     263:      	jne	0x325 <_ZN7z4guide6detail6sum512EPKhy+0x325>
+     269:      	vmovdqu8	zmm1, zmmword ptr [r8 + 0x80]
+     270:      	vpmovzxbw	zmm2, ymm1      # zmm2 = ymm1[0],zero,ymm1[1],zero,ymm1[2],zero,ymm1[3],zero,ymm1[4],zero,ymm1[5],zero,ymm1[6],zero,ymm1[7],zero,ymm1[8],zero,ymm1[9],zero,ymm1[10],zero,ymm1[11],zero,ymm1[12],zero,ymm1[13],zero,ymm1[14],zero,ymm1[15],zero,ymm1[16],zero,ymm1[17],zero,ymm1[18],zero,ymm1[19],zero,ymm1[20],zero,ymm1[21],zero,ymm1[22],zero,ymm1[23],zero,ymm1[24],zero,ymm1[25],zero,ymm1[26],zero,ymm1[27],zero,ymm1[28],zero,ymm1[29],zero,ymm1[30],zero,ymm1[31],zero
+     276:      	vextracti64x4	ymm1, zmm1, 0x1
+     27d:      	vpmovzxbw	zmm1, ymm1      # zmm1 = ymm1[0],zero,ymm1[1],zero,ymm1[2],zero,ymm1[3],zero,ymm1[4],zero,ymm1[5],zero,ymm1[6],zero,ymm1[7],zero,ymm1[8],zero,ymm1[9],zero,ymm1[10],zero,ymm1[11],zero,ymm1[12],zero,ymm1[13],zero,ymm1[14],zero,ymm1[15],zero,ymm1[16],zero,ymm1[17],zero,ymm1[18],zero,ymm1[19],zero,ymm1[20],zero,ymm1[21],zero,ymm1[22],zero,ymm1[23],zero,ymm1[24],zero,ymm1[25],zero,ymm1[26],zero,ymm1[27],zero,ymm1[28],zero,ymm1[29],zero,ymm1[30],zero,ymm1[31],zero
+     283:      	vpmovzxwd	zmm4, ymm2      # zmm4 = ymm2[0],zero,ymm2[1],zero,ymm2[2],zero,ymm2[3],zero,ymm2[4],zero,ymm2[5],zero,ymm2[6],zero,ymm2[7],zero,ymm2[8],zero,ymm2[9],zero,ymm2[10],zero,ymm2[11],zero,ymm2[12],zero,ymm2[13],zero,ymm2[14],zero,ymm2[15],zero
+     289:      	vpmovzxwd	zmm5, ymm1      # zmm5 = ymm1[0],zero,ymm1[1],zero,ymm1[2],zero,ymm1[3],zero,ymm1[4],zero,ymm1[5],zero,ymm1[6],zero,ymm1[7],zero,ymm1[8],zero,ymm1[9],zero,ymm1[10],zero,ymm1[11],zero,ymm1[12],zero,ymm1[13],zero,ymm1[14],zero,ymm1[15],zero
+     28f:      	vextracti64x4	ymm1, zmm1, 0x1
+     296:      	vpmovzxwd	zmm1, ymm1      # zmm1 = ymm1[0],zero,ymm1[1],zero,ymm1[2],zero,ymm1[3],zero,ymm1[4],zero,ymm1[5],zero,ymm1[6],zero,ymm1[7],zero,ymm1[8],zero,ymm1[9],zero,ymm1[10],zero,ymm1[11],zero,ymm1[12],zero,ymm1[13],zero,ymm1[14],zero,ymm1[15],zero
+     29c:      	vextracti64x4	ymm3, zmm4, 0x1
+     2a3:      	vpmovzxdq	zmm4, ymm4      # zmm4 = ymm4[0],zero,ymm4[1],zero,ymm4[2],zero,ymm4[3],zero,ymm4[4],zero,ymm4[5],zero,ymm4[6],zero,ymm4[7],zero
+     2a9:      	vpmovzxdq	zmm3, ymm3      # zmm3 = ymm3[0],zero,ymm3[1],zero,ymm3[2],zero,ymm3[3],zero,ymm3[4],zero,ymm3[5],zero,ymm3[6],zero,ymm3[7],zero
+     2af:      	vextracti64x4	ymm2, zmm2, 0x1
+     2b6:      	vpaddq	zmm3, zmm3, zmm4
+     2bc:      	vpmovzxdq	zmm4, ymm5      # zmm4 = ymm5[0],zero,ymm5[1],zero,ymm5[2],zero,ymm5[3],zero,ymm5[4],zero,ymm5[5],zero,ymm5[6],zero,ymm5[7],zero
+     2c2:      	vpmovzxwd	zmm2, ymm2      # zmm2 = ymm2[0],zero,ymm2[1],zero,ymm2[2],zero,ymm2[3],zero,ymm2[4],zero,ymm2[5],zero,ymm2[6],zero,ymm2[7],zero,ymm2[8],zero,ymm2[9],zero,ymm2[10],zero,ymm2[11],zero,ymm2[12],zero,ymm2[13],zero,ymm2[14],zero,ymm2[15],zero
+     2c8:      	vpaddq	zmm3, zmm3, zmm4
+     2ce:      	vpmovzxdq	zmm4, ymm1      # zmm4 = ymm1[0],zero,ymm1[1],zero,ymm1[2],zero,ymm1[3],zero,ymm1[4],zero,ymm1[5],zero,ymm1[6],zero,ymm1[7],zero
+     2d4:      	vextracti64x4	ymm1, zmm1, 0x1
+     2db:      	vpmovzxdq	zmm1, ymm1      # zmm1 = ymm1[0],zero,ymm1[1],zero,ymm1[2],zero,ymm1[3],zero,ymm1[4],zero,ymm1[5],zero,ymm1[6],zero,ymm1[7],zero
+     2e1:      	vpaddq	zmm3, zmm3, zmm4
+     2e7:      	vpaddq	zmm3, zmm3, zmm0
+     2ed:      	vextracti64x4	ymm0, zmm2, 0x1
+     2f4:      	vpmovzxdq	zmm4, ymm0      # zmm4 = ymm0[0],zero,ymm0[1],zero,ymm0[2],zero,ymm0[3],zero,ymm0[4],zero,ymm0[5],zero,ymm0[6],zero,ymm0[7],zero
+     2fa:      	vpmovzxdq	zmm0, ymm2      # zmm0 = ymm2[0],zero,ymm2[1],zero,ymm2[2],zero,ymm2[3],zero,ymm2[4],zero,ymm2[5],zero,ymm2[6],zero,ymm2[7],zero
+     300:      	vpaddq	zmm0, zmm4, zmm0
+     306:      	vextracti64x4	ymm2, zmm5, 0x1
+     30d:      	vpmovzxdq	zmm2, ymm2      # zmm2 = ymm2[0],zero,ymm2[1],zero,ymm2[2],zero,ymm2[3],zero,ymm2[4],zero,ymm2[5],zero,ymm2[6],zero,ymm2[7],zero
+     313:      	vpaddq	zmm0, zmm0, zmm2
+     319:      	vpaddq	zmm0, zmm0, zmm1
+     31f:      	vpaddq	zmm0, zmm0, zmm3
+     325:      	vextracti64x4	ymm1, zmm0, 0x1
+     32c:      	vpaddq	ymm1, ymm1, ymm0
+     330:      	test	cl, 0x3f
+     333:      	vextracti32x4	xmm0, ymm1, 0x1
+     33a:      	vpaddq	xmm0, xmm0, xmm1
+     33e:      	vpsrldq	xmm2, xmm0, 0x8         # xmm2 = xmm0[8,9,10,11,12,13,14,15],zero,zero,zero,zero,zero,zero,zero,zero
+     343:      	vpaddq	xmm0, xmm0, xmm2
+     347:      	vmovq	rax, xmm0
+     34c:      	lea	r9, [rax + rdx]
+     350:      	je	0x474 <_ZN7z4guide6detail6sum512EPKhy+0x474>
+     356:      	mov	rax, rcx
+     359:      	vmovdqa	ymm5, ymm1
+     35d:      	and	rax, -0x40
+     361:      	mov	r10, rcx
+     364:      	sub	r10, rax
+     367:      	lea	r11, [r10 - 0x1]
+     36b:      	cmp	r11, 0x1e
+     36f:      	jbe	0x461 <_ZN7z4guide6detail6sum512EPKhy+0x461>
+     375:      	vmovdqu8	ymm1, ymmword ptr [r8 + rax]
+     37c:      	vpmovzxbw	ymm2, xmm1      # ymm2 = xmm1[0],zero,xmm1[1],zero,xmm1[2],zero,xmm1[3],zero,xmm1[4],zero,xmm1[5],zero,xmm1[6],zero,xmm1[7],zero,xmm1[8],zero,xmm1[9],zero,xmm1[10],zero,xmm1[11],zero,xmm1[12],zero,xmm1[13],zero,xmm1[14],zero,xmm1[15],zero
+     381:      	vextracti32x4	xmm1, ymm1, 0x1
+     388:      	vpmovzxbw	ymm1, xmm1      # ymm1 = xmm1[0],zero,xmm1[1],zero,xmm1[2],zero,xmm1[3],zero,xmm1[4],zero,xmm1[5],zero,xmm1[6],zero,xmm1[7],zero,xmm1[8],zero,xmm1[9],zero,xmm1[10],zero,xmm1[11],zero,xmm1[12],zero,xmm1[13],zero,xmm1[14],zero,xmm1[15],zero
+     38d:      	vpmovzxwd	ymm3, xmm2      # ymm3 = xmm2[0],zero,xmm2[1],zero,xmm2[2],zero,xmm2[3],zero,xmm2[4],zero,xmm2[5],zero,xmm2[6],zero,xmm2[7],zero
+     392:      	vpmovzxwd	ymm4, xmm1      # ymm4 = xmm1[0],zero,xmm1[1],zero,xmm1[2],zero,xmm1[3],zero,xmm1[4],zero,xmm1[5],zero,xmm1[6],zero,xmm1[7],zero
+     397:      	vextracti32x4	xmm1, ymm1, 0x1
+     39e:      	vpmovzxwd	ymm1, xmm1      # ymm1 = xmm1[0],zero,xmm1[1],zero,xmm1[2],zero,xmm1[3],zero,xmm1[4],zero,xmm1[5],zero,xmm1[6],zero,xmm1[7],zero
+     3a3:      	vpmovzxdq	ymm0, xmm3      # ymm0 = xmm3[0],zero,xmm3[1],zero,xmm3[2],zero,xmm3[3],zero
+     3a8:      	vextracti32x4	xmm3, ymm3, 0x1
+     3af:      	vpmovzxdq	ymm3, xmm3      # ymm3 = xmm3[0],zero,xmm3[1],zero,xmm3[2],zero,xmm3[3],zero
+     3b4:      	vextracti32x4	xmm2, ymm2, 0x1
+     3bb:      	vpaddq	ymm0, ymm0, ymm3
+     3bf:      	vextracti32x4	xmm3, ymm4, 0x1
+     3c6:      	vpmovzxdq	ymm3, xmm3      # ymm3 = xmm3[0],zero,xmm3[1],zero,xmm3[2],zero,xmm3[3],zero
+     3cb:      	vpmovzxwd	ymm2, xmm2      # ymm2 = xmm2[0],zero,xmm2[1],zero,xmm2[2],zero,xmm2[3],zero,xmm2[4],zero,xmm2[5],zero,xmm2[6],zero,xmm2[7],zero
+     3d0:      	vpaddq	ymm0, ymm0, ymm3
+     3d4:      	vpmovzxdq	ymm3, xmm1      # ymm3 = xmm1[0],zero,xmm1[1],zero,xmm1[2],zero,xmm1[3],zero
+     3d9:      	vpmovzxdq	ymm4, xmm4      # ymm4 = xmm4[0],zero,xmm4[1],zero,xmm4[2],zero,xmm4[3],zero
+     3de:      	vextracti32x4	xmm1, ymm1, 0x1
+     3e5:      	vpaddq	ymm0, ymm0, ymm3
+     3e9:      	vpmovzxdq	ymm3, xmm2      # ymm3 = xmm2[0],zero,xmm2[1],zero,xmm2[2],zero,xmm2[3],zero
+     3ee:      	vextracti32x4	xmm2, ymm2, 0x1
+     3f5:      	vpmovzxdq	ymm2, xmm2      # ymm2 = xmm2[0],zero,xmm2[1],zero,xmm2[2],zero,xmm2[3],zero
+     3fa:      	vpaddq	ymm2, ymm3, ymm2
+     3fe:      	vpmovzxdq	ymm1, xmm1      # ymm1 = xmm1[0],zero,xmm1[1],zero,xmm1[2],zero,xmm1[3],zero
+     403:      	vpaddq	ymm0, ymm0, ymm5
+     407:      	vpaddq	ymm2, ymm2, ymm4
+     40b:      	vpaddq	ymm1, ymm2, ymm1
+     40f:      	vpaddq	ymm0, ymm0, ymm1
+     413:      	vextracti32x4	xmm1, ymm0, 0x1
+     41a:      	vpaddq	xmm0, xmm1, xmm0
+     41e:      	vpsrldq	xmm1, xmm0, 0x8         # xmm1 = xmm0[8,9,10,11,12,13,14,15],zero,zero,zero,zero,zero,zero,zero,zero
+     423:      	vpaddq	xmm0, xmm0, xmm1
+     427:      	vmovq	r9, xmm0
+     42c:      	add	rdx, r9
+     42f:      	test	r10b, 0x1f
+     433:      	je	0x451 <_ZN7z4guide6detail6sum512EPKhy+0x451>
+     435:      	and	r10, -0x20
+     439:      	add	rax, r10
+     43c:      	nop	dword ptr [rax]
+     440:      	movzx	r9d, byte ptr [r8 + rax]
+     445:      	add	rax, 0x1
+     449:      	add	rdx, r9
+     44c:      	cmp	rax, rcx
+     44f:      	jb	0x440 <_ZN7z4guide6detail6sum512EPKhy+0x440>
+     451:      	mov	rax, rdx
+     454:      	vzeroupper
+     457:      	ret
+     458:      	vpxor	xmm1, xmm1, xmm1
+     45c:      	jmp	0xa2 <_ZN7z4guide6detail6sum512EPKhy+0xa2>
+     461:      	mov	rdx, r9
+     464:      	jmp	0x440 <_ZN7z4guide6detail6sum512EPKhy+0x440>
+     466:      	mov	r9, rdx
+     469:      	xor	eax, eax
+     46b:      	vpxor	xmm5, xmm5, xmm5
+     46f:      	jmp	0x361 <_ZN7z4guide6detail6sum512EPKhy+0x361>
+     474:      	mov	rdx, r9
+     477:      	jmp	0x451 <_ZN7z4guide6detail6sum512EPKhy+0x451>
+     479:      	nop
+     47a:      	nop
+     47b:      	nop
+     47c:      	nop
+     47d:      	nop
+     47e:      	nop
+     47f:      	nop
+
+clang version 22.1.8 (https://github.com/llvm/llvm-project ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)
+-O3 -std=c++17 -march=znver4 -DID=c_auto_base
+
+c_auto_base.o:	file format coff-x86-64
+
+Disassembly of section .text:
+
+0000000000000000 <c_auto_base_pop64>:
+       0:      	mov	rdx, r8
+       3:      	shr	rdx, 0x3
+       7:      	je	0x19 <c_auto_base_pop64+0x19>
+       9:      	cmp	r8, 0x20
+       d:      	jae	0x1c <c_auto_base_pop64+0x1c>
+       f:      	xor	r9d, r9d
+      12:      	xor	eax, eax
+      14:      	jmp	0x12e <c_auto_base_pop64+0x12e>
+      19:      	xor	eax, eax
+      1b:      	ret
+      1c:      	movabs	r10, 0x1fffffffffffffe0
+      26:      	cmp	r8, 0x100
+      2d:      	jae	0x39 <c_auto_base_pop64+0x39>
+      2f:      	xor	r9d, r9d
+      32:      	xor	eax, eax
+      34:      	jmp	0xe2 <c_auto_base_pop64+0xe2>
+      39:      	mov	r9, rdx
+      3c:      	and	r9, r10
+      3f:      	vpxor	xmm0, xmm0, xmm0
+      43:      	xor	eax, eax
+      45:      	vpxor	xmm1, xmm1, xmm1
+      49:      	vpxor	xmm2, xmm2, xmm2
+      4d:      	vpxor	xmm3, xmm3, xmm3
+      51:      	nop	word ptr cs:[rax + rax]
+      60:      	vpopcntq	zmm5, zmmword ptr [rcx + 8*rax + 0x40]
+      68:      	vpopcntq	zmm4, zmmword ptr [rcx + 8*rax]
+      6f:      	vpopcntq	zmm16, zmmword ptr [rcx + 8*rax + 0x80]
+      77:      	vpaddq	zmm1, zmm5, zmm1
+      7d:      	vpopcntq	zmm5, zmmword ptr [rcx + 8*rax + 0xc0]
+      85:      	vpaddq	zmm0, zmm4, zmm0
+      8b:      	vpaddq	zmm2, zmm16, zmm2
+      91:      	add	rax, 0x20
+      95:      	vpaddq	zmm3, zmm5, zmm3
+      9b:      	cmp	r9, rax
+      9e:      	jne	0x60 <c_auto_base_pop64+0x60>
+      a0:      	vpaddq	zmm0, zmm1, zmm0
+      a6:      	vpaddq	zmm0, zmm2, zmm0
+      ac:      	vpaddq	zmm0, zmm3, zmm0
+      b2:      	vextracti64x4	ymm1, zmm0, 0x1
+      b9:      	vpaddq	zmm0, zmm0, zmm1
+      bf:      	vextracti128	xmm1, ymm0, 0x1
+      c5:      	vpaddq	xmm0, xmm0, xmm1
+      c9:      	vpshufd	xmm1, xmm0, 0xee        # xmm1 = xmm0[2,3,2,3]
+      ce:      	vpaddq	xmm0, xmm0, xmm1
+      d2:      	vmovq	rax, xmm0
+      d7:      	cmp	rdx, r9
+      da:      	je	0x13f <c_auto_base_pop64+0x13f>
+      dc:      	test	r8b, -0x20
+      e0:      	je	0x12e <c_auto_base_pop64+0x12e>
+      e2:      	add	r10, 0x1c
+      e6:      	mov	r8, r9
+      e9:      	vmovq	xmm0, rax
+      ee:      	mov	r9, r10
+      f1:      	and	r9, rdx
+      f4:      	nop	word ptr cs:[rax + rax]
+     100:      	vpopcntq	ymm1, ymmword ptr [rcx + 8*r8]
+     107:      	add	r8, 0x4
+     10b:      	vpaddq	ymm0, ymm1, ymm0
+     10f:      	cmp	r9, r8
+     112:      	jne	0x100 <c_auto_base_pop64+0x100>
+     114:      	vextracti128	xmm1, ymm0, 0x1
+     11a:      	vpaddq	xmm0, xmm0, xmm1
+     11e:      	vpshufd	xmm1, xmm0, 0xee        # xmm1 = xmm0[2,3,2,3]
+     123:      	vpaddq	xmm0, xmm0, xmm1
+     127:      	vmovq	rax, xmm0
+     12c:      	jmp	0x13a <c_auto_base_pop64+0x13a>
+     12e:      	popcnt	r8, qword ptr [rcx + 8*r9]
+     134:      	inc	r9
+     137:      	add	rax, r8
+     13a:      	cmp	rdx, r9
+     13d:      	jne	0x12e <c_auto_base_pop64+0x12e>
+     13f:      	vzeroupper
+     142:      	ret
+     143:      	nop	word ptr cs:[rax + rax]
+     152:      	nop	word ptr cs:[rax + rax]
+     161:      	nop	word ptr cs:[rax + rax]
+     170:      	nop	word ptr cs:[rax + rax]
+     17f:      	nop
+
+0000000000000180 <c_auto_base_bytesum>:
+     180:      	test	r8, r8
+     183:      	je	0x194 <c_auto_base_bytesum+0x14>
+     185:      	cmp	r8, 0x8
+     189:      	jae	0x197 <c_auto_base_bytesum+0x17>
+     18b:      	xor	edx, edx
+     18d:      	xor	eax, eax
+     18f:      	jmp	0x29d <c_auto_base_bytesum+0x11d>
+     194:      	xor	eax, eax
+     196:      	ret
+     197:      	cmp	r8, 0x20
+     19b:      	jae	0x1a6 <c_auto_base_bytesum+0x26>
+     19d:      	xor	edx, edx
+     19f:      	xor	eax, eax
+     1a1:      	jmp	0x242 <c_auto_base_bytesum+0xc2>
+     1a6:      	mov	rdx, r8
+     1a9:      	and	rdx, -0x20
+     1ad:      	vpxor	xmm0, xmm0, xmm0
+     1b1:      	xor	eax, eax
+     1b3:      	vpxor	xmm1, xmm1, xmm1
+     1b7:      	vpxor	xmm2, xmm2, xmm2
+     1bb:      	vpxor	xmm3, xmm3, xmm3
+     1bf:      	nop
+     1c0:      	vpmovzxbq	zmm5, qword ptr [rcx + rax + 0x8]
+     1c8:      	vpmovzxbq	zmm4, qword ptr [rcx + rax]
+     1cf:      	vpmovzxbq	zmm16, qword ptr [rcx + rax + 0x10]
+     1d7:      	vpaddq	zmm1, zmm1, zmm5
+     1dd:      	vpmovzxbq	zmm5, qword ptr [rcx + rax + 0x18]
+     1e5:      	vpaddq	zmm0, zmm0, zmm4
+     1eb:      	vpaddq	zmm2, zmm2, zmm16
+     1f1:      	add	rax, 0x20
+     1f5:      	vpaddq	zmm3, zmm3, zmm5
+     1fb:      	cmp	rdx, rax
+     1fe:      	jne	0x1c0 <c_auto_base_bytesum+0x40>
+     200:      	vpaddq	zmm0, zmm1, zmm0
+     206:      	vpaddq	zmm0, zmm2, zmm0
+     20c:      	vpaddq	zmm0, zmm3, zmm0
+     212:      	vextracti64x4	ymm1, zmm0, 0x1
+     219:      	vpaddq	zmm0, zmm0, zmm1
+     21f:      	vextracti128	xmm1, ymm0, 0x1
+     225:      	vpaddq	xmm0, xmm0, xmm1
+     229:      	vpshufd	xmm1, xmm0, 0xee        # xmm1 = xmm0[2,3,2,3]
+     22e:      	vpaddq	xmm0, xmm0, xmm1
+     232:      	vmovq	rax, xmm0
+     237:      	cmp	r8, rdx
+     23a:      	je	0x2ad <c_auto_base_bytesum+0x12d>
+     23c:      	test	r8b, 0x18
+     240:      	je	0x29d <c_auto_base_bytesum+0x11d>
+     242:      	mov	r9, rdx
+     245:      	mov	rdx, r8
+     248:      	and	rdx, -0x8
+     24c:      	vmovq	xmm0, rax
+     251:      	nop	word ptr cs:[rax + rax]
+     260:      	vpmovzxbq	zmm1, qword ptr [rcx + r9]
+     267:      	add	r9, 0x8
+     26b:      	vpaddq	zmm0, zmm0, zmm1
+     271:      	cmp	rdx, r9
+     274:      	jne	0x260 <c_auto_base_bytesum+0xe0>
+     276:      	vextracti64x4	ymm1, zmm0, 0x1
+     27d:      	vpaddq	zmm0, zmm0, zmm1
+     283:      	vextracti128	xmm1, ymm0, 0x1
+     289:      	vpaddq	xmm0, xmm0, xmm1
+     28d:      	vpshufd	xmm1, xmm0, 0xee        # xmm1 = xmm0[2,3,2,3]
+     292:      	vpaddq	xmm0, xmm0, xmm1
+     296:      	vmovq	rax, xmm0
+     29b:      	jmp	0x2a8 <c_auto_base_bytesum+0x128>
+     29d:      	movzx	r9d, byte ptr [rcx + rdx]
+     2a2:      	inc	rdx
+     2a5:      	add	rax, r9
+     2a8:      	cmp	r8, rdx
+     2ab:      	jne	0x29d <c_auto_base_bytesum+0x11d>
+     2ad:      	vzeroupper
+     2b0:      	ret
+     2b1:      	nop	word ptr cs:[rax + rax]
+
+00000000000002c0 <c_auto_base_double>:
+     2c0:      	test	rdx, rdx
+     2c3:      	je	0x2dc <c_auto_base_double+0x1c>
+     2c5:      	mov	eax, edx
+     2c7:      	and	eax, 0x7
+     2ca:      	cmp	rdx, 0x8
+     2ce:      	jae	0x2e1 <c_auto_base_double+0x21>
+     2d0:      	vxorpd	xmm0, xmm0, xmm0
+     2d4:      	xor	r8d, r8d
+     2d7:      	jmp	0x35d <c_auto_base_double+0x9d>
+     2dc:      	vxorps	xmm0, xmm0, xmm0
+     2e0:      	ret
+     2e1:      	and	rdx, -0x8
+     2e5:      	vxorpd	xmm0, xmm0, xmm0
+     2e9:      	xor	r8d, r8d
+     2ec:      	nop	dword ptr [rax]
+     2f0:      	vmovsd	xmm1, qword ptr [rcx + 8*r8]
+     2f6:      	vmovsd	xmm2, qword ptr [rcx + 8*r8 + 0x8]
+     2fd:      	vmovsd	xmm3, qword ptr [rcx + 8*r8 + 0x28]
+     304:      	vfmadd213sd	xmm1, xmm1, xmm0 # xmm1 = (xmm1 * xmm1) + xmm0
+     309:      	vmovsd	xmm0, qword ptr [rcx + 8*r8 + 0x10]
+     310:      	vfmadd231sd	xmm1, xmm2, xmm2 # xmm1 = (xmm2 * xmm2) + xmm1
+     315:      	vmovsd	xmm2, qword ptr [rcx + 8*r8 + 0x18]
+     31c:      	vfmadd213sd	xmm0, xmm0, xmm1 # xmm0 = (xmm0 * xmm0) + xmm1
+     321:      	vfmadd213sd	xmm2, xmm2, xmm0 # xmm2 = (xmm2 * xmm2) + xmm0
+     326:      	vmovsd	xmm0, qword ptr [rcx + 8*r8 + 0x20]
+     32d:      	vfmadd213sd	xmm0, xmm0, xmm2 # xmm0 = (xmm0 * xmm0) + xmm2
+     332:      	vmovsd	xmm2, qword ptr [rcx + 8*r8 + 0x30]
+     339:      	vfmadd213sd	xmm3, xmm3, xmm0 # xmm3 = (xmm3 * xmm3) + xmm0
+     33e:      	vmovsd	xmm0, qword ptr [rcx + 8*r8 + 0x38]
+     345:      	add	r8, 0x8
+     349:      	vfmadd213sd	xmm2, xmm2, xmm3 # xmm2 = (xmm2 * xmm2) + xmm3
+     34e:      	vfmadd213sd	xmm0, xmm0, xmm2 # xmm0 = (xmm0 * xmm0) + xmm2
+     353:      	cmp	rdx, r8
+     356:      	jne	0x2f0 <c_auto_base_double+0x30>
+     358:      	test	rax, rax
+     35b:      	je	0x382 <c_auto_base_double+0xc2>
+     35d:      	lea	rcx, [rcx + 8*r8]
+     361:      	xor	edx, edx
+     363:      	nop	word ptr cs:[rax + rax]
+     370:      	vmovsd	xmm1, qword ptr [rcx + 8*rdx]
+     375:      	inc	rdx
+     378:      	vfmadd231sd	xmm0, xmm1, xmm1 # xmm0 = (xmm1 * xmm1) + xmm0
+     37d:      	cmp	rax, rdx
+     380:      	jne	0x370 <c_auto_base_double+0xb0>
+     382:      	ret
+     383:      	nop	word ptr cs:[rax + rax]
+     392:      	nop	word ptr cs:[rax + rax]
+     3a1:      	nop	word ptr cs:[rax + rax]
+     3b0:      	nop	word ptr cs:[rax + rax]
+     3bf:      	nop
+
+00000000000003c0 <c_auto_base_squares>:
+     3c0:      	sub	rsp, 0x28
+     3c4:      	mov	rdx, r8
+     3c7:      	shr	rdx, 0x3
+     3cb:      	call	0x3d0 <c_auto_base_squares+0x10>
+     3d0:      	vcvttsd2usi	rax, xmm0
+     3d6:      	add	rsp, 0x28
+     3da:      	ret
+
+clang version 22.1.8 (https://github.com/llvm/llvm-project ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)
+-O3 -std=c++17 -march=znver4 -DID=c_auto_fast -ffast-math -DRELAXED
+
+c_auto_fast.o:	file format coff-x86-64
+
+Disassembly of section .text:
+
+0000000000000000 <c_auto_fast_double>:
+       0:      	test	rdx, rdx
+       3:      	je	0x16 <c_auto_fast_double+0x16>
+       5:      	cmp	rdx, 0x4
+       9:      	jae	0x1b <c_auto_fast_double+0x1b>
+       b:      	vxorpd	xmm0, xmm0, xmm0
+       f:      	xor	eax, eax
+      11:      	jmp	0x109 <c_auto_fast_double+0x109>
+      16:      	vxorps	xmm0, xmm0, xmm0
+      1a:      	ret
+      1b:      	cmp	rdx, 0x20
+      1f:      	jae	0x2c <c_auto_fast_double+0x2c>
+      21:      	vxorpd	xmm0, xmm0, xmm0
+      25:      	xor	eax, eax
+      27:      	jmp	0xcc <c_auto_fast_double+0xcc>
+      2c:      	mov	rax, rdx
+      2f:      	and	rax, -0x20
+      33:      	vxorpd	xmm0, xmm0, xmm0
+      37:      	xor	r8d, r8d
+      3a:      	vxorpd	xmm1, xmm1, xmm1
+      3e:      	vxorpd	xmm2, xmm2, xmm2
+      42:      	vxorpd	xmm3, xmm3, xmm3
+      46:      	nop	word ptr cs:[rax + rax]
+      50:      	vmovupd	zmm4, zmmword ptr [rcx + 8*r8]
+      57:      	vmovupd	zmm5, zmmword ptr [rcx + 8*r8 + 0x40]
+      5f:      	vmovupd	zmm16, zmmword ptr [rcx + 8*r8 + 0x80]
+      67:      	vmovupd	zmm17, zmmword ptr [rcx + 8*r8 + 0xc0]
+      6f:      	add	r8, 0x20
+      73:      	vfmadd231pd	zmm0, zmm4, zmm4 # zmm0 = (zmm4 * zmm4) + zmm0
+      79:      	vfmadd231pd	zmm1, zmm5, zmm5 # zmm1 = (zmm5 * zmm5) + zmm1
+      7f:      	vfmadd231pd	zmm2, zmm16, zmm16 # zmm2 = (zmm16 * zmm16) + zmm2
+      85:      	vfmadd231pd	zmm3, zmm17, zmm17 # zmm3 = (zmm17 * zmm17) + zmm3
+      8b:      	cmp	rax, r8
+      8e:      	jne	0x50 <c_auto_fast_double+0x50>
+      90:      	vaddpd	zmm0, zmm1, zmm0
+      96:      	vaddpd	zmm2, zmm3, zmm2
+      9c:      	vaddpd	zmm0, zmm2, zmm0
+      a2:      	vextractf64x4	ymm1, zmm0, 0x1
+      a9:      	vaddpd	zmm0, zmm0, zmm1
+      af:      	vextractf128	xmm1, ymm0, 0x1
+      b5:      	vaddpd	xmm0, xmm0, xmm1
+      b9:      	vshufpd	xmm1, xmm0, xmm0, 0x1   # xmm1 = xmm0[1,0]
+      be:      	vaddsd	xmm0, xmm0, xmm1
+      c2:      	cmp	rdx, rax
+      c5:      	je	0x11b <c_auto_fast_double+0x11b>
+      c7:      	test	dl, 0x1c
+      ca:      	je	0x109 <c_auto_fast_double+0x109>
+      cc:      	mov	r8, rax
+      cf:      	mov	rax, rdx
+      d2:      	and	rax, -0x4
+      d6:      	vmovq	xmm0, xmm0              # xmm0 = xmm0[0],zero
+      da:      	nop	word ptr [rax + rax]
+      e0:      	vmovupd	ymm1, ymmword ptr [rcx + 8*r8]
+      e6:      	add	r8, 0x4
+      ea:      	vfmadd231pd	ymm0, ymm1, ymm1 # ymm0 = (ymm1 * ymm1) + ymm0
+      ef:      	cmp	rax, r8
+      f2:      	jne	0xe0 <c_auto_fast_double+0xe0>
+      f4:      	vextractf128	xmm1, ymm0, 0x1
+      fa:      	vaddpd	xmm0, xmm0, xmm1
+      fe:      	vshufpd	xmm1, xmm0, xmm0, 0x1   # xmm1 = xmm0[1,0]
+     103:      	vaddsd	xmm0, xmm0, xmm1
+     107:      	jmp	0x116 <c_auto_fast_double+0x116>
+     109:      	vmovsd	xmm1, qword ptr [rcx + 8*rax]
+     10e:      	inc	rax
+     111:      	vfmadd231sd	xmm0, xmm1, xmm1 # xmm0 = (xmm1 * xmm1) + xmm0
+     116:      	cmp	rdx, rax
+     119:      	jne	0x109 <c_auto_fast_double+0x109>
+     11b:      	vzeroupper
+     11e:      	ret
+     11f:      	nop	word ptr cs:[rax + rax]
+     12e:      	nop	word ptr cs:[rax + rax]
+     13d:      	nop	dword ptr [rax]
+
+0000000000000140 <c_auto_fast_squares>:
+     140:      	sub	rsp, 0x28
+     144:      	mov	rdx, r8
+     147:      	shr	rdx, 0x3
+     14b:      	call	0x150 <c_auto_fast_squares+0x10>
+     150:      	vcvttsd2usi	rax, xmm0
+     156:      	add	rsp, 0x28
+     15a:      	ret
+
+clang version 22.1.8 (https://github.com/llvm/llvm-project ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)
+-O3 -std=c++17 -march=znver4 -DID=c_256_base -mprefer-vector-width=256
+
+c_256_base.o:	file format coff-x86-64
+
+Disassembly of section .text:
+
+0000000000000000 <c_256_base_pop64>:
+       0:      	mov	rdx, r8
+       3:      	shr	rdx, 0x3
+       7:      	je	0x19 <c_256_base_pop64+0x19>
+       9:      	cmp	r8, 0x20
+       d:      	jae	0x1c <c_256_base_pop64+0x1c>
+       f:      	xor	r9d, r9d
+      12:      	xor	eax, eax
+      14:      	jmp	0x10e <c_256_base_pop64+0x10e>
+      19:      	xor	eax, eax
+      1b:      	ret
+      1c:      	movabs	r10, 0x1ffffffffffffff0
+      26:      	cmp	r8, 0x80
+      2d:      	jae	0x39 <c_256_base_pop64+0x39>
+      2f:      	xor	r9d, r9d
+      32:      	xor	eax, eax
+      34:      	jmp	0xc9 <c_256_base_pop64+0xc9>
+      39:      	mov	r9, rdx
+      3c:      	and	r9, r10
+      3f:      	vpxor	xmm0, xmm0, xmm0
+      43:      	xor	eax, eax
+      45:      	vpxor	xmm1, xmm1, xmm1
+      49:      	vpxor	xmm2, xmm2, xmm2
+      4d:      	vpxor	xmm3, xmm3, xmm3
+      51:      	nop	word ptr cs:[rax + rax]
+      60:      	vpopcntq	ymm5, ymmword ptr [rcx + 8*rax + 0x20]
+      68:      	vpopcntq	ymm4, ymmword ptr [rcx + 8*rax]
+      6f:      	vpopcntq	ymm16, ymmword ptr [rcx + 8*rax + 0x40]
+      77:      	vpaddq	ymm1, ymm5, ymm1
+      7b:      	vpopcntq	ymm5, ymmword ptr [rcx + 8*rax + 0x60]
+      83:      	vpaddq	ymm0, ymm4, ymm0
+      87:      	vpaddq	ymm2, ymm16, ymm2
+      8d:      	add	rax, 0x10
+      91:      	vpaddq	ymm3, ymm5, ymm3
+      95:      	cmp	r9, rax
+      98:      	jne	0x60 <c_256_base_pop64+0x60>
+      9a:      	vpaddq	ymm0, ymm1, ymm0
+      9e:      	vpaddq	ymm0, ymm2, ymm0
+      a2:      	vpaddq	ymm0, ymm3, ymm0
+      a6:      	vextracti128	xmm1, ymm0, 0x1
+      ac:      	vpaddq	xmm0, xmm0, xmm1
+      b0:      	vpshufd	xmm1, xmm0, 0xee        # xmm1 = xmm0[2,3,2,3]
+      b5:      	vpaddq	xmm0, xmm0, xmm1
+      b9:      	vmovq	rax, xmm0
+      be:      	cmp	rdx, r9
+      c1:      	je	0x11f <c_256_base_pop64+0x11f>
+      c3:      	test	r8b, 0x60
+      c7:      	je	0x10e <c_256_base_pop64+0x10e>
+      c9:      	add	r10, 0xc
+      cd:      	mov	r8, r9
+      d0:      	vmovq	xmm0, rax
+      d5:      	mov	r9, r10
+      d8:      	and	r9, rdx
+      db:      	nop	dword ptr [rax + rax]
+      e0:      	vpopcntq	ymm1, ymmword ptr [rcx + 8*r8]
+      e7:      	add	r8, 0x4
+      eb:      	vpaddq	ymm0, ymm1, ymm0
+      ef:      	cmp	r9, r8
+      f2:      	jne	0xe0 <c_256_base_pop64+0xe0>
+      f4:      	vextracti128	xmm1, ymm0, 0x1
+      fa:      	vpaddq	xmm0, xmm0, xmm1
+      fe:      	vpshufd	xmm1, xmm0, 0xee        # xmm1 = xmm0[2,3,2,3]
+     103:      	vpaddq	xmm0, xmm0, xmm1
+     107:      	vmovq	rax, xmm0
+     10c:      	jmp	0x11a <c_256_base_pop64+0x11a>
+     10e:      	popcnt	r8, qword ptr [rcx + 8*r9]
+     114:      	inc	r9
+     117:      	add	rax, r8
+     11a:      	cmp	rdx, r9
+     11d:      	jne	0x10e <c_256_base_pop64+0x10e>
+     11f:      	vzeroupper
+     122:      	ret
+     123:      	nop	word ptr cs:[rax + rax]
+     132:      	nop	word ptr cs:[rax + rax]
+
+0000000000000140 <c_256_base_bytesum>:
+     140:      	test	r8, r8
+     143:      	je	0x154 <c_256_base_bytesum+0x14>
+     145:      	cmp	r8, 0x4
+     149:      	jae	0x157 <c_256_base_bytesum+0x17>
+     14b:      	xor	edx, edx
+     14d:      	xor	eax, eax
+     14f:      	jmp	0x22d <c_256_base_bytesum+0xed>
+     154:      	xor	eax, eax
+     156:      	ret
+     157:      	cmp	r8, 0x10
+     15b:      	jae	0x166 <c_256_base_bytesum+0x26>
+     15d:      	xor	edx, edx
+     15f:      	xor	eax, eax
+     161:      	jmp	0x1e6 <c_256_base_bytesum+0xa6>
+     166:      	mov	rdx, r8
+     169:      	and	rdx, -0x10
+     16d:      	vpxor	xmm0, xmm0, xmm0
+     171:      	xor	eax, eax
+     173:      	vpxor	xmm1, xmm1, xmm1
+     177:      	vpxor	xmm2, xmm2, xmm2
+     17b:      	vpxor	xmm3, xmm3, xmm3
+     17f:      	nop
+     180:      	vpmovzxbq	ymm5, dword ptr [rcx + rax + 0x4]
+     187:      	vpmovzxbq	ymm4, dword ptr [rcx + rax]
+     18d:      	vpmovzxbq	ymm16, dword ptr [rcx + rax + 0x8]
+     195:      	vpaddq	ymm1, ymm1, ymm5
+     199:      	vpmovzxbq	ymm5, dword ptr [rcx + rax + 0xc]
+     1a0:      	vpaddq	ymm0, ymm0, ymm4
+     1a4:      	vpaddq	ymm2, ymm2, ymm16
+     1aa:      	add	rax, 0x10
+     1ae:      	vpaddq	ymm3, ymm3, ymm5
+     1b2:      	cmp	rdx, rax
+     1b5:      	jne	0x180 <c_256_base_bytesum+0x40>
+     1b7:      	vpaddq	ymm0, ymm1, ymm0
+     1bb:      	vpaddq	ymm0, ymm2, ymm0
+     1bf:      	vpaddq	ymm0, ymm3, ymm0
+     1c3:      	vextracti128	xmm1, ymm0, 0x1
+     1c9:      	vpaddq	xmm0, xmm0, xmm1
+     1cd:      	vpshufd	xmm1, xmm0, 0xee        # xmm1 = xmm0[2,3,2,3]
+     1d2:      	vpaddq	xmm0, xmm0, xmm1
+     1d6:      	vmovq	rax, xmm0
+     1db:      	cmp	r8, rdx
+     1de:      	je	0x23d <c_256_base_bytesum+0xfd>
+     1e0:      	test	r8b, 0xc
+     1e4:      	je	0x22d <c_256_base_bytesum+0xed>
+     1e6:      	mov	r9, rdx
+     1e9:      	mov	rdx, r8
+     1ec:      	and	rdx, -0x4
+     1f0:      	vmovq	xmm0, rax
+     1f5:      	nop	word ptr cs:[rax + rax]
+     200:      	vpmovzxbq	ymm1, dword ptr [rcx + r9]
+     206:      	add	r9, 0x4
+     20a:      	vpaddq	ymm0, ymm0, ymm1
+     20e:      	cmp	rdx, r9
+     211:      	jne	0x200 <c_256_base_bytesum+0xc0>
+     213:      	vextracti128	xmm1, ymm0, 0x1
+     219:      	vpaddq	xmm0, xmm0, xmm1
+     21d:      	vpshufd	xmm1, xmm0, 0xee        # xmm1 = xmm0[2,3,2,3]
+     222:      	vpaddq	xmm0, xmm0, xmm1
+     226:      	vmovq	rax, xmm0
+     22b:      	jmp	0x238 <c_256_base_bytesum+0xf8>
+     22d:      	movzx	r9d, byte ptr [rcx + rdx]
+     232:      	inc	rdx
+     235:      	add	rax, r9
+     238:      	cmp	r8, rdx
+     23b:      	jne	0x22d <c_256_base_bytesum+0xed>
+     23d:      	vzeroupper
+     240:      	ret
+     241:      	nop	word ptr cs:[rax + rax]
+     250:      	nop	word ptr cs:[rax + rax]
+     25f:      	nop	word ptr cs:[rax + rax]
+     26e:      	nop	word ptr cs:[rax + rax]
+     27d:      	nop	dword ptr [rax]
+
+0000000000000280 <c_256_base_double>:
+     280:      	test	rdx, rdx
+     283:      	je	0x29c <c_256_base_double+0x1c>
+     285:      	mov	eax, edx
+     287:      	and	eax, 0x7
+     28a:      	cmp	rdx, 0x8
+     28e:      	jae	0x2a1 <c_256_base_double+0x21>
+     290:      	vxorpd	xmm0, xmm0, xmm0
+     294:      	xor	r8d, r8d
+     297:      	jmp	0x31d <c_256_base_double+0x9d>
+     29c:      	vxorps	xmm0, xmm0, xmm0
+     2a0:      	ret
+     2a1:      	and	rdx, -0x8
+     2a5:      	vxorpd	xmm0, xmm0, xmm0
+     2a9:      	xor	r8d, r8d
+     2ac:      	nop	dword ptr [rax]
+     2b0:      	vmovsd	xmm1, qword ptr [rcx + 8*r8]
+     2b6:      	vmovsd	xmm2, qword ptr [rcx + 8*r8 + 0x8]
+     2bd:      	vmovsd	xmm3, qword ptr [rcx + 8*r8 + 0x28]
+     2c4:      	vfmadd213sd	xmm1, xmm1, xmm0 # xmm1 = (xmm1 * xmm1) + xmm0
+     2c9:      	vmovsd	xmm0, qword ptr [rcx + 8*r8 + 0x10]
+     2d0:      	vfmadd231sd	xmm1, xmm2, xmm2 # xmm1 = (xmm2 * xmm2) + xmm1
+     2d5:      	vmovsd	xmm2, qword ptr [rcx + 8*r8 + 0x18]
+     2dc:      	vfmadd213sd	xmm0, xmm0, xmm1 # xmm0 = (xmm0 * xmm0) + xmm1
+     2e1:      	vfmadd213sd	xmm2, xmm2, xmm0 # xmm2 = (xmm2 * xmm2) + xmm0
+     2e6:      	vmovsd	xmm0, qword ptr [rcx + 8*r8 + 0x20]
+     2ed:      	vfmadd213sd	xmm0, xmm0, xmm2 # xmm0 = (xmm0 * xmm0) + xmm2
+     2f2:      	vmovsd	xmm2, qword ptr [rcx + 8*r8 + 0x30]
+     2f9:      	vfmadd213sd	xmm3, xmm3, xmm0 # xmm3 = (xmm3 * xmm3) + xmm0
+     2fe:      	vmovsd	xmm0, qword ptr [rcx + 8*r8 + 0x38]
+     305:      	add	r8, 0x8
+     309:      	vfmadd213sd	xmm2, xmm2, xmm3 # xmm2 = (xmm2 * xmm2) + xmm3
+     30e:      	vfmadd213sd	xmm0, xmm0, xmm2 # xmm0 = (xmm0 * xmm0) + xmm2
+     313:      	cmp	rdx, r8
+     316:      	jne	0x2b0 <c_256_base_double+0x30>
+     318:      	test	rax, rax
+     31b:      	je	0x342 <c_256_base_double+0xc2>
+     31d:      	lea	rcx, [rcx + 8*r8]
+     321:      	xor	edx, edx
+     323:      	nop	word ptr cs:[rax + rax]
+     330:      	vmovsd	xmm1, qword ptr [rcx + 8*rdx]
+     335:      	inc	rdx
+     338:      	vfmadd231sd	xmm0, xmm1, xmm1 # xmm0 = (xmm1 * xmm1) + xmm0
+     33d:      	cmp	rax, rdx
+     340:      	jne	0x330 <c_256_base_double+0xb0>
+     342:      	ret
+     343:      	nop	word ptr cs:[rax + rax]
+     352:      	nop	word ptr cs:[rax + rax]
+     361:      	nop	word ptr cs:[rax + rax]
+     370:      	nop	word ptr cs:[rax + rax]
+     37f:      	nop
+
+0000000000000380 <c_256_base_squares>:
+     380:      	sub	rsp, 0x28
+     384:      	mov	rdx, r8
+     387:      	shr	rdx, 0x3
+     38b:      	call	0x390 <c_256_base_squares+0x10>
+     390:      	vcvttsd2usi	rax, xmm0
+     396:      	add	rsp, 0x28
+     39a:      	ret
+
+clang version 22.1.8 (https://github.com/llvm/llvm-project ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)
+-O3 -std=c++17 -march=znver4 -DID=c_256_fast -mprefer-vector-width=256 -ffast-math -DRELAXED
+
+c_256_fast.o:	file format coff-x86-64
+
+Disassembly of section .text:
+
+0000000000000000 <c_256_fast_double>:
+       0:      	test	rdx, rdx
+       3:      	je	0x16 <c_256_fast_double+0x16>
+       5:      	cmp	rdx, 0x4
+       9:      	jae	0x1b <c_256_fast_double+0x1b>
+       b:      	vxorpd	xmm0, xmm0, xmm0
+       f:      	xor	eax, eax
+      11:      	jmp	0xf9 <c_256_fast_double+0xf9>
+      16:      	vxorps	xmm0, xmm0, xmm0
+      1a:      	ret
+      1b:      	cmp	rdx, 0x10
+      1f:      	jae	0x2c <c_256_fast_double+0x2c>
+      21:      	vxorpd	xmm0, xmm0, xmm0
+      25:      	xor	eax, eax
+      27:      	jmp	0xb5 <c_256_fast_double+0xb5>
+      2c:      	mov	rax, rdx
+      2f:      	and	rax, -0x10
+      33:      	vxorpd	xmm0, xmm0, xmm0
+      37:      	xor	r8d, r8d
+      3a:      	vxorpd	xmm1, xmm1, xmm1
+      3e:      	vxorpd	xmm2, xmm2, xmm2
+      42:      	vxorpd	xmm3, xmm3, xmm3
+      46:      	nop	word ptr cs:[rax + rax]
+      50:      	vmovupd	ymm4, ymmword ptr [rcx + 8*r8]
+      56:      	vmovupd	ymm5, ymmword ptr [rcx + 8*r8 + 0x20]
+      5d:      	vmovupd	ymm16, ymmword ptr [rcx + 8*r8 + 0x40]
+      65:      	vmovupd	ymm17, ymmword ptr [rcx + 8*r8 + 0x60]
+      6d:      	add	r8, 0x10
+      71:      	vfmadd231pd	ymm0, ymm4, ymm4 # ymm0 = (ymm4 * ymm4) + ymm0
+      76:      	vfmadd231pd	ymm1, ymm5, ymm5 # ymm1 = (ymm5 * ymm5) + ymm1
+      7b:      	vfmadd231pd	ymm2, ymm16, ymm16 # ymm2 = (ymm16 * ymm16) + ymm2
+      81:      	vfmadd231pd	ymm3, ymm17, ymm17 # ymm3 = (ymm17 * ymm17) + ymm3
+      87:      	cmp	rax, r8
+      8a:      	jne	0x50 <c_256_fast_double+0x50>
+      8c:      	vaddpd	ymm0, ymm1, ymm0
+      90:      	vaddpd	ymm1, ymm3, ymm2
+      94:      	vaddpd	ymm0, ymm1, ymm0
+      98:      	vextractf128	xmm1, ymm0, 0x1
+      9e:      	vaddpd	xmm0, xmm0, xmm1
+      a2:      	vshufpd	xmm1, xmm0, xmm0, 0x1   # xmm1 = xmm0[1,0]
+      a7:      	vaddsd	xmm0, xmm0, xmm1
+      ab:      	cmp	rdx, rax
+      ae:      	je	0x10b <c_256_fast_double+0x10b>
+      b0:      	test	dl, 0xc
+      b3:      	je	0xf9 <c_256_fast_double+0xf9>
+      b5:      	mov	r8, rax
+      b8:      	mov	rax, rdx
+      bb:      	and	rax, -0x4
+      bf:      	vmovq	xmm0, xmm0              # xmm0 = xmm0[0],zero
+      c3:      	nop	word ptr cs:[rax + rax]
+      d0:      	vmovupd	ymm1, ymmword ptr [rcx + 8*r8]
+      d6:      	add	r8, 0x4
+      da:      	vfmadd231pd	ymm0, ymm1, ymm1 # ymm0 = (ymm1 * ymm1) + ymm0
+      df:      	cmp	rax, r8
+      e2:      	jne	0xd0 <c_256_fast_double+0xd0>
+      e4:      	vextractf128	xmm1, ymm0, 0x1
+      ea:      	vaddpd	xmm0, xmm0, xmm1
+      ee:      	vshufpd	xmm1, xmm0, xmm0, 0x1   # xmm1 = xmm0[1,0]
+      f3:      	vaddsd	xmm0, xmm0, xmm1
+      f7:      	jmp	0x106 <c_256_fast_double+0x106>
+      f9:      	vmovsd	xmm1, qword ptr [rcx + 8*rax]
+      fe:      	inc	rax
+     101:      	vfmadd231sd	xmm0, xmm1, xmm1 # xmm0 = (xmm1 * xmm1) + xmm0
+     106:      	cmp	rdx, rax
+     109:      	jne	0xf9 <c_256_fast_double+0xf9>
+     10b:      	vzeroupper
+     10e:      	ret
+     10f:      	nop	word ptr cs:[rax + rax]
+     11e:      	nop	word ptr cs:[rax + rax]
+     12d:      	nop	word ptr cs:[rax + rax]
+     13c:      	nop	dword ptr [rax]
+
+0000000000000140 <c_256_fast_squares>:
+     140:      	sub	rsp, 0x28
+     144:      	mov	rdx, r8
+     147:      	shr	rdx, 0x3
+     14b:      	call	0x150 <c_256_fast_squares+0x10>
+     150:      	vcvttsd2usi	rax, xmm0
+     156:      	add	rsp, 0x28
+     15a:      	ret
+
+clang version 22.1.8 (https://github.com/llvm/llvm-project ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)
+-O3 -std=c++17 -march=znver4 -DID=c_512_base -mprefer-vector-width=512
+
+c_512_base.o:	file format coff-x86-64
+
+Disassembly of section .text:
+
+0000000000000000 <c_512_base_pop64>:
+       0:      	mov	rdx, r8
+       3:      	shr	rdx, 0x3
+       7:      	je	0x19 <c_512_base_pop64+0x19>
+       9:      	cmp	r8, 0x20
+       d:      	jae	0x1c <c_512_base_pop64+0x1c>
+       f:      	xor	r9d, r9d
+      12:      	xor	eax, eax
+      14:      	jmp	0x12e <c_512_base_pop64+0x12e>
+      19:      	xor	eax, eax
+      1b:      	ret
+      1c:      	movabs	r10, 0x1fffffffffffffe0
+      26:      	cmp	r8, 0x100
+      2d:      	jae	0x39 <c_512_base_pop64+0x39>
+      2f:      	xor	r9d, r9d
+      32:      	xor	eax, eax
+      34:      	jmp	0xe2 <c_512_base_pop64+0xe2>
+      39:      	mov	r9, rdx
+      3c:      	and	r9, r10
+      3f:      	vpxor	xmm0, xmm0, xmm0
+      43:      	xor	eax, eax
+      45:      	vpxor	xmm1, xmm1, xmm1
+      49:      	vpxor	xmm2, xmm2, xmm2
+      4d:      	vpxor	xmm3, xmm3, xmm3
+      51:      	nop	word ptr cs:[rax + rax]
+      60:      	vpopcntq	zmm5, zmmword ptr [rcx + 8*rax + 0x40]
+      68:      	vpopcntq	zmm4, zmmword ptr [rcx + 8*rax]
+      6f:      	vpopcntq	zmm16, zmmword ptr [rcx + 8*rax + 0x80]
+      77:      	vpaddq	zmm1, zmm5, zmm1
+      7d:      	vpopcntq	zmm5, zmmword ptr [rcx + 8*rax + 0xc0]
+      85:      	vpaddq	zmm0, zmm4, zmm0
+      8b:      	vpaddq	zmm2, zmm16, zmm2
+      91:      	add	rax, 0x20
+      95:      	vpaddq	zmm3, zmm5, zmm3
+      9b:      	cmp	r9, rax
+      9e:      	jne	0x60 <c_512_base_pop64+0x60>
+      a0:      	vpaddq	zmm0, zmm1, zmm0
+      a6:      	vpaddq	zmm0, zmm2, zmm0
+      ac:      	vpaddq	zmm0, zmm3, zmm0
+      b2:      	vextracti64x4	ymm1, zmm0, 0x1
+      b9:      	vpaddq	zmm0, zmm0, zmm1
+      bf:      	vextracti128	xmm1, ymm0, 0x1
+      c5:      	vpaddq	xmm0, xmm0, xmm1
+      c9:      	vpshufd	xmm1, xmm0, 0xee        # xmm1 = xmm0[2,3,2,3]
+      ce:      	vpaddq	xmm0, xmm0, xmm1
+      d2:      	vmovq	rax, xmm0
+      d7:      	cmp	rdx, r9
+      da:      	je	0x13f <c_512_base_pop64+0x13f>
+      dc:      	test	r8b, -0x20
+      e0:      	je	0x12e <c_512_base_pop64+0x12e>
+      e2:      	add	r10, 0x1c
+      e6:      	mov	r8, r9
+      e9:      	vmovq	xmm0, rax
+      ee:      	mov	r9, r10
+      f1:      	and	r9, rdx
+      f4:      	nop	word ptr cs:[rax + rax]
+     100:      	vpopcntq	ymm1, ymmword ptr [rcx + 8*r8]
+     107:      	add	r8, 0x4
+     10b:      	vpaddq	ymm0, ymm1, ymm0
+     10f:      	cmp	r9, r8
+     112:      	jne	0x100 <c_512_base_pop64+0x100>
+     114:      	vextracti128	xmm1, ymm0, 0x1
+     11a:      	vpaddq	xmm0, xmm0, xmm1
+     11e:      	vpshufd	xmm1, xmm0, 0xee        # xmm1 = xmm0[2,3,2,3]
+     123:      	vpaddq	xmm0, xmm0, xmm1
+     127:      	vmovq	rax, xmm0
+     12c:      	jmp	0x13a <c_512_base_pop64+0x13a>
+     12e:      	popcnt	r8, qword ptr [rcx + 8*r9]
+     134:      	inc	r9
+     137:      	add	rax, r8
+     13a:      	cmp	rdx, r9
+     13d:      	jne	0x12e <c_512_base_pop64+0x12e>
+     13f:      	vzeroupper
+     142:      	ret
+     143:      	nop	word ptr cs:[rax + rax]
+     152:      	nop	word ptr cs:[rax + rax]
+     161:      	nop	word ptr cs:[rax + rax]
+     170:      	nop	word ptr cs:[rax + rax]
+     17f:      	nop
+
+0000000000000180 <c_512_base_bytesum>:
+     180:      	test	r8, r8
+     183:      	je	0x194 <c_512_base_bytesum+0x14>
+     185:      	cmp	r8, 0x8
+     189:      	jae	0x197 <c_512_base_bytesum+0x17>
+     18b:      	xor	edx, edx
+     18d:      	xor	eax, eax
+     18f:      	jmp	0x29d <c_512_base_bytesum+0x11d>
+     194:      	xor	eax, eax
+     196:      	ret
+     197:      	cmp	r8, 0x20
+     19b:      	jae	0x1a6 <c_512_base_bytesum+0x26>
+     19d:      	xor	edx, edx
+     19f:      	xor	eax, eax
+     1a1:      	jmp	0x242 <c_512_base_bytesum+0xc2>
+     1a6:      	mov	rdx, r8
+     1a9:      	and	rdx, -0x20
+     1ad:      	vpxor	xmm0, xmm0, xmm0
+     1b1:      	xor	eax, eax
+     1b3:      	vpxor	xmm1, xmm1, xmm1
+     1b7:      	vpxor	xmm2, xmm2, xmm2
+     1bb:      	vpxor	xmm3, xmm3, xmm3
+     1bf:      	nop
+     1c0:      	vpmovzxbq	zmm5, qword ptr [rcx + rax + 0x8]
+     1c8:      	vpmovzxbq	zmm4, qword ptr [rcx + rax]
+     1cf:      	vpmovzxbq	zmm16, qword ptr [rcx + rax + 0x10]
+     1d7:      	vpaddq	zmm1, zmm1, zmm5
+     1dd:      	vpmovzxbq	zmm5, qword ptr [rcx + rax + 0x18]
+     1e5:      	vpaddq	zmm0, zmm0, zmm4
+     1eb:      	vpaddq	zmm2, zmm2, zmm16
+     1f1:      	add	rax, 0x20
+     1f5:      	vpaddq	zmm3, zmm3, zmm5
+     1fb:      	cmp	rdx, rax
+     1fe:      	jne	0x1c0 <c_512_base_bytesum+0x40>
+     200:      	vpaddq	zmm0, zmm1, zmm0
+     206:      	vpaddq	zmm0, zmm2, zmm0
+     20c:      	vpaddq	zmm0, zmm3, zmm0
+     212:      	vextracti64x4	ymm1, zmm0, 0x1
+     219:      	vpaddq	zmm0, zmm0, zmm1
+     21f:      	vextracti128	xmm1, ymm0, 0x1
+     225:      	vpaddq	xmm0, xmm0, xmm1
+     229:      	vpshufd	xmm1, xmm0, 0xee        # xmm1 = xmm0[2,3,2,3]
+     22e:      	vpaddq	xmm0, xmm0, xmm1
+     232:      	vmovq	rax, xmm0
+     237:      	cmp	r8, rdx
+     23a:      	je	0x2ad <c_512_base_bytesum+0x12d>
+     23c:      	test	r8b, 0x18
+     240:      	je	0x29d <c_512_base_bytesum+0x11d>
+     242:      	mov	r9, rdx
+     245:      	mov	rdx, r8
+     248:      	and	rdx, -0x8
+     24c:      	vmovq	xmm0, rax
+     251:      	nop	word ptr cs:[rax + rax]
+     260:      	vpmovzxbq	zmm1, qword ptr [rcx + r9]
+     267:      	add	r9, 0x8
+     26b:      	vpaddq	zmm0, zmm0, zmm1
+     271:      	cmp	rdx, r9
+     274:      	jne	0x260 <c_512_base_bytesum+0xe0>
+     276:      	vextracti64x4	ymm1, zmm0, 0x1
+     27d:      	vpaddq	zmm0, zmm0, zmm1
+     283:      	vextracti128	xmm1, ymm0, 0x1
+     289:      	vpaddq	xmm0, xmm0, xmm1
+     28d:      	vpshufd	xmm1, xmm0, 0xee        # xmm1 = xmm0[2,3,2,3]
+     292:      	vpaddq	xmm0, xmm0, xmm1
+     296:      	vmovq	rax, xmm0
+     29b:      	jmp	0x2a8 <c_512_base_bytesum+0x128>
+     29d:      	movzx	r9d, byte ptr [rcx + rdx]
+     2a2:      	inc	rdx
+     2a5:      	add	rax, r9
+     2a8:      	cmp	r8, rdx
+     2ab:      	jne	0x29d <c_512_base_bytesum+0x11d>
+     2ad:      	vzeroupper
+     2b0:      	ret
+     2b1:      	nop	word ptr cs:[rax + rax]
+
+00000000000002c0 <c_512_base_double>:
+     2c0:      	test	rdx, rdx
+     2c3:      	je	0x2dc <c_512_base_double+0x1c>
+     2c5:      	mov	eax, edx
+     2c7:      	and	eax, 0x7
+     2ca:      	cmp	rdx, 0x8
+     2ce:      	jae	0x2e1 <c_512_base_double+0x21>
+     2d0:      	vxorpd	xmm0, xmm0, xmm0
+     2d4:      	xor	r8d, r8d
+     2d7:      	jmp	0x35d <c_512_base_double+0x9d>
+     2dc:      	vxorps	xmm0, xmm0, xmm0
+     2e0:      	ret
+     2e1:      	and	rdx, -0x8
+     2e5:      	vxorpd	xmm0, xmm0, xmm0
+     2e9:      	xor	r8d, r8d
+     2ec:      	nop	dword ptr [rax]
+     2f0:      	vmovsd	xmm1, qword ptr [rcx + 8*r8]
+     2f6:      	vmovsd	xmm2, qword ptr [rcx + 8*r8 + 0x8]
+     2fd:      	vmovsd	xmm3, qword ptr [rcx + 8*r8 + 0x28]
+     304:      	vfmadd213sd	xmm1, xmm1, xmm0 # xmm1 = (xmm1 * xmm1) + xmm0
+     309:      	vmovsd	xmm0, qword ptr [rcx + 8*r8 + 0x10]
+     310:      	vfmadd231sd	xmm1, xmm2, xmm2 # xmm1 = (xmm2 * xmm2) + xmm1
+     315:      	vmovsd	xmm2, qword ptr [rcx + 8*r8 + 0x18]
+     31c:      	vfmadd213sd	xmm0, xmm0, xmm1 # xmm0 = (xmm0 * xmm0) + xmm1
+     321:      	vfmadd213sd	xmm2, xmm2, xmm0 # xmm2 = (xmm2 * xmm2) + xmm0
+     326:      	vmovsd	xmm0, qword ptr [rcx + 8*r8 + 0x20]
+     32d:      	vfmadd213sd	xmm0, xmm0, xmm2 # xmm0 = (xmm0 * xmm0) + xmm2
+     332:      	vmovsd	xmm2, qword ptr [rcx + 8*r8 + 0x30]
+     339:      	vfmadd213sd	xmm3, xmm3, xmm0 # xmm3 = (xmm3 * xmm3) + xmm0
+     33e:      	vmovsd	xmm0, qword ptr [rcx + 8*r8 + 0x38]
+     345:      	add	r8, 0x8
+     349:      	vfmadd213sd	xmm2, xmm2, xmm3 # xmm2 = (xmm2 * xmm2) + xmm3
+     34e:      	vfmadd213sd	xmm0, xmm0, xmm2 # xmm0 = (xmm0 * xmm0) + xmm2
+     353:      	cmp	rdx, r8
+     356:      	jne	0x2f0 <c_512_base_double+0x30>
+     358:      	test	rax, rax
+     35b:      	je	0x382 <c_512_base_double+0xc2>
+     35d:      	lea	rcx, [rcx + 8*r8]
+     361:      	xor	edx, edx
+     363:      	nop	word ptr cs:[rax + rax]
+     370:      	vmovsd	xmm1, qword ptr [rcx + 8*rdx]
+     375:      	inc	rdx
+     378:      	vfmadd231sd	xmm0, xmm1, xmm1 # xmm0 = (xmm1 * xmm1) + xmm0
+     37d:      	cmp	rax, rdx
+     380:      	jne	0x370 <c_512_base_double+0xb0>
+     382:      	ret
+     383:      	nop	word ptr cs:[rax + rax]
+     392:      	nop	word ptr cs:[rax + rax]
+     3a1:      	nop	word ptr cs:[rax + rax]
+     3b0:      	nop	word ptr cs:[rax + rax]
+     3bf:      	nop
+
+00000000000003c0 <c_512_base_squares>:
+     3c0:      	sub	rsp, 0x28
+     3c4:      	mov	rdx, r8
+     3c7:      	shr	rdx, 0x3
+     3cb:      	call	0x3d0 <c_512_base_squares+0x10>
+     3d0:      	vcvttsd2usi	rax, xmm0
+     3d6:      	add	rsp, 0x28
+     3da:      	ret
+
+clang version 22.1.8 (https://github.com/llvm/llvm-project ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)
+-O3 -std=c++17 -march=znver4 -DID=c_512_fast -mprefer-vector-width=512 -ffast-math -DRELAXED
+
+c_512_fast.o:	file format coff-x86-64
+
+Disassembly of section .text:
+
+0000000000000000 <c_512_fast_double>:
+       0:      	test	rdx, rdx
+       3:      	je	0x16 <c_512_fast_double+0x16>
+       5:      	cmp	rdx, 0x4
+       9:      	jae	0x1b <c_512_fast_double+0x1b>
+       b:      	vxorpd	xmm0, xmm0, xmm0
+       f:      	xor	eax, eax
+      11:      	jmp	0x109 <c_512_fast_double+0x109>
+      16:      	vxorps	xmm0, xmm0, xmm0
+      1a:      	ret
+      1b:      	cmp	rdx, 0x20
+      1f:      	jae	0x2c <c_512_fast_double+0x2c>
+      21:      	vxorpd	xmm0, xmm0, xmm0
+      25:      	xor	eax, eax
+      27:      	jmp	0xcc <c_512_fast_double+0xcc>
+      2c:      	mov	rax, rdx
+      2f:      	and	rax, -0x20
+      33:      	vxorpd	xmm0, xmm0, xmm0
+      37:      	xor	r8d, r8d
+      3a:      	vxorpd	xmm1, xmm1, xmm1
+      3e:      	vxorpd	xmm2, xmm2, xmm2
+      42:      	vxorpd	xmm3, xmm3, xmm3
+      46:      	nop	word ptr cs:[rax + rax]
+      50:      	vmovupd	zmm4, zmmword ptr [rcx + 8*r8]
+      57:      	vmovupd	zmm5, zmmword ptr [rcx + 8*r8 + 0x40]
+      5f:      	vmovupd	zmm16, zmmword ptr [rcx + 8*r8 + 0x80]
+      67:      	vmovupd	zmm17, zmmword ptr [rcx + 8*r8 + 0xc0]
+      6f:      	add	r8, 0x20
+      73:      	vfmadd231pd	zmm0, zmm4, zmm4 # zmm0 = (zmm4 * zmm4) + zmm0
+      79:      	vfmadd231pd	zmm1, zmm5, zmm5 # zmm1 = (zmm5 * zmm5) + zmm1
+      7f:      	vfmadd231pd	zmm2, zmm16, zmm16 # zmm2 = (zmm16 * zmm16) + zmm2
+      85:      	vfmadd231pd	zmm3, zmm17, zmm17 # zmm3 = (zmm17 * zmm17) + zmm3
+      8b:      	cmp	rax, r8
+      8e:      	jne	0x50 <c_512_fast_double+0x50>
+      90:      	vaddpd	zmm0, zmm1, zmm0
+      96:      	vaddpd	zmm2, zmm3, zmm2
+      9c:      	vaddpd	zmm0, zmm2, zmm0
+      a2:      	vextractf64x4	ymm1, zmm0, 0x1
+      a9:      	vaddpd	zmm0, zmm0, zmm1
+      af:      	vextractf128	xmm1, ymm0, 0x1
+      b5:      	vaddpd	xmm0, xmm0, xmm1
+      b9:      	vshufpd	xmm1, xmm0, xmm0, 0x1   # xmm1 = xmm0[1,0]
+      be:      	vaddsd	xmm0, xmm0, xmm1
+      c2:      	cmp	rdx, rax
+      c5:      	je	0x11b <c_512_fast_double+0x11b>
+      c7:      	test	dl, 0x1c
+      ca:      	je	0x109 <c_512_fast_double+0x109>
+      cc:      	mov	r8, rax
+      cf:      	mov	rax, rdx
+      d2:      	and	rax, -0x4
+      d6:      	vmovq	xmm0, xmm0              # xmm0 = xmm0[0],zero
+      da:      	nop	word ptr [rax + rax]
+      e0:      	vmovupd	ymm1, ymmword ptr [rcx + 8*r8]
+      e6:      	add	r8, 0x4
+      ea:      	vfmadd231pd	ymm0, ymm1, ymm1 # ymm0 = (ymm1 * ymm1) + ymm0
+      ef:      	cmp	rax, r8
+      f2:      	jne	0xe0 <c_512_fast_double+0xe0>
+      f4:      	vextractf128	xmm1, ymm0, 0x1
+      fa:      	vaddpd	xmm0, xmm0, xmm1
+      fe:      	vshufpd	xmm1, xmm0, xmm0, 0x1   # xmm1 = xmm0[1,0]
+     103:      	vaddsd	xmm0, xmm0, xmm1
+     107:      	jmp	0x116 <c_512_fast_double+0x116>
+     109:      	vmovsd	xmm1, qword ptr [rcx + 8*rax]
+     10e:      	inc	rax
+     111:      	vfmadd231sd	xmm0, xmm1, xmm1 # xmm0 = (xmm1 * xmm1) + xmm0
+     116:      	cmp	rdx, rax
+     119:      	jne	0x109 <c_512_fast_double+0x109>
+     11b:      	vzeroupper
+     11e:      	ret
+     11f:      	nop	word ptr cs:[rax + rax]
+     12e:      	nop	word ptr cs:[rax + rax]
+     13d:      	nop	dword ptr [rax]
+
+0000000000000140 <c_512_fast_squares>:
+     140:      	sub	rsp, 0x28
+     144:      	mov	rdx, r8
+     147:      	shr	rdx, 0x3
+     14b:      	call	0x150 <c_512_fast_squares+0x10>
+     150:      	vcvttsd2usi	rax, xmm0
+     156:      	add	rsp, 0x28
+     15a:      	ret
+
+
+c_sum.o:	file format coff-x86-64
+
+Disassembly of section .text:
+
+0000000000000000 <c_sumy>:
+       0:      	push	rsi
+       1:      	push	rdi
+       2:      	sub	rsp, 0x28
+       6:      	cmp	r8, 0x80
+       d:      	jb	0x4b <c_sumy+0x4b>
+       f:      	mov	eax, dword ptr [rip]    # 0x15 <c_sumy+0x15>
+      15:      	mov	edx, dword ptr [rip]    # 0x1b <c_sumy+0x1b>
+      1b:      	mov	r9, qword ptr gs:[0x58]
+      24:      	mov	rdx, qword ptr [r9 + 8*rdx]
+      28:      	cmp	eax, dword ptr [rdx]
+      2e:      	jg	0x100 <c_sumy+0x100>
+      34:      	cmp	byte ptr [rip - 0x1], 0x1 # 0x3a <c_sumy+0x3a>
+      3b:      	jne	0x54 <c_sumy+0x54>
+      3d:      	mov	rdx, r8
+      40:      	add	rsp, 0x28
+      44:      	pop	rdi
+      45:      	pop	rsi
+      46:      	jmp	0x4b <c_sumy+0x4b>
+      4b:      	test	r8, r8
+      4e:      	je	0xf7 <c_sumy+0xf7>
+      54:      	lea	rax, [r8 - 0x1]
+      58:      	mov	edx, r8d
+      5b:      	and	edx, 0x7
+      5e:      	cmp	rax, 0x7
+      62:      	jae	0x6b <c_sumy+0x6b>
+      64:      	xor	r9d, r9d
+      67:      	xor	eax, eax
+      69:      	jmp	0xd5 <c_sumy+0xd5>
+      6b:      	and	r8, -0x8
+      6f:      	xor	r9d, r9d
+      72:      	xor	eax, eax
+      74:      	nop	word ptr cs:[rax + rax]
+      80:      	movzx	r10d, byte ptr [rcx + r9]
+      85:      	add	r10, rax
+      88:      	movzx	eax, byte ptr [rcx + r9 + 0x1]
+      8e:      	movzx	r11d, byte ptr [rcx + r9 + 0x2]
+      94:      	add	r11, rax
+      97:      	add	r11, r10
+      9a:      	movzx	eax, byte ptr [rcx + r9 + 0x3]
+      a0:      	movzx	r10d, byte ptr [rcx + r9 + 0x4]
+      a6:      	add	r10, rax
+      a9:      	movzx	esi, byte ptr [rcx + r9 + 0x5]
+      af:      	add	rsi, r10
+      b2:      	add	rsi, r11
+      b5:      	movzx	r10d, byte ptr [rcx + r9 + 0x6]
+      bb:      	movzx	eax, byte ptr [rcx + r9 + 0x7]
+      c1:      	add	rax, r10
+      c4:      	add	rax, rsi
+      c7:      	add	r9, 0x8
+      cb:      	cmp	r8, r9
+      ce:      	jne	0x80 <c_sumy+0x80>
+      d0:      	test	rdx, rdx
+      d3:      	je	0xf0 <c_sumy+0xf0>
+      d5:      	add	rcx, r9
+      d8:      	xor	r8d, r8d
+      db:      	nop	dword ptr [rax + rax]
+      e0:      	movzx	r9d, byte ptr [rcx + r8]
+      e5:      	add	rax, r9
+      e8:      	inc	r8
+      eb:      	cmp	rdx, r8
+      ee:      	jne	0xe0 <c_sumy+0xe0>
+      f0:      	add	rsp, 0x28
+      f4:      	pop	rdi
+      f5:      	pop	rsi
+      f6:      	ret
+      f7:      	xor	eax, eax
+      f9:      	add	rsp, 0x28
+      fd:      	pop	rdi
+      fe:      	pop	rsi
+      ff:      	ret
+     100:      	lea	rax, [rip]              # 0x107 <c_sumy+0x107>
+     107:      	mov	rsi, rcx
+     10a:      	mov	rcx, rax
+     10d:      	mov	rdi, r8
+     110:      	call	0x115 <c_sumy+0x115>
+     115:      	mov	r8, rdi
+     118:      	mov	rcx, rsi
+     11b:      	cmp	dword ptr [rip - 0x1], -0x1 # 0x121 <c_sumy+0x121>
+     122:      	jne	0x34 <c_sumy+0x34>
+     128:      	call	0x12d <c_sumy+0x12d>
+     12d:      	mov	byte ptr [rip], al      # 0x133 <c_sumy+0x133>
+     133:      	lea	rcx, [rip]              # 0x13a <c_sumy+0x13a>
+     13a:      	call	0x13f <c_sumy+0x13f>
+     13f:      	mov	r8, rdi
+     142:      	mov	rcx, rsi
+     145:      	jmp	0x34 <c_sumy+0x34>
+     14a:      	nop	word ptr cs:[rax + rax]
+     159:      	nop	word ptr cs:[rax + rax]
+     168:      	nop	word ptr cs:[rax + rax]
+     177:      	nop	word ptr [rax + rax]
+
+0000000000000180 <c_sumz>:
+     180:      	mov	rdx, r8
+     183:      	mov	r8d, 0x1
+     189:      	jmp	0x18e <c_sumz+0xe>
+
+Disassembly of section .text:
+
+0000000000000000 <?sum_bytes@z4guide@@YA_KPEBE_KW4width@1@@Z>:
+       0:      	push	rbp
+       1:      	push	rsi
+       2:      	push	rdi
+       3:      	sub	rsp, 0x30
+       7:      	lea	rbp, [rsp + 0x30]
+       c:      	mov	qword ptr [rbp - 0x8], -0x2
+      14:      	mov	rdi, rdx
+      17:      	mov	rsi, rcx
+      1a:      	cmp	r8d, 0x1
+      1e:      	setne	al
+      21:      	cmp	rdx, 0x100
+      28:      	setb	cl
+      2b:      	or	cl, al
+      2d:      	jne	0x6f <?sum_bytes@z4guide@@YA_KPEBE_KW4width@1@@Z+0x6f>
+      2f:      	mov	eax, dword ptr [rip]    # 0x35 <?sum_bytes@z4guide@@YA_KPEBE_KW4width@1@@Z+0x35>
+      35:      	mov	ecx, dword ptr [rip]    # 0x3b <?sum_bytes@z4guide@@YA_KPEBE_KW4width@1@@Z+0x3b>
+      3b:      	mov	rdx, qword ptr gs:[0x58]
+      44:      	mov	rcx, qword ptr [rdx + 8*rcx]
+      48:      	cmp	eax, dword ptr [rcx]
+      4e:      	jg	0x15c <?sum_bytes@z4guide@@YA_KPEBE_KW4width@1@@Z+0x15c>
+      54:      	cmp	byte ptr [rip - 0x1], 0x1 # 0x5a <?sum_bytes@z4guide@@YA_KPEBE_KW4width@1@@Z+0x5a>
+      5b:      	jne	0x78 <?sum_bytes@z4guide@@YA_KPEBE_KW4width@1@@Z+0x78>
+      5d:      	mov	rcx, rsi
+      60:      	mov	rdx, rdi
+      63:      	add	rsp, 0x30
+      67:      	pop	rdi
+      68:      	pop	rsi
+      69:      	pop	rbp
+      6a:      	jmp	0x6f <?sum_bytes@z4guide@@YA_KPEBE_KW4width@1@@Z+0x6f>
+      6f:      	cmp	rdi, 0x80
+      76:      	jb	0xb8 <?sum_bytes@z4guide@@YA_KPEBE_KW4width@1@@Z+0xb8>
+      78:      	mov	eax, dword ptr [rip]    # 0x7e <?sum_bytes@z4guide@@YA_KPEBE_KW4width@1@@Z+0x7e>
+      7e:      	mov	ecx, dword ptr [rip]    # 0x84 <?sum_bytes@z4guide@@YA_KPEBE_KW4width@1@@Z+0x84>
+      84:      	mov	rdx, qword ptr gs:[0x58]
+      8d:      	mov	rcx, qword ptr [rdx + 8*rcx]
+      91:      	cmp	eax, dword ptr [rcx]
+      97:      	jg	0x192 <?sum_bytes@z4guide@@YA_KPEBE_KW4width@1@@Z+0x192>
+      9d:      	cmp	byte ptr [rip - 0x1], 0x1 # 0xa3 <?sum_bytes@z4guide@@YA_KPEBE_KW4width@1@@Z+0xa3>
+      a4:      	jne	0xc1 <?sum_bytes@z4guide@@YA_KPEBE_KW4width@1@@Z+0xc1>
+      a6:      	mov	rcx, rsi
+      a9:      	mov	rdx, rdi
+      ac:      	add	rsp, 0x30
+      b0:      	pop	rdi
+      b1:      	pop	rsi
+      b2:      	pop	rbp
+      b3:      	jmp	0xb8 <?sum_bytes@z4guide@@YA_KPEBE_KW4width@1@@Z+0xb8>
+      b8:      	test	rdi, rdi
+      bb:      	je	0x152 <?sum_bytes@z4guide@@YA_KPEBE_KW4width@1@@Z+0x152>
+      c1:      	lea	rax, [rdi - 0x1]
+      c5:      	mov	ecx, edi
+      c7:      	and	ecx, 0x7
+      ca:      	cmp	rax, 0x7
+      ce:      	jae	0xd6 <?sum_bytes@z4guide@@YA_KPEBE_KW4width@1@@Z+0xd6>
+      d0:      	xor	edx, edx
+      d2:      	xor	eax, eax
+      d4:      	jmp	0x132 <?sum_bytes@z4guide@@YA_KPEBE_KW4width@1@@Z+0x132>
+      d6:      	and	rdi, -0x8
+      da:      	xor	edx, edx
+      dc:      	xor	eax, eax
+      de:      	nop
+      e0:      	movzx	r8d, byte ptr [rsi + rdx]
+      e5:      	add	r8, rax
+      e8:      	movzx	eax, byte ptr [rsi + rdx + 0x1]
+      ed:      	movzx	r9d, byte ptr [rsi + rdx + 0x2]
+      f3:      	add	r9, rax
+      f6:      	add	r9, r8
+      f9:      	movzx	eax, byte ptr [rsi + rdx + 0x3]
+      fe:      	movzx	r8d, byte ptr [rsi + rdx + 0x4]
+     104:      	add	r8, rax
+     107:      	movzx	r10d, byte ptr [rsi + rdx + 0x5]
+     10d:      	add	r10, r8
+     110:      	add	r10, r9
+     113:      	movzx	r8d, byte ptr [rsi + rdx + 0x6]
+     119:      	movzx	eax, byte ptr [rsi + rdx + 0x7]
+     11e:      	add	rax, r8
+     121:      	add	rax, r10
+     124:      	add	rdx, 0x8
+     128:      	cmp	rdi, rdx
+     12b:      	jne	0xe0 <?sum_bytes@z4guide@@YA_KPEBE_KW4width@1@@Z+0xe0>
+     12d:      	test	rcx, rcx
+     130:      	je	0x154 <?sum_bytes@z4guide@@YA_KPEBE_KW4width@1@@Z+0x154>
+     132:      	add	rsi, rdx
+     135:      	xor	edx, edx
+     137:      	nop	word ptr [rax + rax]
+     140:      	movzx	r8d, byte ptr [rsi + rdx]
+     145:      	add	rax, r8
+     148:      	inc	rdx
+     14b:      	cmp	rcx, rdx
+     14e:      	jne	0x140 <?sum_bytes@z4guide@@YA_KPEBE_KW4width@1@@Z+0x140>
+     150:      	jmp	0x154 <?sum_bytes@z4guide@@YA_KPEBE_KW4width@1@@Z+0x154>
+     152:      	xor	eax, eax
+     154:      	add	rsp, 0x30
+     158:      	pop	rdi
+     159:      	pop	rsi
+     15a:      	pop	rbp
+     15b:      	ret
+     15c:      	lea	rcx, [rip]              # 0x163 <?sum_bytes@z4guide@@YA_KPEBE_KW4width@1@@Z+0x163>
+     163:      	call	0x168 <?sum_bytes@z4guide@@YA_KPEBE_KW4width@1@@Z+0x168>
+     168:      	cmp	dword ptr [rip - 0x1], -0x1 # 0x16e <?sum_bytes@z4guide@@YA_KPEBE_KW4width@1@@Z+0x16e>
+     16f:      	jne	0x54 <?sum_bytes@z4guide@@YA_KPEBE_KW4width@1@@Z+0x54>
+     175:      	call	0x17a <?sum_bytes@z4guide@@YA_KPEBE_KW4width@1@@Z+0x17a>
+     17a:      	nop
+     17b:      	mov	byte ptr [rip], al      # 0x181 <?sum_bytes@z4guide@@YA_KPEBE_KW4width@1@@Z+0x181>
+     181:      	lea	rcx, [rip]              # 0x188 <?sum_bytes@z4guide@@YA_KPEBE_KW4width@1@@Z+0x188>
+     188:      	call	0x18d <?sum_bytes@z4guide@@YA_KPEBE_KW4width@1@@Z+0x18d>
+     18d:      	jmp	0x54 <?sum_bytes@z4guide@@YA_KPEBE_KW4width@1@@Z+0x54>
+     192:      	lea	rcx, [rip]              # 0x199 <?sum_bytes@z4guide@@YA_KPEBE_KW4width@1@@Z+0x199>
+     199:      	call	0x19e <?sum_bytes@z4guide@@YA_KPEBE_KW4width@1@@Z+0x19e>
+     19e:      	cmp	dword ptr [rip - 0x1], -0x1 # 0x1a4 <?sum_bytes@z4guide@@YA_KPEBE_KW4width@1@@Z+0x1a4>
+     1a5:      	jne	0x9d <?sum_bytes@z4guide@@YA_KPEBE_KW4width@1@@Z+0x9d>
+     1ab:      	call	0x1b0 <?sum_bytes@z4guide@@YA_KPEBE_KW4width@1@@Z+0x1b0>
+     1b0:      	mov	byte ptr [rip], al      # 0x1b6 <?sum_bytes@z4guide@@YA_KPEBE_KW4width@1@@Z+0x1b6>
+     1b6:      	lea	rcx, [rip]              # 0x1bd <?sum_bytes@z4guide@@YA_KPEBE_KW4width@1@@Z+0x1bd>
+     1bd:      	call	0x1c2 <?sum_bytes@z4guide@@YA_KPEBE_KW4width@1@@Z+0x1c2>
+     1c2:      	jmp	0x9d <?sum_bytes@z4guide@@YA_KPEBE_KW4width@1@@Z+0x9d>
+     1c7:      	nop	word ptr [rax + rax]
+
+00000000000001d0 <?dtor$23@?0??sum_bytes@z4guide@@YA_KPEBE_KW4width@1@@Z@4HA>:
+     1d0:      	mov	qword ptr [rsp + 0x10], rdx
+     1d5:      	push	rbp
+     1d6:      	push	rsi
+     1d7:      	push	rdi
+     1d8:      	sub	rsp, 0x20
+     1dc:      	lea	rbp, [rdx + 0x30]
+     1e0:      	lea	rcx, [rip]              # 0x1e7 <?dtor$23@?0??sum_bytes@z4guide@@YA_KPEBE_KW4width@1@@Z@4HA+0x17>
+     1e7:      	call	0x1ec <?dtor$23@?0??sum_bytes@z4guide@@YA_KPEBE_KW4width@1@@Z@4HA+0x1c>
+     1ec:      	nop
+     1ed:      	add	rsp, 0x20
+     1f1:      	pop	rdi
+     1f2:      	pop	rsi
+     1f3:      	pop	rbp
+     1f4:      	ret
+
+Disassembly of section .text:
+
+0000000000000000 <?sum512@detail@z4guide@@YA_KPEBE_K@Z>:
+       0:      	cmp	rdx, 0x100
+       7:      	jb	0xbb <?sum512@detail@z4guide@@YA_KPEBE_K@Z+0xbb>
+       d:      	vpxor	xmm1, xmm1, xmm1
+      11:      	vpxor	xmm0, xmm0, xmm0
+      15:      	vpxor	xmm2, xmm2, xmm2
+      19:      	vpxor	xmm3, xmm3, xmm3
+      1d:      	vpxor	xmm4, xmm4, xmm4
+      21:      	nop	word ptr cs:[rax + rax]
+      30:      	vpsadbw	zmm5, zmm1, zmmword ptr [rcx]
+      36:      	vpaddq	zmm3, zmm3, zmm5
+      3c:      	vpsadbw	zmm5, zmm1, zmmword ptr [rcx + 0x40]
+      43:      	vpsadbw	zmm16, zmm1, zmmword ptr [rcx + 0x80]
+      4a:      	vpaddq	zmm2, zmm2, zmm5
+      50:      	vpaddq	zmm0, zmm0, zmm16
+      56:      	vpsadbw	zmm5, zmm1, zmmword ptr [rcx + 0xc0]
+      5d:      	vpaddq	zmm4, zmm4, zmm5
+      63:      	add	rcx, 0x100
+      6a:      	add	rdx, -0x100
+      71:      	cmp	rdx, 0xff
+      78:      	ja	0x30 <?sum512@detail@z4guide@@YA_KPEBE_K@Z+0x30>
+      7a:      	vpaddq	zmm1, zmm2, zmm4
+      80:      	vpaddq	zmm0, zmm0, zmm3
+      86:      	vpaddq	zmm0, zmm1, zmm0
+      8c:      	vextracti64x4	ymm1, zmm0, 0x1
+      93:      	vpaddq	zmm0, zmm0, zmm1
+      99:      	vextracti128	xmm1, ymm0, 0x1
+      9f:      	vpaddq	xmm0, xmm0, xmm1
+      a3:      	vpshufd	xmm1, xmm0, 0xee        # xmm1 = xmm0[2,3,2,3]
+      a8:      	vpaddq	xmm0, xmm0, xmm1
+      ac:      	vmovq	rax, xmm0
+      b1:      	test	rdx, rdx
+      b4:      	jne	0xc6 <?sum512@detail@z4guide@@YA_KPEBE_K@Z+0xc6>
+      b6:      	jmp	0x1ed <?sum512@detail@z4guide@@YA_KPEBE_K@Z+0x1ed>
+      bb:      	xor	eax, eax
+      bd:      	test	rdx, rdx
+      c0:      	je	0x1ed <?sum512@detail@z4guide@@YA_KPEBE_K@Z+0x1ed>
+      c6:      	cmp	rdx, 0x8
+      ca:      	jae	0xd4 <?sum512@detail@z4guide@@YA_KPEBE_K@Z+0xd4>
+      cc:      	xor	r8d, r8d
+      cf:      	jmp	0x1dd <?sum512@detail@z4guide@@YA_KPEBE_K@Z+0x1dd>
+      d4:      	cmp	rdx, 0x20
+      d8:      	jae	0xe2 <?sum512@detail@z4guide@@YA_KPEBE_K@Z+0xe2>
+      da:      	xor	r8d, r8d
+      dd:      	jmp	0x181 <?sum512@detail@z4guide@@YA_KPEBE_K@Z+0x181>
+      e2:      	mov	r8d, edx
+      e5:      	and	r8d, 0xe0
+      ec:      	vmovq	xmm0, rax
+      f1:      	vpxor	xmm1, xmm1, xmm1
+      f5:      	xor	eax, eax
+      f7:      	vpxor	xmm2, xmm2, xmm2
+      fb:      	vpxor	xmm3, xmm3, xmm3
+      ff:      	nop
+     100:      	vpmovzxbq	zmm4, qword ptr [rcx + rax]
+     107:      	vpaddq	zmm0, zmm0, zmm4
+     10d:      	vpmovzxbq	zmm4, qword ptr [rcx + rax + 0x8]
+     115:      	vpaddq	zmm1, zmm1, zmm4
+     11b:      	vpmovzxbq	zmm4, qword ptr [rcx + rax + 0x10]
+     123:      	vpmovzxbq	zmm5, qword ptr [rcx + rax + 0x18]
+     12b:      	vpaddq	zmm2, zmm2, zmm4
+     131:      	vpaddq	zmm3, zmm3, zmm5
+     137:      	add	rax, 0x20
+     13b:      	cmp	r8, rax
+     13e:      	jne	0x100 <?sum512@detail@z4guide@@YA_KPEBE_K@Z+0x100>
+     140:      	vpaddq	zmm0, zmm1, zmm0
+     146:      	vpaddq	zmm0, zmm2, zmm0
+     14c:      	vpaddq	zmm0, zmm3, zmm0
+     152:      	vextracti64x4	ymm1, zmm0, 0x1
+     159:      	vpaddq	zmm0, zmm0, zmm1
+     15f:      	vextracti128	xmm1, ymm0, 0x1
+     165:      	vpaddq	xmm0, xmm0, xmm1
+     169:      	vpshufd	xmm1, xmm0, 0xee        # xmm1 = xmm0[2,3,2,3]
+     16e:      	vpaddq	xmm0, xmm0, xmm1
+     172:      	vmovq	rax, xmm0
+     177:      	cmp	rdx, r8
+     17a:      	je	0x1ed <?sum512@detail@z4guide@@YA_KPEBE_K@Z+0x1ed>
+     17c:      	test	dl, 0x18
+     17f:      	je	0x1dd <?sum512@detail@z4guide@@YA_KPEBE_K@Z+0x1dd>
+     181:      	mov	r9, r8
+     184:      	mov	r8d, edx
+     187:      	and	r8d, 0xf8
+     18e:      	vmovq	xmm0, rax
+     193:      	nop	word ptr cs:[rax + rax]
+     1a0:      	vpmovzxbq	zmm1, qword ptr [rcx + r9]
+     1a7:      	vpaddq	zmm0, zmm0, zmm1
+     1ad:      	add	r9, 0x8
+     1b1:      	cmp	r8, r9
+     1b4:      	jne	0x1a0 <?sum512@detail@z4guide@@YA_KPEBE_K@Z+0x1a0>
+     1b6:      	vextracti64x4	ymm1, zmm0, 0x1
+     1bd:      	vpaddq	zmm0, zmm0, zmm1
+     1c3:      	vextracti128	xmm1, ymm0, 0x1
+     1c9:      	vpaddq	xmm0, xmm0, xmm1
+     1cd:      	vpshufd	xmm1, xmm0, 0xee        # xmm1 = xmm0[2,3,2,3]
+     1d2:      	vpaddq	xmm0, xmm0, xmm1
+     1d6:      	vmovq	rax, xmm0
+     1db:      	jmp	0x1e8 <?sum512@detail@z4guide@@YA_KPEBE_K@Z+0x1e8>
+     1dd:      	movzx	r9d, byte ptr [rcx + r8]
+     1e2:      	add	rax, r9
+     1e5:      	inc	r8
+     1e8:      	cmp	rdx, r8
+     1eb:      	jne	0x1dd <?sum512@detail@z4guide@@YA_KPEBE_K@Z+0x1dd>
+     1ed:      	vzeroupper
+     1f0:      	ret
+
+Disassembly of section .text:
+
+0000000000000000 <?sum256@detail@z4guide@@YA_KPEBE_K@Z>:
+       0:      	sub	rsp, 0x18
+       4:      	vmovdqa	xmmword ptr [rsp], xmm6
+       9:      	cmp	rdx, 0x80
+      10:      	jb	0x8f <?sum256@detail@z4guide@@YA_KPEBE_K@Z+0x8f>
+      12:      	vpxor	xmm1, xmm1, xmm1
+      16:      	vpxor	xmm0, xmm0, xmm0
+      1a:      	vpxor	xmm2, xmm2, xmm2
+      1e:      	vpxor	xmm3, xmm3, xmm3
+      22:      	vpxor	xmm4, xmm4, xmm4
+      26:      	nop	word ptr cs:[rax + rax]
+      30:      	vpsadbw	ymm5, ymm1, ymmword ptr [rcx]
+      34:      	vpaddq	ymm3, ymm3, ymm5
+      38:      	vpsadbw	ymm5, ymm1, ymmword ptr [rcx + 0x20]
+      3d:      	vpsadbw	ymm6, ymm1, ymmword ptr [rcx + 0x40]
+      42:      	vpaddq	ymm2, ymm2, ymm5
+      46:      	vpaddq	ymm0, ymm0, ymm6
+      4a:      	vpsadbw	ymm5, ymm1, ymmword ptr [rcx + 0x60]
+      4f:      	vpaddq	ymm4, ymm4, ymm5
+      53:      	sub	rcx, -0x80
+      57:      	add	rdx, -0x80
+      5b:      	cmp	rdx, 0x7f
+      5f:      	ja	0x30 <?sum256@detail@z4guide@@YA_KPEBE_K@Z+0x30>
+      61:      	vpaddq	ymm1, ymm2, ymm4
+      65:      	vpaddq	ymm0, ymm0, ymm3
+      69:      	vpaddq	ymm0, ymm1, ymm0
+      6d:      	vextracti128	xmm1, ymm0, 0x1
+      73:      	vpaddq	xmm0, xmm0, xmm1
+      77:      	vpshufd	xmm1, xmm0, 0xee        # xmm1 = xmm0[2,3,2,3]
+      7c:      	vpaddq	xmm0, xmm0, xmm1
+      80:      	vmovq	rax, xmm0
+      85:      	test	rdx, rdx
+      88:      	jne	0x9a <?sum256@detail@z4guide@@YA_KPEBE_K@Z+0x9a>
+      8a:      	jmp	0x18d <?sum256@detail@z4guide@@YA_KPEBE_K@Z+0x18d>
+      8f:      	xor	eax, eax
+      91:      	test	rdx, rdx
+      94:      	je	0x18d <?sum256@detail@z4guide@@YA_KPEBE_K@Z+0x18d>
+      9a:      	cmp	rdx, 0x4
+      9e:      	jae	0xa8 <?sum256@detail@z4guide@@YA_KPEBE_K@Z+0xa8>
+      a0:      	xor	r8d, r8d
+      a3:      	jmp	0x17d <?sum256@detail@z4guide@@YA_KPEBE_K@Z+0x17d>
+      a8:      	cmp	rdx, 0x10
+      ac:      	jae	0xb6 <?sum256@detail@z4guide@@YA_KPEBE_K@Z+0xb6>
+      ae:      	xor	r8d, r8d
+      b1:      	jmp	0x132 <?sum256@detail@z4guide@@YA_KPEBE_K@Z+0x132>
+      b6:      	mov	r8d, edx
+      b9:      	and	r8d, 0x70
+      bd:      	vmovq	xmm0, rax
+      c2:      	vpxor	xmm1, xmm1, xmm1
+      c6:      	xor	eax, eax
+      c8:      	vpxor	xmm2, xmm2, xmm2
+      cc:      	vpxor	xmm3, xmm3, xmm3
+      d0:      	vpmovzxbq	ymm4, dword ptr [rcx + rax]
+      d6:      	vpaddq	ymm0, ymm0, ymm4
+      da:      	vpmovzxbq	ymm4, dword ptr [rcx + rax + 0x4]
+      e1:      	vpaddq	ymm1, ymm1, ymm4
+      e5:      	vpmovzxbq	ymm4, dword ptr [rcx + rax + 0x8]
+      ec:      	vpmovzxbq	ymm5, dword ptr [rcx + rax + 0xc]
+      f3:      	vpaddq	ymm2, ymm2, ymm4
+      f7:      	vpaddq	ymm3, ymm3, ymm5
+      fb:      	add	rax, 0x10
+      ff:      	cmp	r8, rax
+     102:      	jne	0xd0 <?sum256@detail@z4guide@@YA_KPEBE_K@Z+0xd0>
+     104:      	vpaddq	ymm0, ymm1, ymm0
+     108:      	vpaddq	ymm0, ymm2, ymm0
+     10c:      	vpaddq	ymm0, ymm3, ymm0
+     110:      	vextracti128	xmm1, ymm0, 0x1
+     116:      	vpaddq	xmm0, xmm0, xmm1
+     11a:      	vpshufd	xmm1, xmm0, 0xee        # xmm1 = xmm0[2,3,2,3]
+     11f:      	vpaddq	xmm0, xmm0, xmm1
+     123:      	vmovq	rax, xmm0
+     128:      	cmp	rdx, r8
+     12b:      	je	0x18d <?sum256@detail@z4guide@@YA_KPEBE_K@Z+0x18d>
+     12d:      	test	dl, 0xc
+     130:      	je	0x17d <?sum256@detail@z4guide@@YA_KPEBE_K@Z+0x17d>
+     132:      	mov	r9, r8
+     135:      	mov	r8d, edx
+     138:      	and	r8d, 0x7c
+     13c:      	vmovq	xmm0, rax
+     141:      	nop	word ptr cs:[rax + rax]
+     150:      	vpmovzxbq	ymm1, dword ptr [rcx + r9]
+     156:      	vpaddq	ymm0, ymm0, ymm1
+     15a:      	add	r9, 0x4
+     15e:      	cmp	r8, r9
+     161:      	jne	0x150 <?sum256@detail@z4guide@@YA_KPEBE_K@Z+0x150>
+     163:      	vextracti128	xmm1, ymm0, 0x1
+     169:      	vpaddq	xmm0, xmm0, xmm1
+     16d:      	vpshufd	xmm1, xmm0, 0xee        # xmm1 = xmm0[2,3,2,3]
+     172:      	vpaddq	xmm0, xmm0, xmm1
+     176:      	vmovq	rax, xmm0
+     17b:      	jmp	0x188 <?sum256@detail@z4guide@@YA_KPEBE_K@Z+0x188>
+     17d:      	movzx	r9d, byte ptr [rcx + r8]
+     182:      	add	rax, r9
+     185:      	inc	r8
+     188:      	cmp	rdx, r8
+     18b:      	jne	0x17d <?sum256@detail@z4guide@@YA_KPEBE_K@Z+0x17d>
+     18d:      	vmovaps	xmm6, xmmword ptr [rsp]
+     192:      	add	rsp, 0x18
+     196:      	vzeroupper
+     199:      	ret
+
+Disassembly of section .text:
+
+0000000000000000 <?cpu@detail@z4guide@@YA_NXZ>:
+       0:      	push	rbx
+       1:      	xor	r8d, r8d
+       4:      	xor	eax, eax
+       6:      	xor	ecx, ecx
+       8:      	cpuid
+       a:      	cmp	eax, 0x7
+       d:      	jb	0x55 <?cpu@detail@z4guide@@YA_NXZ+0x55>
+       f:      	xor	r8d, r8d
+      12:      	mov	eax, 0x1
+      17:      	xor	ecx, ecx
+      19:      	cpuid
+      1b:      	not	ecx
+      1d:      	test	ecx, 0x18801000
+      23:      	jne	0x55 <?cpu@detail@z4guide@@YA_NXZ+0x55>
+      25:      	xor	r8d, r8d
+      28:      	xor	ecx, ecx
+      2a:      	xgetbv
+      2d:      	not	eax
+      2f:      	test	al, -0x1a
+      31:      	jne	0x55 <?cpu@detail@z4guide@@YA_NXZ+0x55>
+      33:      	mov	eax, 0x7
+      38:      	xor	ecx, ecx
+      3a:      	cpuid
+      3c:      	mov	r8d, ecx
+      3f:      	not	ebx
+      41:      	test	ebx, 0xc0010020
+      47:      	sete	al
+      4a:      	shr	r8d, 0xe
+      4e:      	and	r8d, 0x1
+      52:      	and	r8b, al
+      55:      	mov	eax, r8d
+      58:      	pop	rbx
+      59:      	ret
+
+Disassembly of section .text:
+
+0000000000000000 <?cpu256@detail@z4guide@@YA_NXZ>:
+       0:      	push	rbx
+       1:      	xor	r8d, r8d
+       4:      	xor	eax, eax
+       6:      	xor	ecx, ecx
+       8:      	cpuid
+       a:      	cmp	eax, 0x7
+       d:      	jb	0x47 <?cpu256@detail@z4guide@@YA_NXZ+0x47>
+       f:      	xor	r8d, r8d
+      12:      	mov	eax, 0x1
+      17:      	xor	ecx, ecx
+      19:      	cpuid
+      1b:      	not	ecx
+      1d:      	test	ecx, 0x18000000
+      23:      	jne	0x47 <?cpu256@detail@z4guide@@YA_NXZ+0x47>
+      25:      	xor	r8d, r8d
+      28:      	xor	ecx, ecx
+      2a:      	xgetbv
+      2d:      	not	eax
+      2f:      	test	al, 0x6
+      31:      	jne	0x47 <?cpu256@detail@z4guide@@YA_NXZ+0x47>
+      33:      	mov	eax, 0x7
+      38:      	xor	ecx, ecx
+      3a:      	cpuid
+      3c:      	mov	r8d, ebx
+      3f:      	and	r8d, 0x20
+      43:      	shr	r8d, 0x5
+      47:      	mov	eax, r8d
+      4a:      	pop	rbx
+      4b:      	ret

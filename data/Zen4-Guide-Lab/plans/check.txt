@@ -1,0 +1,15 @@
+# tag KiB A_kernel A_probe_delta A_step B_kernel B_probe_delta B_step
+self 65536 z 0 256 z 0 256
+first 65536 z 0 256 zbyte 0 256
+last 65536 z 0 256 zlate 0 256
+same 65536 z 0 256 byte 0 256
+use_y 65536 y 0 256 zbyte 0 256
+hot 65536 z 0 256 zhot 0 256
+nop 65536 z 0 256 extra_nop 0 256
+lea 65536 z 0 256 extra_lea 0 256
+lead_over_hot 65536 zhot 0 256 zbyte 0 256
+lead_over_late 65536 zlate 0 256 zbyte 0 256
+same_binary 65536 step 0 0 step 0 256
+step_cost 65536 z 0 256 step 0 256
+lead_base 65536 zbyte 0 256 byte 0 256
+Y_over_Z 65536 z 0 256 y 0 256

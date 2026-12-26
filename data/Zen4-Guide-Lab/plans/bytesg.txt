@@ -1,0 +1,25 @@
+# tag KiB A_kernel A_probe_delta A_step B_kernel B_probe_delta B_step
+g_k4_toY 4 g_auto_base_bytesum 0 256 g_sumy 0 256
+g_k4_toZ 4 g_auto_base_bytesum 0 256 g_sumz 0 256
+g_k4_width 4 g_sumy 0 256 g_sumz 0 256
+g_k4_vsasm 4 fixed_bytesum_y4_none 0 256 g_sumy 0 256
+g_k8_toY 8 g_auto_base_bytesum 0 256 g_sumy 0 256
+g_k8_toZ 8 g_auto_base_bytesum 0 256 g_sumz 0 256
+g_k8_width 8 g_sumy 0 256 g_sumz 0 256
+g_k8_vsasm 8 fixed_bytesum_y4_none 0 256 g_sumy 0 256
+g_k16_toY 16 g_auto_base_bytesum 0 256 g_sumy 0 256
+g_k16_toZ 16 g_auto_base_bytesum 0 256 g_sumz 0 256
+g_k16_width 16 g_sumy 0 256 g_sumz 0 256
+g_k16_vsasm 16 fixed_bytesum_y4_none 0 256 g_sumy 0 256
+g_k256_toY 256 g_auto_base_bytesum 0 256 g_sumy 0 256
+g_k256_toZ 256 g_auto_base_bytesum 0 256 g_sumz 0 256
+g_k256_width 256 g_sumy 0 256 g_sumz 0 256
+g_k256_vsasm 256 fixed_bytesum_y4_none 0 256 g_sumy 0 256
+g_k4096_toY 4096 g_auto_base_bytesum 0 256 g_sumy 0 256
+g_k4096_toZ 4096 g_auto_base_bytesum 0 256 g_sumz 0 256
+g_k4096_width 4096 g_sumy 0 256 g_sumz 0 256
+g_k4096_vsasm 4096 fixed_bytesum_y4_none 0 256 g_sumy 0 256
+g_k65536_toY 65536 g_auto_base_bytesum 0 256 g_sumy 0 256
+g_k65536_toZ 65536 g_auto_base_bytesum 0 256 g_sumz 0 256
+g_k65536_width 65536 g_sumy 0 256 g_sumz 0 256
+g_k65536_vsasm 65536 fixed_bytesum_y4_none 0 256 g_sumy 0 256

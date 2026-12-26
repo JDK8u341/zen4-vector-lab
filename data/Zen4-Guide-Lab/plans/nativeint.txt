@@ -1,0 +1,21 @@
+# tag KiB A_kernel A_probe_delta A_step B_kernel B_probe_delta B_step
+k8_bits 8 fixed_pop64_y4_none 0 256 api_bits 0 256
+k8_sad 8 api_carry_plain 512 256 api_carry_reuse 512 256
+k8_reused 8 sad_z_carry 512 256 api_carry_reuse 512 256
+k8_plain 8 sad_z_last 512 256 api_carry_plain 512 256
+k16_bits 16 fixed_pop64_y4_none 0 256 api_bits 0 256
+k16_sad 16 api_carry_plain 512 256 api_carry_reuse 512 256
+k16_reused 16 sad_z_carry 512 256 api_carry_reuse 512 256
+k16_plain 16 sad_z_last 512 256 api_carry_plain 512 256
+k256_bits 256 fixed_pop64_y4_none 0 256 api_bits 0 256
+k256_sad 256 api_carry_plain 512 256 api_carry_reuse 512 256
+k256_reused 256 sad_z_carry 512 256 api_carry_reuse 512 256
+k256_plain 256 sad_z_last 512 256 api_carry_plain 512 256
+k4096_bits 4096 fixed_pop64_y4_none 0 256 api_bits 0 256
+k4096_sad 4096 api_carry_plain 512 256 api_carry_reuse 512 256
+k4096_reused 4096 sad_z_carry 512 256 api_carry_reuse 512 256
+k4096_plain 4096 sad_z_last 512 256 api_carry_plain 512 256
+k65536_bits 65536 fixed_pop64_y4_none 0 256 api_bits 0 256
+k65536_sad 65536 api_carry_plain 512 256 api_carry_reuse 512 256
+k65536_reused 65536 sad_z_carry 512 256 api_carry_reuse 512 256
+k65536_plain 65536 sad_z_last 512 256 api_carry_plain 512 256
