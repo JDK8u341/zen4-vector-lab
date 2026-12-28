@@ -1,0 +1,5 @@
+name,tool,platform,version,memory,reg,bzhi,pext
+cfzdm,clang,wsl,Ubuntu clang version 14.0.0-1ubuntu1.1,1,0,0,0
+cfzde,clang,wsl,Ubuntu clang version 14.0.0-1ubuntu1.1,0,1,0,1
+cfzdz,clang,wsl,Ubuntu clang version 14.0.0-1ubuntu1.1,0,1,1,0
+cfzdt,clang,wsl,Ubuntu clang version 14.0.0-1ubuntu1.1,0,1,0,1

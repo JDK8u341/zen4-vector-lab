@@ -1,0 +1,7 @@
+name,tool,platform,version,shared,broadcast,imm,shifts,srld,pop
+cpzpr,gcc,win,"g++ (x86_64-posix-seh-rev0, Built by MinGW-Builds project) 15.2.0",4,0,0,4,0,4
+cpzpv,gcc,win,"g++ (x86_64-posix-seh-rev0, Built by MinGW-Builds project) 15.2.0",0,4,0,4,0,4
+cpzpi,gcc,win,"g++ (x86_64-posix-seh-rev0, Built by MinGW-Builds project) 15.2.0",0,0,4,4,0,4
+cpztr,gcc,win,"g++ (x86_64-posix-seh-rev0, Built by MinGW-Builds project) 15.2.0",4,0,0,4,4,0
+cpztv,gcc,win,"g++ (x86_64-posix-seh-rev0, Built by MinGW-Builds project) 15.2.0",0,4,0,4,4,0
+cpzti,gcc,win,"g++ (x86_64-posix-seh-rev0, Built by MinGW-Builds project) 15.2.0",0,0,4,4,4,0

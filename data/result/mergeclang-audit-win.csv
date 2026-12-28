@@ -1,0 +1,7 @@
+name,tool,platform,version,memory,reg,bzhi,pext,same,zero
+cfzdm,clang,win,clang version 22.1.8 (https://github.com/llvm/llvm-project ca7933e47d3a3451d81e72ac174dcb5aa28b59d1),1,0,0,0,0,0
+cfzde,clang,win,clang version 22.1.8 (https://github.com/llvm/llvm-project ca7933e47d3a3451d81e72ac174dcb5aa28b59d1),0,1,0,1,1,1
+cfzdz,clang,win,clang version 22.1.8 (https://github.com/llvm/llvm-project ca7933e47d3a3451d81e72ac174dcb5aa28b59d1),0,1,1,0,1,1
+cfzdt,clang,win,clang version 22.1.8 (https://github.com/llvm/llvm-project ca7933e47d3a3451d81e72ac174dcb5aa28b59d1),0,1,0,1,1,1
+cfzdr,clang,win,clang version 22.1.8 (https://github.com/llvm/llvm-project ca7933e47d3a3451d81e72ac174dcb5aa28b59d1),0,1,0,1,1,0
+cfzdq,clang,win,clang version 22.1.8 (https://github.com/llvm/llvm-project ca7933e47d3a3451d81e72ac174dcb5aa28b59d1),0,1,1,0,1,0

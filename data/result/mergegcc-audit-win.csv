@@ -1,0 +1,7 @@
+name,tool,platform,version,memory,reg,bzhi,pext,same,zero
+cfzdm,gcc,win,"g++ (x86_64-posix-seh-rev0, Built by MinGW-Builds project) 15.2.0",1,0,0,0,0,0
+cfzde,gcc,win,"g++ (x86_64-posix-seh-rev0, Built by MinGW-Builds project) 15.2.0",0,1,0,1,0,1
+cfzdz,gcc,win,"g++ (x86_64-posix-seh-rev0, Built by MinGW-Builds project) 15.2.0",0,1,1,0,0,1
+cfzdt,gcc,win,"g++ (x86_64-posix-seh-rev0, Built by MinGW-Builds project) 15.2.0",0,1,0,1,0,1
+cfzdr,gcc,win,"g++ (x86_64-posix-seh-rev0, Built by MinGW-Builds project) 15.2.0",0,1,0,1,1,0
+cfzdq,gcc,win,"g++ (x86_64-posix-seh-rev0, Built by MinGW-Builds project) 15.2.0",0,1,1,0,1,0

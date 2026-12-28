@@ -1,0 +1,740 @@
+clang version 22.1.8 (https://github.com/llvm/llvm-project ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)
+-O3 -std=c++17 -march=znver3 -fno-exceptions -fno-rtti --target=x86_64-w64-windows-gnu -IC:/D/mingw64/x86_64-w64-mingw32/include
+legacy: -DLEGACY -mno-avx512f
+wide: -mavx512f -mavx512bw -mavx512vl -mavx512vbmi2 -mbmi2 -mpopcnt
+
+bin/realclang0.o:     file format pe-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000000 <selif>:
+   0:	push   rsi
+   1:	mov    r11,r8
+   4:	shr    r11,0x2
+   8:	je     21 <selif+0x21>
+   a:	mov    r10d,r11d
+   d:	and    r10d,0x7
+  11:	cmp    r8,0x20
+  15:	jae    25 <selif+0x25>
+  17:	xor    r8d,r8d
+  1a:	xor    eax,eax
+  1c:	jmp    114 <selif+0x114>
+  21:	xor    eax,eax
+  23:	pop    rsi
+  24:	ret
+  25:	and    r11,0xfffffffffffffff8
+  29:	xor    r8d,r8d
+  2c:	xor    eax,eax
+  2e:	jmp    3d <selif+0x3d>
+  30:	add    r8,0x8
+  34:	cmp    r11,r8
+  37:	je     10f <selif+0x10f>
+  3d:	mov    esi,DWORD PTR [rcx+r8*4]
+  41:	cmp    esi,r9d
+  44:	jb     90 <selif+0x90>
+  46:	mov    esi,DWORD PTR [rcx+r8*4+0x4]
+  4b:	cmp    esi,r9d
+  4e:	jb     a0 <selif+0xa0>
+  50:	mov    esi,DWORD PTR [rcx+r8*4+0x8]
+  55:	cmp    esi,r9d
+  58:	jb     b0 <selif+0xb0>
+  5a:	mov    esi,DWORD PTR [rcx+r8*4+0xc]
+  5f:	cmp    esi,r9d
+  62:	jb     c0 <selif+0xc0>
+  64:	mov    esi,DWORD PTR [rcx+r8*4+0x10]
+  69:	cmp    esi,r9d
+  6c:	jb     d0 <selif+0xd0>
+  6e:	mov    esi,DWORD PTR [rcx+r8*4+0x14]
+  73:	cmp    esi,r9d
+  76:	jb     e0 <selif+0xe0>
+  78:	mov    esi,DWORD PTR [rcx+r8*4+0x18]
+  7d:	cmp    esi,r9d
+  80:	jb     f0 <selif+0xf0>
+  82:	mov    esi,DWORD PTR [rcx+r8*4+0x1c]
+  87:	cmp    esi,r9d
+  8a:	jae    30 <selif+0x30>
+  8c:	jmp    104 <selif+0x104>
+  8e:	xchg   ax,ax
+  90:	mov    DWORD PTR [rdx+rax*4],esi
+  93:	inc    rax
+  96:	mov    esi,DWORD PTR [rcx+r8*4+0x4]
+  9b:	cmp    esi,r9d
+  9e:	jae    50 <selif+0x50>
+  a0:	mov    DWORD PTR [rdx+rax*4],esi
+  a3:	inc    rax
+  a6:	mov    esi,DWORD PTR [rcx+r8*4+0x8]
+  ab:	cmp    esi,r9d
+  ae:	jae    5a <selif+0x5a>
+  b0:	mov    DWORD PTR [rdx+rax*4],esi
+  b3:	inc    rax
+  b6:	mov    esi,DWORD PTR [rcx+r8*4+0xc]
+  bb:	cmp    esi,r9d
+  be:	jae    64 <selif+0x64>
+  c0:	mov    DWORD PTR [rdx+rax*4],esi
+  c3:	inc    rax
+  c6:	mov    esi,DWORD PTR [rcx+r8*4+0x10]
+  cb:	cmp    esi,r9d
+  ce:	jae    6e <selif+0x6e>
+  d0:	mov    DWORD PTR [rdx+rax*4],esi
+  d3:	inc    rax
+  d6:	mov    esi,DWORD PTR [rcx+r8*4+0x14]
+  db:	cmp    esi,r9d
+  de:	jae    78 <selif+0x78>
+  e0:	mov    DWORD PTR [rdx+rax*4],esi
+  e3:	inc    rax
+  e6:	mov    esi,DWORD PTR [rcx+r8*4+0x18]
+  eb:	cmp    esi,r9d
+  ee:	jae    82 <selif+0x82>
+  f0:	mov    DWORD PTR [rdx+rax*4],esi
+  f3:	inc    rax
+  f6:	mov    esi,DWORD PTR [rcx+r8*4+0x1c]
+  fb:	cmp    esi,r9d
+  fe:	jae    30 <selif+0x30>
+ 104:	mov    DWORD PTR [rdx+rax*4],esi
+ 107:	inc    rax
+ 10a:	jmp    30 <selif+0x30>
+ 10f:	test   r10,r10
+ 112:	je     13a <selif+0x13a>
+ 114:	lea    rcx,[rcx+r8*4]
+ 118:	xor    r8d,r8d
+ 11b:	jmp    128 <selif+0x128>
+ 11d:	nop    DWORD PTR [rax]
+ 120:	inc    r8
+ 123:	cmp    r10,r8
+ 126:	je     13a <selif+0x13a>
+ 128:	mov    r11d,DWORD PTR [rcx+r8*4]
+ 12c:	cmp    r11d,r9d
+ 12f:	jae    120 <selif+0x120>
+ 131:	mov    DWORD PTR [rdx+rax*4],r11d
+ 135:	inc    rax
+ 138:	jmp    120 <selif+0x120>
+ 13a:	pop    rsi
+ 13b:	ret
+ 13c:	nop    DWORD PTR [rax+0x0]
+
+0000000000000140 <selav>:
+ 140:	push   rsi
+ 141:	push   rdi
+ 142:	push   rbx
+ 143:	mov    r10,r8
+ 146:	shr    r10,0x2
+ 14a:	cmp    r8,0x20
+ 14e:	jb     1d4 <selav+0x94>
+ 154:	vpbroadcastd ymm1,DWORD PTR [rip+0x0]        # 15d <selav+0x1d>
+ 15d:	lea    eax,[r9-0x80000000]
+ 164:	lea    r11,[rip+0x0]        # 16b <selav+0x2b>
+ 16b:	mov    rsi,r10
+ 16e:	xor    r8d,r8d
+ 171:	vmovd  xmm0,eax
+ 175:	xor    eax,eax
+ 177:	vpbroadcastd ymm0,xmm0
+ 17c:	nop    DWORD PTR [rax+0x0]
+ 180:	vmovdqu ymm2,YMMWORD PTR [rcx+r8*4]
+ 186:	add    r8,0x8
+ 18a:	add    rsi,0xfffffffffffffff8
+ 18e:	vpxor  ymm3,ymm2,ymm1
+ 192:	vpcmpgtd ymm3,ymm0,ymm3
+ 196:	vmovmskps edi,ymm3
+ 19a:	popcnt ebx,edi
+ 19e:	shl    edi,0x5
+ 1a1:	vmovdqa ymm3,YMMWORD PTR [rdi+r11*1]
+ 1a7:	mov    edi,ebx
+ 1a9:	shl    edi,0x5
+ 1ac:	vmovdqa ymm4,YMMWORD PTR [rdi+r11*1+0x2000]
+ 1b6:	vpermd ymm2,ymm3,ymm2
+ 1bb:	vpmaskmovd YMMWORD PTR [rdx+rax*4],ymm4,ymm2
+ 1c1:	add    rax,rbx
+ 1c4:	cmp    rsi,0x7
+ 1c8:	ja     180 <selav+0x40>
+ 1ca:	mov    r11,r8
+ 1cd:	sub    r11,r10
+ 1d0:	jb     1e1 <selav+0xa1>
+ 1d2:	jmp    1f2 <selav+0xb2>
+ 1d4:	xor    r8d,r8d
+ 1d7:	xor    eax,eax
+ 1d9:	mov    r11,r8
+ 1dc:	sub    r11,r10
+ 1df:	jae    1f2 <selav+0xb2>
+ 1e1:	mov    esi,r10d
+ 1e4:	sub    esi,r8d
+ 1e7:	and    esi,0x7
+ 1ea:	jne    208 <selav+0xc8>
+ 1ec:	cmp    r11,0xfffffffffffffff8
+ 1f0:	jbe    229 <selav+0xe9>
+ 1f2:	pop    rbx
+ 1f3:	pop    rdi
+ 1f4:	pop    rsi
+ 1f5:	vzeroupper
+ 1f8:	ret
+ 1f9:	nop    DWORD PTR [rax+0x0]
+ 200:	inc    r8
+ 203:	dec    rsi
+ 206:	je     1ec <selav+0xac>
+ 208:	mov    edi,DWORD PTR [rcx+r8*4]
+ 20c:	cmp    edi,r9d
+ 20f:	jae    200 <selav+0xc0>
+ 211:	mov    DWORD PTR [rdx+rax*4],edi
+ 214:	inc    rax
+ 217:	jmp    200 <selav+0xc0>
+ 219:	nop    DWORD PTR [rax+0x0]
+ 220:	add    r8,0x8
+ 224:	cmp    r10,r8
+ 227:	je     1f2 <selav+0xb2>
+ 229:	mov    r11d,DWORD PTR [rcx+r8*4]
+ 22d:	cmp    r11d,r9d
+ 230:	jb     280 <selav+0x140>
+ 232:	mov    r11d,DWORD PTR [rcx+r8*4+0x4]
+ 237:	cmp    r11d,r9d
+ 23a:	jb     291 <selav+0x151>
+ 23c:	mov    r11d,DWORD PTR [rcx+r8*4+0x8]
+ 241:	cmp    r11d,r9d
+ 244:	jb     2a2 <selav+0x162>
+ 246:	mov    r11d,DWORD PTR [rcx+r8*4+0xc]
+ 24b:	cmp    r11d,r9d
+ 24e:	jb     2b3 <selav+0x173>
+ 250:	mov    r11d,DWORD PTR [rcx+r8*4+0x10]
+ 255:	cmp    r11d,r9d
+ 258:	jb     2c4 <selav+0x184>
+ 25a:	mov    r11d,DWORD PTR [rcx+r8*4+0x14]
+ 25f:	cmp    r11d,r9d
+ 262:	jb     2d5 <selav+0x195>
+ 264:	mov    r11d,DWORD PTR [rcx+r8*4+0x18]
+ 269:	cmp    r11d,r9d
+ 26c:	jb     2e6 <selav+0x1a6>
+ 26e:	mov    r11d,DWORD PTR [rcx+r8*4+0x1c]
+ 273:	cmp    r11d,r9d
+ 276:	jae    220 <selav+0xe0>
+ 278:	jmp    2fb <selav+0x1bb>
+ 27d:	nop    DWORD PTR [rax]
+ 280:	mov    DWORD PTR [rdx+rax*4],r11d
+ 284:	inc    rax
+ 287:	mov    r11d,DWORD PTR [rcx+r8*4+0x4]
+ 28c:	cmp    r11d,r9d
+ 28f:	jae    23c <selav+0xfc>
+ 291:	mov    DWORD PTR [rdx+rax*4],r11d
+ 295:	inc    rax
+ 298:	mov    r11d,DWORD PTR [rcx+r8*4+0x8]
+ 29d:	cmp    r11d,r9d
+ 2a0:	jae    246 <selav+0x106>
+ 2a2:	mov    DWORD PTR [rdx+rax*4],r11d
+ 2a6:	inc    rax
+ 2a9:	mov    r11d,DWORD PTR [rcx+r8*4+0xc]
+ 2ae:	cmp    r11d,r9d
+ 2b1:	jae    250 <selav+0x110>
+ 2b3:	mov    DWORD PTR [rdx+rax*4],r11d
+ 2b7:	inc    rax
+ 2ba:	mov    r11d,DWORD PTR [rcx+r8*4+0x10]
+ 2bf:	cmp    r11d,r9d
+ 2c2:	jae    25a <selav+0x11a>
+ 2c4:	mov    DWORD PTR [rdx+rax*4],r11d
+ 2c8:	inc    rax
+ 2cb:	mov    r11d,DWORD PTR [rcx+r8*4+0x14]
+ 2d0:	cmp    r11d,r9d
+ 2d3:	jae    264 <selav+0x124>
+ 2d5:	mov    DWORD PTR [rdx+rax*4],r11d
+ 2d9:	inc    rax
+ 2dc:	mov    r11d,DWORD PTR [rcx+r8*4+0x18]
+ 2e1:	cmp    r11d,r9d
+ 2e4:	jae    26e <selav+0x12e>
+ 2e6:	mov    DWORD PTR [rdx+rax*4],r11d
+ 2ea:	inc    rax
+ 2ed:	mov    r11d,DWORD PTR [rcx+r8*4+0x1c]
+ 2f2:	cmp    r11d,r9d
+ 2f5:	jae    220 <selav+0xe0>
+ 2fb:	mov    DWORD PTR [rdx+rax*4],r11d
+ 2ff:	inc    rax
+ 302:	jmp    220 <selav+0xe0>
+
+bin/realclang1.o:     file format pe-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000000 <selhw>:
+   0:	push   rsi
+   1:	push   rdi
+   2:	mov    r10,r8
+   5:	shr    r10,0x2
+   9:	cmp    r8,0x40
+   d:	jb     5b <selhw+0x5b>
+   f:	vpbroadcastd zmm0,r9d
+  15:	xor    r8d,r8d
+  18:	mov    r11,r10
+  1b:	xor    eax,eax
+  1d:	nop    DWORD PTR [rax]
+  20:	vmovdqu64 zmm1,ZMMWORD PTR [rcx+r8*4]
+  27:	mov    rsi,rax
+  2a:	add    r8,0x10
+  2e:	add    r11,0xfffffffffffffff0
+  32:	vpcmpltud k1,zmm1,zmm0
+  39:	vpcompressd ZMMWORD PTR [rdx+rax*4]{k1},zmm1
+  40:	kmovw  eax,k1
+  44:	popcnt eax,eax
+  48:	add    rax,rsi
+  4b:	cmp    r11,0xf
+  4f:	ja     20 <selhw+0x20>
+  51:	mov    r11,r8
+  54:	sub    r11,r10
+  57:	jb     68 <selhw+0x68>
+  59:	jmp    79 <selhw+0x79>
+  5b:	xor    eax,eax
+  5d:	xor    r8d,r8d
+  60:	mov    r11,r8
+  63:	sub    r11,r10
+  66:	jae    79 <selhw+0x79>
+  68:	mov    esi,r10d
+  6b:	sub    esi,r8d
+  6e:	and    esi,0x7
+  71:	jne    88 <selhw+0x88>
+  73:	cmp    r11,0xfffffffffffffff8
+  77:	jbe    a9 <selhw+0xa9>
+  79:	pop    rdi
+  7a:	pop    rsi
+  7b:	vzeroupper
+  7e:	ret
+  7f:	nop
+  80:	inc    r8
+  83:	dec    rsi
+  86:	je     73 <selhw+0x73>
+  88:	mov    edi,DWORD PTR [rcx+r8*4]
+  8c:	cmp    edi,r9d
+  8f:	jae    80 <selhw+0x80>
+  91:	mov    DWORD PTR [rdx+rax*4],edi
+  94:	inc    rax
+  97:	jmp    80 <selhw+0x80>
+  99:	nop    DWORD PTR [rax+0x0]
+  a0:	add    r8,0x8
+  a4:	cmp    r10,r8
+  a7:	je     79 <selhw+0x79>
+  a9:	mov    r11d,DWORD PTR [rcx+r8*4]
+  ad:	cmp    r11d,r9d
+  b0:	jb     100 <selhw+0x100>
+  b2:	mov    r11d,DWORD PTR [rcx+r8*4+0x4]
+  b7:	cmp    r11d,r9d
+  ba:	jb     111 <selhw+0x111>
+  bc:	mov    r11d,DWORD PTR [rcx+r8*4+0x8]
+  c1:	cmp    r11d,r9d
+  c4:	jb     122 <selhw+0x122>
+  c6:	mov    r11d,DWORD PTR [rcx+r8*4+0xc]
+  cb:	cmp    r11d,r9d
+  ce:	jb     133 <selhw+0x133>
+  d0:	mov    r11d,DWORD PTR [rcx+r8*4+0x10]
+  d5:	cmp    r11d,r9d
+  d8:	jb     144 <selhw+0x144>
+  da:	mov    r11d,DWORD PTR [rcx+r8*4+0x14]
+  df:	cmp    r11d,r9d
+  e2:	jb     155 <selhw+0x155>
+  e4:	mov    r11d,DWORD PTR [rcx+r8*4+0x18]
+  e9:	cmp    r11d,r9d
+  ec:	jb     166 <selhw+0x166>
+  ee:	mov    r11d,DWORD PTR [rcx+r8*4+0x1c]
+  f3:	cmp    r11d,r9d
+  f6:	jae    a0 <selhw+0xa0>
+  f8:	jmp    17b <selhw+0x17b>
+  fd:	nop    DWORD PTR [rax]
+ 100:	mov    DWORD PTR [rdx+rax*4],r11d
+ 104:	inc    rax
+ 107:	mov    r11d,DWORD PTR [rcx+r8*4+0x4]
+ 10c:	cmp    r11d,r9d
+ 10f:	jae    bc <selhw+0xbc>
+ 111:	mov    DWORD PTR [rdx+rax*4],r11d
+ 115:	inc    rax
+ 118:	mov    r11d,DWORD PTR [rcx+r8*4+0x8]
+ 11d:	cmp    r11d,r9d
+ 120:	jae    c6 <selhw+0xc6>
+ 122:	mov    DWORD PTR [rdx+rax*4],r11d
+ 126:	inc    rax
+ 129:	mov    r11d,DWORD PTR [rcx+r8*4+0xc]
+ 12e:	cmp    r11d,r9d
+ 131:	jae    d0 <selhw+0xd0>
+ 133:	mov    DWORD PTR [rdx+rax*4],r11d
+ 137:	inc    rax
+ 13a:	mov    r11d,DWORD PTR [rcx+r8*4+0x10]
+ 13f:	cmp    r11d,r9d
+ 142:	jae    da <selhw+0xda>
+ 144:	mov    DWORD PTR [rdx+rax*4],r11d
+ 148:	inc    rax
+ 14b:	mov    r11d,DWORD PTR [rcx+r8*4+0x14]
+ 150:	cmp    r11d,r9d
+ 153:	jae    e4 <selhw+0xe4>
+ 155:	mov    DWORD PTR [rdx+rax*4],r11d
+ 159:	inc    rax
+ 15c:	mov    r11d,DWORD PTR [rcx+r8*4+0x18]
+ 161:	cmp    r11d,r9d
+ 164:	jae    ee <selhw+0xee>
+ 166:	mov    DWORD PTR [rdx+rax*4],r11d
+ 16a:	inc    rax
+ 16d:	mov    r11d,DWORD PTR [rcx+r8*4+0x1c]
+ 172:	cmp    r11d,r9d
+ 175:	jae    a0 <selhw+0xa0>
+ 17b:	mov    DWORD PTR [rdx+rax*4],r11d
+ 17f:	inc    rax
+ 182:	jmp    a0 <selhw+0xa0>
+ 187:	nop    WORD PTR [rax+rax*1+0x0]
+
+0000000000000190 <selop>:
+ 190:	push   rsi
+ 191:	push   rdi
+ 192:	mov    r10,r8
+ 195:	shr    r10,0x2
+ 199:	cmp    r8,0x40
+ 19d:	jb     1fa <selop+0x6a>
+ 19f:	vpbroadcastd zmm0,r9d
+ 1a5:	xor    r8d,r8d
+ 1a8:	mov    r11,r10
+ 1ab:	xor    eax,eax
+ 1ad:	nop    DWORD PTR [rax]
+ 1b0:	vmovdqu64 zmm1,ZMMWORD PTR [rcx+r8*4]
+ 1b7:	mov    rsi,rax
+ 1ba:	add    r8,0x10
+ 1be:	add    r11,0xfffffffffffffff0
+ 1c2:	vpcmpltud k1,zmm1,zmm0
+ 1c9:	kmovw  eax,k1
+ 1cd:	vpcompressd zmm1{k1},zmm1
+ 1d3:	pext   edi,eax,eax
+ 1d8:	popcnt eax,eax
+ 1dc:	add    rax,rsi
+ 1df:	kmovd  k1,edi
+ 1e3:	vmovdqu32 ZMMWORD PTR [rdx+rsi*4]{k1},zmm1
+ 1ea:	cmp    r11,0xf
+ 1ee:	ja     1b0 <selop+0x20>
+ 1f0:	mov    r11,r8
+ 1f3:	sub    r11,r10
+ 1f6:	jb     207 <selop+0x77>
+ 1f8:	jmp    218 <selop+0x88>
+ 1fa:	xor    eax,eax
+ 1fc:	xor    r8d,r8d
+ 1ff:	mov    r11,r8
+ 202:	sub    r11,r10
+ 205:	jae    218 <selop+0x88>
+ 207:	mov    esi,r10d
+ 20a:	sub    esi,r8d
+ 20d:	and    esi,0x7
+ 210:	jne    228 <selop+0x98>
+ 212:	cmp    r11,0xfffffffffffffff8
+ 216:	jbe    249 <selop+0xb9>
+ 218:	pop    rdi
+ 219:	pop    rsi
+ 21a:	vzeroupper
+ 21d:	ret
+ 21e:	xchg   ax,ax
+ 220:	inc    r8
+ 223:	dec    rsi
+ 226:	je     212 <selop+0x82>
+ 228:	mov    edi,DWORD PTR [rcx+r8*4]
+ 22c:	cmp    edi,r9d
+ 22f:	jae    220 <selop+0x90>
+ 231:	mov    DWORD PTR [rdx+rax*4],edi
+ 234:	inc    rax
+ 237:	jmp    220 <selop+0x90>
+ 239:	nop    DWORD PTR [rax+0x0]
+ 240:	add    r8,0x8
+ 244:	cmp    r10,r8
+ 247:	je     218 <selop+0x88>
+ 249:	mov    r11d,DWORD PTR [rcx+r8*4]
+ 24d:	cmp    r11d,r9d
+ 250:	jb     2a0 <selop+0x110>
+ 252:	mov    r11d,DWORD PTR [rcx+r8*4+0x4]
+ 257:	cmp    r11d,r9d
+ 25a:	jb     2b1 <selop+0x121>
+ 25c:	mov    r11d,DWORD PTR [rcx+r8*4+0x8]
+ 261:	cmp    r11d,r9d
+ 264:	jb     2c2 <selop+0x132>
+ 266:	mov    r11d,DWORD PTR [rcx+r8*4+0xc]
+ 26b:	cmp    r11d,r9d
+ 26e:	jb     2d3 <selop+0x143>
+ 270:	mov    r11d,DWORD PTR [rcx+r8*4+0x10]
+ 275:	cmp    r11d,r9d
+ 278:	jb     2e4 <selop+0x154>
+ 27a:	mov    r11d,DWORD PTR [rcx+r8*4+0x14]
+ 27f:	cmp    r11d,r9d
+ 282:	jb     2f5 <selop+0x165>
+ 284:	mov    r11d,DWORD PTR [rcx+r8*4+0x18]
+ 289:	cmp    r11d,r9d
+ 28c:	jb     306 <selop+0x176>
+ 28e:	mov    r11d,DWORD PTR [rcx+r8*4+0x1c]
+ 293:	cmp    r11d,r9d
+ 296:	jae    240 <selop+0xb0>
+ 298:	jmp    31b <selop+0x18b>
+ 29d:	nop    DWORD PTR [rax]
+ 2a0:	mov    DWORD PTR [rdx+rax*4],r11d
+ 2a4:	inc    rax
+ 2a7:	mov    r11d,DWORD PTR [rcx+r8*4+0x4]
+ 2ac:	cmp    r11d,r9d
+ 2af:	jae    25c <selop+0xcc>
+ 2b1:	mov    DWORD PTR [rdx+rax*4],r11d
+ 2b5:	inc    rax
+ 2b8:	mov    r11d,DWORD PTR [rcx+r8*4+0x8]
+ 2bd:	cmp    r11d,r9d
+ 2c0:	jae    266 <selop+0xd6>
+ 2c2:	mov    DWORD PTR [rdx+rax*4],r11d
+ 2c6:	inc    rax
+ 2c9:	mov    r11d,DWORD PTR [rcx+r8*4+0xc]
+ 2ce:	cmp    r11d,r9d
+ 2d1:	jae    270 <selop+0xe0>
+ 2d3:	mov    DWORD PTR [rdx+rax*4],r11d
+ 2d7:	inc    rax
+ 2da:	mov    r11d,DWORD PTR [rcx+r8*4+0x10]
+ 2df:	cmp    r11d,r9d
+ 2e2:	jae    27a <selop+0xea>
+ 2e4:	mov    DWORD PTR [rdx+rax*4],r11d
+ 2e8:	inc    rax
+ 2eb:	mov    r11d,DWORD PTR [rcx+r8*4+0x14]
+ 2f0:	cmp    r11d,r9d
+ 2f3:	jae    284 <selop+0xf4>
+ 2f5:	mov    DWORD PTR [rdx+rax*4],r11d
+ 2f9:	inc    rax
+ 2fc:	mov    r11d,DWORD PTR [rcx+r8*4+0x18]
+ 301:	cmp    r11d,r9d
+ 304:	jae    28e <selop+0xfe>
+ 306:	mov    DWORD PTR [rdx+rax*4],r11d
+ 30a:	inc    rax
+ 30d:	mov    r11d,DWORD PTR [rcx+r8*4+0x1c]
+ 312:	cmp    r11d,r9d
+ 315:	jae    240 <selop+0xb0>
+ 31b:	mov    DWORD PTR [rdx+rax*4],r11d
+ 31f:	inc    rax
+ 322:	jmp    240 <selop+0xb0>
+ 327:	nop    WORD PTR [rax+rax*1+0x0]
+
+0000000000000330 <selbr>:
+ 330:	push   rsi
+ 331:	push   rdi
+ 332:	mov    r10,r8
+ 335:	shr    r10,0x2
+ 339:	cmp    r8,0x40
+ 33d:	jb     3af <selbr+0x7f>
+ 33f:	vpbroadcastd zmm0,r9d
+ 345:	xor    r8d,r8d
+ 348:	mov    r11,r10
+ 34b:	xor    eax,eax
+ 34d:	jmp    382 <selbr+0x52>
+ 34f:	nop
+ 350:	kmovd  esi,k1
+ 354:	vpcompressd zmm1{k1}{z},zmm1
+ 35a:	movzx  esi,si
+ 35d:	popcnt edi,esi
+ 361:	pext   esi,esi,esi
+ 366:	kmovd  k1,esi
+ 36a:	vmovdqu32 ZMMWORD PTR [rdx+rax*4]{k1},zmm1
+ 371:	add    rax,rdi
+ 374:	add    r8,0x10
+ 378:	add    r11,0xfffffffffffffff0
+ 37c:	cmp    r11,0xf
+ 380:	jbe    3b4 <selbr+0x84>
+ 382:	vmovdqu64 zmm1,ZMMWORD PTR [rcx+r8*4]
+ 389:	vpcmpnleud k1,zmm0,zmm1
+ 390:	kortestw k1,k1
+ 394:	je     374 <selbr+0x44>
+ 396:	kmovw  esi,k1
+ 39a:	cmp    esi,0xffff
+ 3a0:	jne    350 <selbr+0x20>
+ 3a2:	vmovdqu64 ZMMWORD PTR [rdx+rax*4],zmm1
+ 3a9:	add    rax,0x10
+ 3ad:	jmp    374 <selbr+0x44>
+ 3af:	xor    eax,eax
+ 3b1:	xor    r8d,r8d
+ 3b4:	mov    r11,r8
+ 3b7:	sub    r11,r10
+ 3ba:	jae    3cd <selbr+0x9d>
+ 3bc:	mov    esi,r10d
+ 3bf:	sub    esi,r8d
+ 3c2:	and    esi,0x7
+ 3c5:	jne    3e8 <selbr+0xb8>
+ 3c7:	cmp    r11,0xfffffffffffffff8
+ 3cb:	jbe    409 <selbr+0xd9>
+ 3cd:	pop    rdi
+ 3ce:	pop    rsi
+ 3cf:	vzeroupper
+ 3d2:	ret
+ 3d3:	data16 data16 data16 cs nop WORD PTR [rax+rax*1+0x0]
+ 3e0:	inc    r8
+ 3e3:	dec    rsi
+ 3e6:	je     3c7 <selbr+0x97>
+ 3e8:	mov    edi,DWORD PTR [rcx+r8*4]
+ 3ec:	cmp    edi,r9d
+ 3ef:	jae    3e0 <selbr+0xb0>
+ 3f1:	mov    DWORD PTR [rdx+rax*4],edi
+ 3f4:	inc    rax
+ 3f7:	jmp    3e0 <selbr+0xb0>
+ 3f9:	nop    DWORD PTR [rax+0x0]
+ 400:	add    r8,0x8
+ 404:	cmp    r10,r8
+ 407:	je     3cd <selbr+0x9d>
+ 409:	mov    r11d,DWORD PTR [rcx+r8*4]
+ 40d:	cmp    r11d,r9d
+ 410:	jb     460 <selbr+0x130>
+ 412:	mov    r11d,DWORD PTR [rcx+r8*4+0x4]
+ 417:	cmp    r11d,r9d
+ 41a:	jb     471 <selbr+0x141>
+ 41c:	mov    r11d,DWORD PTR [rcx+r8*4+0x8]
+ 421:	cmp    r11d,r9d
+ 424:	jb     482 <selbr+0x152>
+ 426:	mov    r11d,DWORD PTR [rcx+r8*4+0xc]
+ 42b:	cmp    r11d,r9d
+ 42e:	jb     493 <selbr+0x163>
+ 430:	mov    r11d,DWORD PTR [rcx+r8*4+0x10]
+ 435:	cmp    r11d,r9d
+ 438:	jb     4a4 <selbr+0x174>
+ 43a:	mov    r11d,DWORD PTR [rcx+r8*4+0x14]
+ 43f:	cmp    r11d,r9d
+ 442:	jb     4b5 <selbr+0x185>
+ 444:	mov    r11d,DWORD PTR [rcx+r8*4+0x18]
+ 449:	cmp    r11d,r9d
+ 44c:	jb     4c6 <selbr+0x196>
+ 44e:	mov    r11d,DWORD PTR [rcx+r8*4+0x1c]
+ 453:	cmp    r11d,r9d
+ 456:	jae    400 <selbr+0xd0>
+ 458:	jmp    4db <selbr+0x1ab>
+ 45d:	nop    DWORD PTR [rax]
+ 460:	mov    DWORD PTR [rdx+rax*4],r11d
+ 464:	inc    rax
+ 467:	mov    r11d,DWORD PTR [rcx+r8*4+0x4]
+ 46c:	cmp    r11d,r9d
+ 46f:	jae    41c <selbr+0xec>
+ 471:	mov    DWORD PTR [rdx+rax*4],r11d
+ 475:	inc    rax
+ 478:	mov    r11d,DWORD PTR [rcx+r8*4+0x8]
+ 47d:	cmp    r11d,r9d
+ 480:	jae    426 <selbr+0xf6>
+ 482:	mov    DWORD PTR [rdx+rax*4],r11d
+ 486:	inc    rax
+ 489:	mov    r11d,DWORD PTR [rcx+r8*4+0xc]
+ 48e:	cmp    r11d,r9d
+ 491:	jae    430 <selbr+0x100>
+ 493:	mov    DWORD PTR [rdx+rax*4],r11d
+ 497:	inc    rax
+ 49a:	mov    r11d,DWORD PTR [rcx+r8*4+0x10]
+ 49f:	cmp    r11d,r9d
+ 4a2:	jae    43a <selbr+0x10a>
+ 4a4:	mov    DWORD PTR [rdx+rax*4],r11d
+ 4a8:	inc    rax
+ 4ab:	mov    r11d,DWORD PTR [rcx+r8*4+0x14]
+ 4b0:	cmp    r11d,r9d
+ 4b3:	jae    444 <selbr+0x114>
+ 4b5:	mov    DWORD PTR [rdx+rax*4],r11d
+ 4b9:	inc    rax
+ 4bc:	mov    r11d,DWORD PTR [rcx+r8*4+0x18]
+ 4c1:	cmp    r11d,r9d
+ 4c4:	jae    44e <selbr+0x11e>
+ 4c6:	mov    DWORD PTR [rdx+rax*4],r11d
+ 4ca:	inc    rax
+ 4cd:	mov    r11d,DWORD PTR [rcx+r8*4+0x1c]
+ 4d2:	cmp    r11d,r9d
+ 4d5:	jae    400 <selbr+0xd0>
+ 4db:	mov    DWORD PTR [rdx+rax*4],r11d
+ 4df:	inc    rax
+ 4e2:	jmp    400 <selbr+0xd0>
+ 4e7:	nop    WORD PTR [rax+rax*1+0x0]
+
+00000000000004f0 <orig20>:
+ 4f0:	push   rsi
+ 4f1:	push   rdi
+ 4f2:	test   r8,r8
+ 4f5:	je     509 <orig20+0x19>
+ 4f7:	cmp    r8,0x201
+ 4fe:	jae    50e <orig20+0x1e>
+ 500:	xor    edx,edx
+ 502:	xor    eax,eax
+ 504:	jmp    6c0 <orig20+0x1d0>
+ 509:	xor    eax,eax
+ 50b:	pop    rdi
+ 50c:	pop    rsi
+ 50d:	ret
+ 50e:	lea    r9,[r8-0x1]
+ 512:	shr    r9,0x6
+ 516:	lea    rdx,[r9+0x1]
+ 51a:	cmp    r8,0x801
+ 521:	jae    530 <orig20+0x40>
+ 523:	xor    r10d,r10d
+ 526:	xor    r11d,r11d
+ 529:	xor    eax,eax
+ 52b:	jmp    62f <orig20+0x13f>
+ 530:	vpbroadcastq zmm2,QWORD PTR [rip+0x40]        # 57a <orig20+0x8a>
+ 53a:	vmovdqa64 zmm1,ZMMWORD PTR [rip+0x0]        # 544 <orig20+0x54>
+ 544:	mov    eax,edx
+ 546:	and    eax,0x1f
+ 549:	mov    esi,0x20
+ 54e:	mov    r10,rdx
+ 551:	vpxor  xmm0,xmm0,xmm0
+ 555:	vpxor  xmm3,xmm3,xmm3
+ 559:	vpxor  xmm5,xmm5,xmm5
+ 55d:	vpxor  xmm4,xmm4,xmm4
+ 561:	cmovne rsi,rax
+ 565:	mov    rax,rdx
+ 568:	sub    r10,rsi
+ 56b:	mov    r11,r10
+ 56e:	shl    r11,0x6
+ 572:	data16 data16 data16 data16 cs nop WORD PTR [rax+rax*1+0x0]
+ 580:	kxnorw k1,k0,k0
+ 584:	vpxord xmm16,xmm16,xmm16
+ 58a:	add    rax,0xffffffffffffffe0
+ 58e:	vpgatherqq zmm16{k1},QWORD PTR [rcx+zmm1*1]
+ 595:	kxnorw k1,k0,k0
+ 599:	vpxorq zmm3,zmm16,zmm3
+ 59f:	vpxord xmm16,xmm16,xmm16
+ 5a5:	vpgatherqq zmm16{k1},QWORD PTR [rcx+zmm1*1+0x200]
+ 5ad:	kxnorw k1,k0,k0
+ 5b1:	vpxorq zmm5,zmm16,zmm5
+ 5b7:	vpxord xmm16,xmm16,xmm16
+ 5bd:	vpgatherqq zmm16{k1},QWORD PTR [rcx+zmm1*1+0x400]
+ 5c8:	kxnorw k1,k0,k0
+ 5cc:	vpxorq zmm4,zmm16,zmm4
+ 5d2:	vpxord xmm16,xmm16,xmm16
+ 5d8:	vpgatherqq zmm16{k1},QWORD PTR [rcx+zmm1*1+0x600]
+ 5e3:	vpaddq zmm1,zmm1,zmm2
+ 5e9:	vpxorq zmm0,zmm16,zmm0
+ 5ef:	cmp    rsi,rax
+ 5f2:	jne    580 <orig20+0x90>
+ 5f4:	vpxorq zmm1,zmm5,zmm3
+ 5fa:	vpternlogq zmm0,zmm4,zmm1,0x96
+ 601:	vextracti64x4 ymm1,zmm0,0x1
+ 608:	vpxorq zmm0,zmm0,zmm1
+ 60e:	vextracti128 xmm1,ymm0,0x1
+ 614:	vpxor  xmm0,xmm0,xmm1
+ 618:	vpshufd xmm1,xmm0,0xee
+ 61d:	vpxor  xmm0,xmm0,xmm1
+ 621:	vmovq  rax,xmm0
+ 626:	cmp    esi,0x9
+ 629:	jb     6d3 <orig20+0x1e3>
+ 62f:	vpbroadcastq zmm2,QWORD PTR [rip+0x48]        # 681 <orig20+0x191>
+ 639:	vpbroadcastq zmm1,r11
+ 63f:	mov    esi,edx
+ 641:	and    esi,0x7
+ 644:	mov    edi,0x8
+ 649:	not    r9
+ 64c:	vmovq  xmm0,rax
+ 651:	cmovne rdi,rsi
+ 655:	add    r9,r10
+ 658:	vpaddq zmm1,zmm1,ZMMWORD PTR [rip+0x0]        # 662 <orig20+0x172>
+ 662:	sub    rdx,rdi
+ 665:	add    r9,rdi
+ 668:	shl    rdx,0x6
+ 66c:	nop    DWORD PTR [rax+0x0]
+ 670:	kxnorw k1,k0,k0
+ 674:	vpxor  xmm3,xmm3,xmm3
+ 678:	add    r9,0x8
+ 67c:	vpgatherqq zmm3{k1},QWORD PTR [rcx+zmm1*1]
+ 683:	vpaddq zmm1,zmm1,zmm2
+ 689:	vpxorq zmm0,zmm3,zmm0
+ 68f:	jne    670 <orig20+0x180>
+ 691:	vextracti64x4 ymm1,zmm0,0x1
+ 698:	vpxorq zmm0,zmm0,zmm1
+ 69e:	vextracti128 xmm1,ymm0,0x1
+ 6a4:	vpxor  xmm0,xmm0,xmm1
+ 6a8:	vpshufd xmm1,xmm0,0xee
+ 6ad:	vpxor  xmm0,xmm0,xmm1
+ 6b1:	vmovq  rax,xmm0
+ 6b6:	cs nop WORD PTR [rax+rax*1+0x0]
+ 6c0:	xor    rax,QWORD PTR [rcx+rdx*1]
+ 6c4:	add    rdx,0x40
+ 6c8:	cmp    rdx,r8
+ 6cb:	jb     6c0 <orig20+0x1d0>
+ 6cd:	pop    rdi
+ 6ce:	pop    rsi
+ 6cf:	vzeroupper
+ 6d2:	ret
+ 6d3:	shl    r10,0x6
+ 6d7:	mov    rdx,r10
+ 6da:	jmp    6c0 <orig20+0x1d0>

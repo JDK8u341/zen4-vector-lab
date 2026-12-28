@@ -1,0 +1,14 @@
+brand=AMD Ryzen 7 8745H with Radeon 780M Graphics
+family=0x19 model=0x75 stepping=2
+hypervisor=1
+BMI2=1 AVX2=1 AVX512F=1 BW=1 VL=1 VBMI=1 VBMI2=1 VNNI=1 BITALG=1 VPOPCNTDQ=1
+L1D line=64 ways=8 sets=64 partitions=1 bytes=32768
+L1I line=64 ways=8 sets=64 partitions=1 bytes=32768
+L2U line=64 ways=8 sets=2048 partitions=1 bytes=1048576
+L3U line=64 ways=16 sets=16384 partitions=1 bytes=16777216
+
+OS: Windows 11 10.0.26300
+Python: 3.14.2
+gcc (x86_64-posix-seh-rev0, Built by MinGW-Builds project) 15.2.0
+clang version 22.1.8 (https://github.com/llvm/llvm-project ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)
+GNU objdump (GNU Binutils) 2.45

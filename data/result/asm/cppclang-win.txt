@@ -1,0 +1,720 @@
+clang version 22.1.8 (https://github.com/llvm/llvm-project ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)
+-O3 -std=c++17 -march=znver3 -mavx512f -mavx512bw -mavx512vl -mavx512vpopcntdq -fno-exceptions -fno-rtti --target=x86_64-w64-windows-gnu -IC:/D/mingw64/x86_64-w64-mingw32/include
+
+bin/cppclang.o:     file format pe-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000000 <cpzpr>:
+   0:	push   rsi
+   1:	mov    rax,r9
+   4:	mov    r9,r8
+   7:	shr    r9,0x8
+   b:	je     234 <cpzpr+0x234>
+  11:	vmovd  xmm3,eax
+  15:	vpshufb xmm3,xmm3,XMMWORD PTR [rip+0x0]        # 1e <cpzpr+0x1e>
+  1e:	movzx  r10d,al
+  22:	movzx  esi,ah
+  25:	vmovd  xmm0,r10d
+  2a:	mov    r10d,0x810
+  30:	vmovd  xmm1,esi
+  34:	bextr  r10d,eax,r10d
+  39:	mov    eax,r9d
+  3c:	and    eax,0x3
+  3f:	vmovd  xmm2,r10d
+  44:	cmp    r8,0x400
+  4b:	jae    55 <cpzpr+0x55>
+  4d:	xor    r10d,r10d
+  50:	jmp    1bb <cpzpr+0x1bb>
+  55:	and    r9,0xfffffffffffffffc
+  59:	mov    r11d,0xc0
+  5f:	xor    r10d,r10d
+  62:	data16 data16 data16 data16 cs nop WORD PTR [rax+rax*1+0x0]
+  70:	vpopcntd zmm4,ZMMWORD PTR [rcx+r11*4-0x300]
+  78:	vpopcntd zmm5,ZMMWORD PTR [rcx+r11*4-0x2c0]
+  80:	vpopcntd zmm16,ZMMWORD PTR [rcx+r11*4-0x280]
+  88:	vpopcntd zmm17,ZMMWORD PTR [rcx+r11*4-0x240]
+  90:	add    r10,0x4
+  94:	vpslld zmm4,zmm4,xmm0
+  9a:	vpslld zmm5,zmm5,xmm1
+  a0:	vpslld zmm16,zmm16,xmm2
+  a6:	vpternlogd zmm16,zmm4,zmm5,0xfe
+  ad:	vpslld zmm4,zmm17,xmm3
+  b3:	vpord  zmm4,zmm16,zmm4
+  b9:	vmovdqu64 ZMMWORD PTR [rdx+r11*1-0xc0],zmm4
+  c1:	vpopcntd zmm4,ZMMWORD PTR [rcx+r11*4-0x200]
+  c9:	vpopcntd zmm5,ZMMWORD PTR [rcx+r11*4-0x1c0]
+  d1:	vpopcntd zmm16,ZMMWORD PTR [rcx+r11*4-0x180]
+  d9:	vpslld zmm4,zmm4,xmm0
+  df:	vpslld zmm5,zmm5,xmm1
+  e5:	vpslld zmm16,zmm16,xmm2
+  eb:	vpternlogd zmm16,zmm4,zmm5,0xfe
+  f2:	vpopcntd zmm5,ZMMWORD PTR [rcx+r11*4-0x140]
+  fa:	vpslld zmm4,zmm5,xmm3
+ 100:	vpord  zmm4,zmm16,zmm4
+ 106:	vmovdqu64 ZMMWORD PTR [rdx+r11*1-0x80],zmm4
+ 10e:	vpopcntd zmm4,ZMMWORD PTR [rcx+r11*4-0x100]
+ 116:	vpopcntd zmm5,ZMMWORD PTR [rcx+r11*4-0xc0]
+ 11e:	vpopcntd zmm16,ZMMWORD PTR [rcx+r11*4-0x80]
+ 126:	vpopcntd zmm17,ZMMWORD PTR [rcx+r11*4-0x40]
+ 12e:	vpslld zmm4,zmm4,xmm0
+ 134:	vpslld zmm5,zmm5,xmm1
+ 13a:	vpslld zmm16,zmm16,xmm2
+ 140:	vpternlogd zmm16,zmm4,zmm5,0xfe
+ 147:	vpslld zmm4,zmm17,xmm3
+ 14d:	vpord  zmm4,zmm16,zmm4
+ 153:	vmovdqu64 ZMMWORD PTR [rdx+r11*1-0x40],zmm4
+ 15b:	vpopcntd zmm4,ZMMWORD PTR [rcx+r11*4]
+ 162:	vpopcntd zmm5,ZMMWORD PTR [rcx+r11*4+0x40]
+ 16a:	vpopcntd zmm16,ZMMWORD PTR [rcx+r11*4+0x80]
+ 172:	vpslld zmm4,zmm4,xmm0
+ 178:	vpslld zmm5,zmm5,xmm1
+ 17e:	vpslld zmm16,zmm16,xmm2
+ 184:	vpternlogd zmm16,zmm4,zmm5,0xfe
+ 18b:	vpopcntd zmm5,ZMMWORD PTR [rcx+r11*4+0xc0]
+ 193:	vpslld zmm4,zmm5,xmm3
+ 199:	vpord  zmm4,zmm16,zmm4
+ 19f:	vmovdqu64 ZMMWORD PTR [rdx+r11*1],zmm4
+ 1a6:	add    r11,0x100
+ 1ad:	cmp    r9,r10
+ 1b0:	jne    70 <cpzpr+0x70>
+ 1b6:	test   rax,rax
+ 1b9:	je     234 <cpzpr+0x234>
+ 1bb:	mov    r9,r10
+ 1be:	shl    r10,0x8
+ 1c2:	shl    r9,0x6
+ 1c6:	shl    eax,0x6
+ 1c9:	lea    rcx,[r10+rcx*1+0xc0]
+ 1d1:	add    r9,rdx
+ 1d4:	xor    r10d,r10d
+ 1d7:	nop    WORD PTR [rax+rax*1+0x0]
+ 1e0:	vpopcntd zmm4,ZMMWORD PTR [rcx+r10*4-0xc0]
+ 1e8:	vpopcntd zmm5,ZMMWORD PTR [rcx+r10*4-0x80]
+ 1f0:	vpopcntd zmm16,ZMMWORD PTR [rcx+r10*4-0x40]
+ 1f8:	vpslld zmm4,zmm4,xmm0
+ 1fe:	vpslld zmm5,zmm5,xmm1
+ 204:	vpslld zmm16,zmm16,xmm2
+ 20a:	vpternlogd zmm16,zmm4,zmm5,0xfe
+ 211:	vpopcntd zmm5,ZMMWORD PTR [rcx+r10*4]
+ 218:	vpslld zmm4,zmm5,xmm3
+ 21e:	vpord  zmm4,zmm16,zmm4
+ 224:	vmovdqu64 ZMMWORD PTR [r9+r10*1],zmm4
+ 22b:	add    r10,0x40
+ 22f:	cmp    rax,r10
+ 232:	jne    1e0 <cpzpr+0x1e0>
+ 234:	shr    r8,0x2
+ 238:	mov    rax,QWORD PTR [rdx+r8*1-0x8]
+ 23d:	pop    rsi
+ 23e:	vzeroupper
+ 241:	ret
+ 242:	data16 data16 data16 data16 cs nop WORD PTR [rax+rax*1+0x0]
+
+0000000000000250 <cpzpv>:
+ 250:	push   rsi
+ 251:	mov    rax,r9
+ 254:	mov    r9,r8
+ 257:	shr    r9,0x8
+ 25b:	je     484 <cpzpv+0x234>
+ 261:	movzx  r10d,al
+ 265:	movzx  esi,ah
+ 268:	vpbroadcastd zmm0,r10d
+ 26e:	mov    r10d,0x810
+ 274:	vpbroadcastd zmm1,esi
+ 27a:	bextr  r10d,eax,r10d
+ 27f:	shr    eax,0x18
+ 282:	vpbroadcastd zmm3,eax
+ 288:	vpbroadcastd zmm2,r10d
+ 28e:	mov    eax,r9d
+ 291:	and    eax,0x3
+ 294:	cmp    r8,0x400
+ 29b:	jae    2a5 <cpzpv+0x55>
+ 29d:	xor    r10d,r10d
+ 2a0:	jmp    40b <cpzpv+0x1bb>
+ 2a5:	and    r9,0xfffffffffffffffc
+ 2a9:	mov    r11d,0xc0
+ 2af:	xor    r10d,r10d
+ 2b2:	data16 data16 data16 data16 cs nop WORD PTR [rax+rax*1+0x0]
+ 2c0:	vpopcntd zmm4,ZMMWORD PTR [rcx+r11*4-0x300]
+ 2c8:	vpopcntd zmm5,ZMMWORD PTR [rcx+r11*4-0x2c0]
+ 2d0:	vpopcntd zmm16,ZMMWORD PTR [rcx+r11*4-0x280]
+ 2d8:	vpopcntd zmm17,ZMMWORD PTR [rcx+r11*4-0x240]
+ 2e0:	add    r10,0x4
+ 2e4:	vpsllvd zmm4,zmm4,zmm0
+ 2ea:	vpsllvd zmm5,zmm5,zmm1
+ 2f0:	vpsllvd zmm16,zmm16,zmm2
+ 2f6:	vpternlogd zmm16,zmm4,zmm5,0xfe
+ 2fd:	vpsllvd zmm4,zmm17,zmm3
+ 303:	vpord  zmm4,zmm16,zmm4
+ 309:	vmovdqu64 ZMMWORD PTR [rdx+r11*1-0xc0],zmm4
+ 311:	vpopcntd zmm4,ZMMWORD PTR [rcx+r11*4-0x200]
+ 319:	vpopcntd zmm5,ZMMWORD PTR [rcx+r11*4-0x1c0]
+ 321:	vpopcntd zmm16,ZMMWORD PTR [rcx+r11*4-0x180]
+ 329:	vpsllvd zmm4,zmm4,zmm0
+ 32f:	vpsllvd zmm5,zmm5,zmm1
+ 335:	vpsllvd zmm16,zmm16,zmm2
+ 33b:	vpternlogd zmm16,zmm4,zmm5,0xfe
+ 342:	vpopcntd zmm5,ZMMWORD PTR [rcx+r11*4-0x140]
+ 34a:	vpsllvd zmm4,zmm5,zmm3
+ 350:	vpord  zmm4,zmm16,zmm4
+ 356:	vmovdqu64 ZMMWORD PTR [rdx+r11*1-0x80],zmm4
+ 35e:	vpopcntd zmm4,ZMMWORD PTR [rcx+r11*4-0x100]
+ 366:	vpopcntd zmm5,ZMMWORD PTR [rcx+r11*4-0xc0]
+ 36e:	vpopcntd zmm16,ZMMWORD PTR [rcx+r11*4-0x80]
+ 376:	vpopcntd zmm17,ZMMWORD PTR [rcx+r11*4-0x40]
+ 37e:	vpsllvd zmm4,zmm4,zmm0
+ 384:	vpsllvd zmm5,zmm5,zmm1
+ 38a:	vpsllvd zmm16,zmm16,zmm2
+ 390:	vpternlogd zmm16,zmm4,zmm5,0xfe
+ 397:	vpsllvd zmm4,zmm17,zmm3
+ 39d:	vpord  zmm4,zmm16,zmm4
+ 3a3:	vmovdqu64 ZMMWORD PTR [rdx+r11*1-0x40],zmm4
+ 3ab:	vpopcntd zmm4,ZMMWORD PTR [rcx+r11*4]
+ 3b2:	vpopcntd zmm5,ZMMWORD PTR [rcx+r11*4+0x40]
+ 3ba:	vpopcntd zmm16,ZMMWORD PTR [rcx+r11*4+0x80]
+ 3c2:	vpsllvd zmm4,zmm4,zmm0
+ 3c8:	vpsllvd zmm5,zmm5,zmm1
+ 3ce:	vpsllvd zmm16,zmm16,zmm2
+ 3d4:	vpternlogd zmm16,zmm4,zmm5,0xfe
+ 3db:	vpopcntd zmm5,ZMMWORD PTR [rcx+r11*4+0xc0]
+ 3e3:	vpsllvd zmm4,zmm5,zmm3
+ 3e9:	vpord  zmm4,zmm16,zmm4
+ 3ef:	vmovdqu64 ZMMWORD PTR [rdx+r11*1],zmm4
+ 3f6:	add    r11,0x100
+ 3fd:	cmp    r9,r10
+ 400:	jne    2c0 <cpzpv+0x70>
+ 406:	test   rax,rax
+ 409:	je     484 <cpzpv+0x234>
+ 40b:	mov    r9,r10
+ 40e:	shl    r10,0x8
+ 412:	shl    r9,0x6
+ 416:	shl    eax,0x6
+ 419:	lea    rcx,[r10+rcx*1+0xc0]
+ 421:	add    r9,rdx
+ 424:	xor    r10d,r10d
+ 427:	nop    WORD PTR [rax+rax*1+0x0]
+ 430:	vpopcntd zmm4,ZMMWORD PTR [rcx+r10*4-0xc0]
+ 438:	vpopcntd zmm5,ZMMWORD PTR [rcx+r10*4-0x80]
+ 440:	vpopcntd zmm16,ZMMWORD PTR [rcx+r10*4-0x40]
+ 448:	vpsllvd zmm4,zmm4,zmm0
+ 44e:	vpsllvd zmm5,zmm5,zmm1
+ 454:	vpsllvd zmm16,zmm16,zmm2
+ 45a:	vpternlogd zmm16,zmm4,zmm5,0xfe
+ 461:	vpopcntd zmm5,ZMMWORD PTR [rcx+r10*4]
+ 468:	vpsllvd zmm4,zmm5,zmm3
+ 46e:	vpord  zmm4,zmm16,zmm4
+ 474:	vmovdqu64 ZMMWORD PTR [r9+r10*1],zmm4
+ 47b:	add    r10,0x40
+ 47f:	cmp    rax,r10
+ 482:	jne    430 <cpzpv+0x1e0>
+ 484:	shr    r8,0x2
+ 488:	mov    rax,QWORD PTR [rdx+r8*1-0x8]
+ 48d:	pop    rsi
+ 48e:	vzeroupper
+ 491:	ret
+ 492:	data16 data16 data16 data16 cs nop WORD PTR [rax+rax*1+0x0]
+
+00000000000004a0 <cpzpi>:
+ 4a0:	mov    r10,r8
+ 4a3:	shr    r10,0x8
+ 4a7:	je     6b7 <cpzpi+0x217>
+ 4ad:	mov    eax,r10d
+ 4b0:	and    eax,0x3
+ 4b3:	cmp    r8,0x400
+ 4ba:	jae    4c4 <cpzpi+0x24>
+ 4bc:	xor    r9d,r9d
+ 4bf:	jmp    63b <cpzpi+0x19b>
+ 4c4:	and    r10,0xfffffffffffffffc
+ 4c8:	mov    r11d,0xc0
+ 4ce:	xor    r9d,r9d
+ 4d1:	data16 data16 data16 data16 data16 cs nop WORD PTR [rax+rax*1+0x0]
+ 4e0:	vpopcntd zmm0,ZMMWORD PTR [rcx+r11*4-0x300]
+ 4e8:	vpopcntd zmm1,ZMMWORD PTR [rcx+r11*4-0x2c0]
+ 4f0:	vpopcntd zmm2,ZMMWORD PTR [rcx+r11*4-0x280]
+ 4f8:	vpopcntd zmm3,ZMMWORD PTR [rcx+r11*4-0x240]
+ 500:	add    r9,0x4
+ 504:	vpaddd zmm0,zmm0,zmm0
+ 50a:	vpslld zmm1,zmm1,0x7
+ 511:	vpslld zmm2,zmm2,0xd
+ 518:	vpternlogd zmm2,zmm0,zmm1,0xfe
+ 51f:	vpslld zmm0,zmm3,0x13
+ 526:	vpord  zmm0,zmm0,zmm2
+ 52c:	vmovdqu64 ZMMWORD PTR [rdx+r11*1-0xc0],zmm0
+ 534:	vpopcntd zmm0,ZMMWORD PTR [rcx+r11*4-0x200]
+ 53c:	vpopcntd zmm1,ZMMWORD PTR [rcx+r11*4-0x1c0]
+ 544:	vpopcntd zmm2,ZMMWORD PTR [rcx+r11*4-0x180]
+ 54c:	vpaddd zmm0,zmm0,zmm0
+ 552:	vpslld zmm1,zmm1,0x7
+ 559:	vpslld zmm2,zmm2,0xd
+ 560:	vpternlogd zmm2,zmm0,zmm1,0xfe
+ 567:	vpopcntd zmm1,ZMMWORD PTR [rcx+r11*4-0x140]
+ 56f:	vpslld zmm0,zmm1,0x13
+ 576:	vpord  zmm0,zmm0,zmm2
+ 57c:	vmovdqu64 ZMMWORD PTR [rdx+r11*1-0x80],zmm0
+ 584:	vpopcntd zmm0,ZMMWORD PTR [rcx+r11*4-0x100]
+ 58c:	vpopcntd zmm1,ZMMWORD PTR [rcx+r11*4-0xc0]
+ 594:	vpopcntd zmm2,ZMMWORD PTR [rcx+r11*4-0x80]
+ 59c:	vpopcntd zmm3,ZMMWORD PTR [rcx+r11*4-0x40]
+ 5a4:	vpaddd zmm0,zmm0,zmm0
+ 5aa:	vpslld zmm1,zmm1,0x7
+ 5b1:	vpslld zmm2,zmm2,0xd
+ 5b8:	vpternlogd zmm2,zmm0,zmm1,0xfe
+ 5bf:	vpslld zmm0,zmm3,0x13
+ 5c6:	vpord  zmm0,zmm0,zmm2
+ 5cc:	vmovdqu64 ZMMWORD PTR [rdx+r11*1-0x40],zmm0
+ 5d4:	vpopcntd zmm0,ZMMWORD PTR [rcx+r11*4]
+ 5db:	vpopcntd zmm1,ZMMWORD PTR [rcx+r11*4+0x40]
+ 5e3:	vpopcntd zmm2,ZMMWORD PTR [rcx+r11*4+0x80]
+ 5eb:	vpaddd zmm0,zmm0,zmm0
+ 5f1:	vpslld zmm1,zmm1,0x7
+ 5f8:	vpslld zmm2,zmm2,0xd
+ 5ff:	vpternlogd zmm2,zmm0,zmm1,0xfe
+ 606:	vpopcntd zmm1,ZMMWORD PTR [rcx+r11*4+0xc0]
+ 60e:	vpslld zmm0,zmm1,0x13
+ 615:	vpord  zmm0,zmm0,zmm2
+ 61b:	vmovdqu64 ZMMWORD PTR [rdx+r11*1],zmm0
+ 622:	add    r11,0x100
+ 629:	cmp    r10,r9
+ 62c:	jne    4e0 <cpzpi+0x40>
+ 632:	test   rax,rax
+ 635:	je     6b7 <cpzpi+0x217>
+ 63b:	mov    r10,r9
+ 63e:	shl    r9,0x8
+ 642:	shl    r10,0x6
+ 646:	shl    eax,0x6
+ 649:	lea    rcx,[r9+rcx*1+0xc0]
+ 651:	add    r10,rdx
+ 654:	xor    r9d,r9d
+ 657:	nop    WORD PTR [rax+rax*1+0x0]
+ 660:	vpopcntd zmm0,ZMMWORD PTR [rcx+r9*4-0xc0]
+ 668:	vpopcntd zmm1,ZMMWORD PTR [rcx+r9*4-0x80]
+ 670:	vpopcntd zmm2,ZMMWORD PTR [rcx+r9*4-0x40]
+ 678:	vpaddd zmm0,zmm0,zmm0
+ 67e:	vpslld zmm1,zmm1,0x7
+ 685:	vpslld zmm2,zmm2,0xd
+ 68c:	vpternlogd zmm2,zmm0,zmm1,0xfe
+ 693:	vpopcntd zmm1,ZMMWORD PTR [rcx+r9*4]
+ 69a:	vpslld zmm0,zmm1,0x13
+ 6a1:	vpord  zmm0,zmm0,zmm2
+ 6a7:	vmovdqu64 ZMMWORD PTR [r10+r9*1],zmm0
+ 6ae:	add    r9,0x40
+ 6b2:	cmp    rax,r9
+ 6b5:	jne    660 <cpzpi+0x1c0>
+ 6b7:	shr    r8,0x2
+ 6bb:	mov    rax,QWORD PTR [rdx+r8*1-0x8]
+ 6c0:	vzeroupper
+ 6c3:	ret
+ 6c4:	data16 data16 cs nop WORD PTR [rax+rax*1+0x0]
+
+00000000000006d0 <cpztr>:
+ 6d0:	push   rsi
+ 6d1:	mov    rax,r9
+ 6d4:	mov    r9,r8
+ 6d7:	shr    r9,0x8
+ 6db:	je     918 <cpztr+0x248>
+ 6e1:	vmovd  xmm3,eax
+ 6e5:	vpshufb xmm3,xmm3,XMMWORD PTR [rip+0x10]        # 6fe <cpztr+0x2e>
+ 6ee:	movzx  r10d,al
+ 6f2:	movzx  esi,ah
+ 6f5:	vmovd  xmm0,r10d
+ 6fa:	mov    r10d,0x810
+ 700:	vmovd  xmm1,esi
+ 704:	bextr  r10d,eax,r10d
+ 709:	mov    eax,r9d
+ 70c:	and    eax,0x3
+ 70f:	vmovd  xmm2,r10d
+ 714:	cmp    r8,0x400
+ 71b:	jae    725 <cpztr+0x55>
+ 71d:	xor    r10d,r10d
+ 720:	jmp    89f <cpztr+0x1cf>
+ 725:	and    r9,0xfffffffffffffffc
+ 729:	mov    r11d,0xc0
+ 72f:	xor    r10d,r10d
+ 732:	data16 data16 data16 data16 cs nop WORD PTR [rax+rax*1+0x0]
+ 740:	vpsrld zmm4,ZMMWORD PTR [rcx+r11*4-0x300],0x1a
+ 749:	vpsrld zmm5,ZMMWORD PTR [rcx+r11*4-0x2c0],0x1a
+ 752:	vpsrld zmm16,ZMMWORD PTR [rcx+r11*4-0x280],0x1a
+ 75b:	vpsrld zmm17,ZMMWORD PTR [rcx+r11*4-0x240],0x1a
+ 764:	add    r10,0x4
+ 768:	vpslld zmm4,zmm4,xmm0
+ 76e:	vpslld zmm5,zmm5,xmm1
+ 774:	vpslld zmm16,zmm16,xmm2
+ 77a:	vpternlogd zmm16,zmm4,zmm5,0xfe
+ 781:	vpslld zmm4,zmm17,xmm3
+ 787:	vpord  zmm4,zmm16,zmm4
+ 78d:	vmovdqu64 ZMMWORD PTR [rdx+r11*1-0xc0],zmm4
+ 795:	vpsrld zmm4,ZMMWORD PTR [rcx+r11*4-0x200],0x1a
+ 79e:	vpsrld zmm5,ZMMWORD PTR [rcx+r11*4-0x1c0],0x1a
+ 7a7:	vpsrld zmm16,ZMMWORD PTR [rcx+r11*4-0x180],0x1a
+ 7b0:	vpslld zmm4,zmm4,xmm0
+ 7b6:	vpslld zmm5,zmm5,xmm1
+ 7bc:	vpslld zmm16,zmm16,xmm2
+ 7c2:	vpternlogd zmm16,zmm4,zmm5,0xfe
+ 7c9:	vpsrld zmm5,ZMMWORD PTR [rcx+r11*4-0x140],0x1a
+ 7d2:	vpslld zmm4,zmm5,xmm3
+ 7d8:	vpord  zmm4,zmm16,zmm4
+ 7de:	vmovdqu64 ZMMWORD PTR [rdx+r11*1-0x80],zmm4
+ 7e6:	vpsrld zmm4,ZMMWORD PTR [rcx+r11*4-0x100],0x1a
+ 7ef:	vpsrld zmm5,ZMMWORD PTR [rcx+r11*4-0xc0],0x1a
+ 7f8:	vpsrld zmm16,ZMMWORD PTR [rcx+r11*4-0x80],0x1a
+ 801:	vpsrld zmm17,ZMMWORD PTR [rcx+r11*4-0x40],0x1a
+ 80a:	vpslld zmm4,zmm4,xmm0
+ 810:	vpslld zmm5,zmm5,xmm1
+ 816:	vpslld zmm16,zmm16,xmm2
+ 81c:	vpternlogd zmm16,zmm4,zmm5,0xfe
+ 823:	vpslld zmm4,zmm17,xmm3
+ 829:	vpord  zmm4,zmm16,zmm4
+ 82f:	vmovdqu64 ZMMWORD PTR [rdx+r11*1-0x40],zmm4
+ 837:	vpsrld zmm4,ZMMWORD PTR [rcx+r11*4],0x1a
+ 83f:	vpsrld zmm5,ZMMWORD PTR [rcx+r11*4+0x40],0x1a
+ 848:	vpsrld zmm16,ZMMWORD PTR [rcx+r11*4+0x80],0x1a
+ 851:	vpslld zmm4,zmm4,xmm0
+ 857:	vpslld zmm5,zmm5,xmm1
+ 85d:	vpslld zmm16,zmm16,xmm2
+ 863:	vpternlogd zmm16,zmm4,zmm5,0xfe
+ 86a:	vpsrld zmm5,ZMMWORD PTR [rcx+r11*4+0xc0],0x1a
+ 873:	vpslld zmm4,zmm5,xmm3
+ 879:	vpord  zmm4,zmm16,zmm4
+ 87f:	vmovdqu64 ZMMWORD PTR [rdx+r11*1],zmm4
+ 886:	add    r11,0x100
+ 88d:	cmp    r9,r10
+ 890:	jne    740 <cpztr+0x70>
+ 896:	test   rax,rax
+ 899:	je     918 <cpztr+0x248>
+ 89f:	mov    r9,r10
+ 8a2:	shl    r10,0x8
+ 8a6:	shl    r9,0x6
+ 8aa:	shl    eax,0x6
+ 8ad:	lea    rcx,[r10+rcx*1+0xc0]
+ 8b5:	add    r9,rdx
+ 8b8:	xor    r10d,r10d
+ 8bb:	nop    DWORD PTR [rax+rax*1+0x0]
+ 8c0:	vpsrld zmm4,ZMMWORD PTR [rcx+r10*4-0xc0],0x1a
+ 8c9:	vpsrld zmm5,ZMMWORD PTR [rcx+r10*4-0x80],0x1a
+ 8d2:	vpsrld zmm16,ZMMWORD PTR [rcx+r10*4-0x40],0x1a
+ 8db:	vpslld zmm4,zmm4,xmm0
+ 8e1:	vpslld zmm5,zmm5,xmm1
+ 8e7:	vpslld zmm16,zmm16,xmm2
+ 8ed:	vpternlogd zmm16,zmm4,zmm5,0xfe
+ 8f4:	vpsrld zmm5,ZMMWORD PTR [rcx+r10*4],0x1a
+ 8fc:	vpslld zmm4,zmm5,xmm3
+ 902:	vpord  zmm4,zmm16,zmm4
+ 908:	vmovdqu64 ZMMWORD PTR [r9+r10*1],zmm4
+ 90f:	add    r10,0x40
+ 913:	cmp    rax,r10
+ 916:	jne    8c0 <cpztr+0x1f0>
+ 918:	shr    r8,0x2
+ 91c:	mov    rax,QWORD PTR [rdx+r8*1-0x8]
+ 921:	pop    rsi
+ 922:	vzeroupper
+ 925:	ret
+ 926:	cs nop WORD PTR [rax+rax*1+0x0]
+
+0000000000000930 <cpztv>:
+ 930:	push   rsi
+ 931:	mov    rax,r9
+ 934:	mov    r9,r8
+ 937:	shr    r9,0x8
+ 93b:	je     b78 <cpztv+0x248>
+ 941:	movzx  r10d,al
+ 945:	movzx  esi,ah
+ 948:	vpbroadcastd zmm0,r10d
+ 94e:	mov    r10d,0x810
+ 954:	vpbroadcastd zmm1,esi
+ 95a:	bextr  r10d,eax,r10d
+ 95f:	shr    eax,0x18
+ 962:	vpbroadcastd zmm3,eax
+ 968:	vpbroadcastd zmm2,r10d
+ 96e:	mov    eax,r9d
+ 971:	and    eax,0x3
+ 974:	cmp    r8,0x400
+ 97b:	jae    985 <cpztv+0x55>
+ 97d:	xor    r10d,r10d
+ 980:	jmp    aff <cpztv+0x1cf>
+ 985:	and    r9,0xfffffffffffffffc
+ 989:	mov    r11d,0xc0
+ 98f:	xor    r10d,r10d
+ 992:	data16 data16 data16 data16 cs nop WORD PTR [rax+rax*1+0x0]
+ 9a0:	vpsrld zmm4,ZMMWORD PTR [rcx+r11*4-0x300],0x1a
+ 9a9:	vpsrld zmm5,ZMMWORD PTR [rcx+r11*4-0x2c0],0x1a
+ 9b2:	vpsrld zmm16,ZMMWORD PTR [rcx+r11*4-0x280],0x1a
+ 9bb:	vpsrld zmm17,ZMMWORD PTR [rcx+r11*4-0x240],0x1a
+ 9c4:	add    r10,0x4
+ 9c8:	vpsllvd zmm4,zmm4,zmm0
+ 9ce:	vpsllvd zmm5,zmm5,zmm1
+ 9d4:	vpsllvd zmm16,zmm16,zmm2
+ 9da:	vpternlogd zmm16,zmm4,zmm5,0xfe
+ 9e1:	vpsllvd zmm4,zmm17,zmm3
+ 9e7:	vpord  zmm4,zmm16,zmm4
+ 9ed:	vmovdqu64 ZMMWORD PTR [rdx+r11*1-0xc0],zmm4
+ 9f5:	vpsrld zmm4,ZMMWORD PTR [rcx+r11*4-0x200],0x1a
+ 9fe:	vpsrld zmm5,ZMMWORD PTR [rcx+r11*4-0x1c0],0x1a
+ a07:	vpsrld zmm16,ZMMWORD PTR [rcx+r11*4-0x180],0x1a
+ a10:	vpsllvd zmm4,zmm4,zmm0
+ a16:	vpsllvd zmm5,zmm5,zmm1
+ a1c:	vpsllvd zmm16,zmm16,zmm2
+ a22:	vpternlogd zmm16,zmm4,zmm5,0xfe
+ a29:	vpsrld zmm5,ZMMWORD PTR [rcx+r11*4-0x140],0x1a
+ a32:	vpsllvd zmm4,zmm5,zmm3
+ a38:	vpord  zmm4,zmm16,zmm4
+ a3e:	vmovdqu64 ZMMWORD PTR [rdx+r11*1-0x80],zmm4
+ a46:	vpsrld zmm4,ZMMWORD PTR [rcx+r11*4-0x100],0x1a
+ a4f:	vpsrld zmm5,ZMMWORD PTR [rcx+r11*4-0xc0],0x1a
+ a58:	vpsrld zmm16,ZMMWORD PTR [rcx+r11*4-0x80],0x1a
+ a61:	vpsrld zmm17,ZMMWORD PTR [rcx+r11*4-0x40],0x1a
+ a6a:	vpsllvd zmm4,zmm4,zmm0
+ a70:	vpsllvd zmm5,zmm5,zmm1
+ a76:	vpsllvd zmm16,zmm16,zmm2
+ a7c:	vpternlogd zmm16,zmm4,zmm5,0xfe
+ a83:	vpsllvd zmm4,zmm17,zmm3
+ a89:	vpord  zmm4,zmm16,zmm4
+ a8f:	vmovdqu64 ZMMWORD PTR [rdx+r11*1-0x40],zmm4
+ a97:	vpsrld zmm4,ZMMWORD PTR [rcx+r11*4],0x1a
+ a9f:	vpsrld zmm5,ZMMWORD PTR [rcx+r11*4+0x40],0x1a
+ aa8:	vpsrld zmm16,ZMMWORD PTR [rcx+r11*4+0x80],0x1a
+ ab1:	vpsllvd zmm4,zmm4,zmm0
+ ab7:	vpsllvd zmm5,zmm5,zmm1
+ abd:	vpsllvd zmm16,zmm16,zmm2
+ ac3:	vpternlogd zmm16,zmm4,zmm5,0xfe
+ aca:	vpsrld zmm5,ZMMWORD PTR [rcx+r11*4+0xc0],0x1a
+ ad3:	vpsllvd zmm4,zmm5,zmm3
+ ad9:	vpord  zmm4,zmm16,zmm4
+ adf:	vmovdqu64 ZMMWORD PTR [rdx+r11*1],zmm4
+ ae6:	add    r11,0x100
+ aed:	cmp    r9,r10
+ af0:	jne    9a0 <cpztv+0x70>
+ af6:	test   rax,rax
+ af9:	je     b78 <cpztv+0x248>
+ aff:	mov    r9,r10
+ b02:	shl    r10,0x8
+ b06:	shl    r9,0x6
+ b0a:	shl    eax,0x6
+ b0d:	lea    rcx,[r10+rcx*1+0xc0]
+ b15:	add    r9,rdx
+ b18:	xor    r10d,r10d
+ b1b:	nop    DWORD PTR [rax+rax*1+0x0]
+ b20:	vpsrld zmm4,ZMMWORD PTR [rcx+r10*4-0xc0],0x1a
+ b29:	vpsrld zmm5,ZMMWORD PTR [rcx+r10*4-0x80],0x1a
+ b32:	vpsrld zmm16,ZMMWORD PTR [rcx+r10*4-0x40],0x1a
+ b3b:	vpsllvd zmm4,zmm4,zmm0
+ b41:	vpsllvd zmm5,zmm5,zmm1
+ b47:	vpsllvd zmm16,zmm16,zmm2
+ b4d:	vpternlogd zmm16,zmm4,zmm5,0xfe
+ b54:	vpsrld zmm5,ZMMWORD PTR [rcx+r10*4],0x1a
+ b5c:	vpsllvd zmm4,zmm5,zmm3
+ b62:	vpord  zmm4,zmm16,zmm4
+ b68:	vmovdqu64 ZMMWORD PTR [r9+r10*1],zmm4
+ b6f:	add    r10,0x40
+ b73:	cmp    rax,r10
+ b76:	jne    b20 <cpztv+0x1f0>
+ b78:	shr    r8,0x2
+ b7c:	mov    rax,QWORD PTR [rdx+r8*1-0x8]
+ b81:	pop    rsi
+ b82:	vzeroupper
+ b85:	ret
+ b86:	cs nop WORD PTR [rax+rax*1+0x0]
+
+0000000000000b90 <cpzti>:
+ b90:	mov    r10,r8
+ b93:	shr    r10,0x8
+ b97:	je     dd3 <cpzti+0x243>
+ b9d:	mov    eax,r10d
+ ba0:	and    eax,0x3
+ ba3:	cmp    r8,0x400
+ baa:	jae    bb4 <cpzti+0x24>
+ bac:	xor    r9d,r9d
+ baf:	jmp    d3b <cpzti+0x1ab>
+ bb4:	vpbroadcastd zmm0,DWORD PTR [rip+0x20]        # bde <cpzti+0x4e>
+ bbe:	vpbroadcastd zmm1,DWORD PTR [rip+0x24]        # bec <cpzti+0x5c>
+ bc8:	vpbroadcastd zmm2,DWORD PTR [rip+0x28]        # bfa <cpzti+0x6a>
+ bd2:	vpbroadcastd zmm3,DWORD PTR [rip+0x2c]        # c08 <cpzti+0x78>
+ bdc:	and    r10,0xfffffffffffffffc
+ be0:	mov    r11d,0xc0
+ be6:	xor    r9d,r9d
+ be9:	nop    DWORD PTR [rax+0x0]
+ bf0:	vpsrld zmm4,ZMMWORD PTR [rcx+r11*4-0x300],0x19
+ bf9:	vpsrld zmm5,ZMMWORD PTR [rcx+r11*4-0x2c0],0x13
+ c02:	vpsrld zmm16,ZMMWORD PTR [rcx+r11*4-0x280],0xd
+ c0b:	vpsrld zmm17,ZMMWORD PTR [rcx+r11*4-0x240],0x7
+ c14:	add    r9,0x4
+ c18:	vpandd zmm4,zmm4,zmm0
+ c1e:	vpandd zmm5,zmm5,zmm1
+ c24:	vpandd zmm16,zmm16,zmm2
+ c2a:	vpternlogd zmm16,zmm4,zmm5,0xfe
+ c31:	vpternlogd zmm17,zmm16,zmm3,0xec
+ c38:	vmovdqu64 ZMMWORD PTR [rdx+r11*1-0xc0],zmm17
+ c40:	vpsrld zmm4,ZMMWORD PTR [rcx+r11*4-0x200],0x19
+ c49:	vpsrld zmm5,ZMMWORD PTR [rcx+r11*4-0x1c0],0x13
+ c52:	vpsrld zmm16,ZMMWORD PTR [rcx+r11*4-0x180],0xd
+ c5b:	vpandd zmm4,zmm4,zmm0
+ c61:	vpandd zmm5,zmm5,zmm1
+ c67:	vpandd zmm16,zmm16,zmm2
+ c6d:	vpternlogd zmm16,zmm4,zmm5,0xfe
+ c74:	vpsrld zmm5,ZMMWORD PTR [rcx+r11*4-0x140],0x7
+ c7d:	vpternlogd zmm5,zmm16,zmm3,0xec
+ c84:	vmovdqu64 ZMMWORD PTR [rdx+r11*1-0x80],zmm5
+ c8c:	vpsrld zmm4,ZMMWORD PTR [rcx+r11*4-0x100],0x19
+ c95:	vpsrld zmm5,ZMMWORD PTR [rcx+r11*4-0xc0],0x13
+ c9e:	vpsrld zmm16,ZMMWORD PTR [rcx+r11*4-0x80],0xd
+ ca7:	vpsrld zmm17,ZMMWORD PTR [rcx+r11*4-0x40],0x7
+ cb0:	vpandd zmm4,zmm4,zmm0
+ cb6:	vpandd zmm5,zmm5,zmm1
+ cbc:	vpandd zmm16,zmm16,zmm2
+ cc2:	vpternlogd zmm16,zmm4,zmm5,0xfe
+ cc9:	vpternlogd zmm17,zmm16,zmm3,0xec
+ cd0:	vmovdqu64 ZMMWORD PTR [rdx+r11*1-0x40],zmm17
+ cd8:	vpsrld zmm4,ZMMWORD PTR [rcx+r11*4],0x19
+ ce0:	vpsrld zmm5,ZMMWORD PTR [rcx+r11*4+0x40],0x13
+ ce9:	vpsrld zmm16,ZMMWORD PTR [rcx+r11*4+0x80],0xd
+ cf2:	vpandd zmm4,zmm4,zmm0
+ cf8:	vpandd zmm5,zmm5,zmm1
+ cfe:	vpandd zmm16,zmm16,zmm2
+ d04:	vpternlogd zmm16,zmm4,zmm5,0xfe
+ d0b:	vpsrld zmm5,ZMMWORD PTR [rcx+r11*4+0xc0],0x7
+ d14:	vpternlogd zmm5,zmm16,zmm3,0xec
+ d1b:	vmovdqu64 ZMMWORD PTR [rdx+r11*1],zmm5
+ d22:	add    r11,0x100
+ d29:	cmp    r10,r9
+ d2c:	jne    bf0 <cpzti+0x60>
+ d32:	test   rax,rax
+ d35:	je     dd3 <cpzti+0x243>
+ d3b:	vpbroadcastd zmm0,DWORD PTR [rip+0x20]        # d65 <cpzti+0x1d5>
+ d45:	vpbroadcastd zmm1,DWORD PTR [rip+0x24]        # d73 <cpzti+0x1e3>
+ d4f:	vpbroadcastd zmm2,DWORD PTR [rip+0x28]        # d81 <cpzti+0x1f1>
+ d59:	vpbroadcastd zmm3,DWORD PTR [rip+0x2c]        # d8f <cpzti+0x1ff>
+ d63:	mov    r10,r9
+ d66:	shl    r9,0x8
+ d6a:	shl    r10,0x6
+ d6e:	shl    eax,0x6
+ d71:	lea    rcx,[r9+rcx*1+0xc0]
+ d79:	add    r10,rdx
+ d7c:	xor    r9d,r9d
+ d7f:	nop
+ d80:	vpsrld zmm4,ZMMWORD PTR [rcx+r9*4-0xc0],0x19
+ d89:	vpsrld zmm5,ZMMWORD PTR [rcx+r9*4-0x80],0x13
+ d92:	vpsrld zmm16,ZMMWORD PTR [rcx+r9*4-0x40],0xd
+ d9b:	vpandd zmm4,zmm4,zmm0
+ da1:	vpandd zmm5,zmm5,zmm1
+ da7:	vpandd zmm16,zmm16,zmm2
+ dad:	vpternlogd zmm16,zmm4,zmm5,0xfe
+ db4:	vpsrld zmm5,ZMMWORD PTR [rcx+r9*4],0x7
+ dbc:	vpternlogd zmm5,zmm16,zmm3,0xec
+ dc3:	vmovdqu64 ZMMWORD PTR [r10+r9*1],zmm5
+ dca:	add    r9,0x40
+ dce:	cmp    rax,r9
+ dd1:	jne    d80 <cpzti+0x1f0>
+ dd3:	shr    r8,0x2
+ dd7:	mov    rax,QWORD PTR [rdx+r8*1-0x8]
+ ddc:	vzeroupper
+ ddf:	ret
+
+0000000000000de0 <orig20>:
+ de0:	push   rsi
+ de1:	push   rdi
+ de2:	test   r8,r8
+ de5:	je     df9 <orig20+0x19>
+ de7:	cmp    r8,0x201
+ dee:	jae    dfe <orig20+0x1e>
+ df0:	xor    edx,edx
+ df2:	xor    eax,eax
+ df4:	jmp    fb0 <orig20+0x1d0>
+ df9:	xor    eax,eax
+ dfb:	pop    rdi
+ dfc:	pop    rsi
+ dfd:	ret
+ dfe:	lea    r9,[r8-0x1]
+ e02:	shr    r9,0x6
+ e06:	lea    rdx,[r9+0x1]
+ e0a:	cmp    r8,0x801
+ e11:	jae    e20 <orig20+0x40>
+ e13:	xor    r10d,r10d
+ e16:	xor    r11d,r11d
+ e19:	xor    eax,eax
+ e1b:	jmp    f1f <orig20+0x13f>
+ e20:	vpbroadcastq zmm2,QWORD PTR [rip+0x80]        # eaa <orig20+0xca>
+ e2a:	vmovdqa64 zmm1,ZMMWORD PTR [rip+0x40]        # e74 <orig20+0x94>
+ e34:	mov    eax,edx
+ e36:	and    eax,0x1f
+ e39:	mov    esi,0x20
+ e3e:	mov    r10,rdx
+ e41:	vpxor  xmm0,xmm0,xmm0
+ e45:	vpxor  xmm3,xmm3,xmm3
+ e49:	vpxor  xmm5,xmm5,xmm5
+ e4d:	vpxor  xmm4,xmm4,xmm4
+ e51:	cmovne rsi,rax
+ e55:	mov    rax,rdx
+ e58:	sub    r10,rsi
+ e5b:	mov    r11,r10
+ e5e:	shl    r11,0x6
+ e62:	data16 data16 data16 data16 cs nop WORD PTR [rax+rax*1+0x0]
+ e70:	kxnorw k1,k0,k0
+ e74:	vpxord xmm16,xmm16,xmm16
+ e7a:	add    rax,0xffffffffffffffe0
+ e7e:	vpgatherqq zmm16{k1},QWORD PTR [rcx+zmm1*1]
+ e85:	kxnorw k1,k0,k0
+ e89:	vpxorq zmm3,zmm16,zmm3
+ e8f:	vpxord xmm16,xmm16,xmm16
+ e95:	vpgatherqq zmm16{k1},QWORD PTR [rcx+zmm1*1+0x200]
+ e9d:	kxnorw k1,k0,k0
+ ea1:	vpxorq zmm5,zmm16,zmm5
+ ea7:	vpxord xmm16,xmm16,xmm16
+ ead:	vpgatherqq zmm16{k1},QWORD PTR [rcx+zmm1*1+0x400]
+ eb8:	kxnorw k1,k0,k0
+ ebc:	vpxorq zmm4,zmm16,zmm4
+ ec2:	vpxord xmm16,xmm16,xmm16
+ ec8:	vpgatherqq zmm16{k1},QWORD PTR [rcx+zmm1*1+0x600]
+ ed3:	vpaddq zmm1,zmm1,zmm2
+ ed9:	vpxorq zmm0,zmm16,zmm0
+ edf:	cmp    rsi,rax
+ ee2:	jne    e70 <orig20+0x90>
+ ee4:	vpxorq zmm1,zmm5,zmm3
+ eea:	vpternlogq zmm0,zmm4,zmm1,0x96
+ ef1:	vextracti64x4 ymm1,zmm0,0x1
+ ef8:	vpxorq zmm0,zmm0,zmm1
+ efe:	vextracti128 xmm1,ymm0,0x1
+ f04:	vpxor  xmm0,xmm0,xmm1
+ f08:	vpshufd xmm1,xmm0,0xee
+ f0d:	vpxor  xmm0,xmm0,xmm1
+ f11:	vmovq  rax,xmm0
+ f16:	cmp    esi,0x9
+ f19:	jb     fc3 <orig20+0x1e3>
+ f1f:	vpbroadcastq zmm2,QWORD PTR [rip+0x88]        # fb1 <orig20+0x1d1>
+ f29:	vpbroadcastq zmm1,r11
+ f2f:	mov    esi,edx
+ f31:	and    esi,0x7
+ f34:	mov    edi,0x8
+ f39:	not    r9
+ f3c:	vmovq  xmm0,rax
+ f41:	cmovne rdi,rsi
+ f45:	add    r9,r10
+ f48:	vpaddq zmm1,zmm1,ZMMWORD PTR [rip+0x40]        # f92 <orig20+0x1b2>
+ f52:	sub    rdx,rdi
+ f55:	add    r9,rdi
+ f58:	shl    rdx,0x6
+ f5c:	nop    DWORD PTR [rax+0x0]
+ f60:	kxnorw k1,k0,k0
+ f64:	vpxor  xmm3,xmm3,xmm3
+ f68:	add    r9,0x8
+ f6c:	vpgatherqq zmm3{k1},QWORD PTR [rcx+zmm1*1]
+ f73:	vpaddq zmm1,zmm1,zmm2
+ f79:	vpxorq zmm0,zmm3,zmm0
+ f7f:	jne    f60 <orig20+0x180>
+ f81:	vextracti64x4 ymm1,zmm0,0x1
+ f88:	vpxorq zmm0,zmm0,zmm1
+ f8e:	vextracti128 xmm1,ymm0,0x1
+ f94:	vpxor  xmm0,xmm0,xmm1
+ f98:	vpshufd xmm1,xmm0,0xee
+ f9d:	vpxor  xmm0,xmm0,xmm1
+ fa1:	vmovq  rax,xmm0
+ fa6:	cs nop WORD PTR [rax+rax*1+0x0]
+ fb0:	xor    rax,QWORD PTR [rcx+rdx*1]
+ fb4:	add    rdx,0x40
+ fb8:	cmp    rdx,r8
+ fbb:	jb     fb0 <orig20+0x1d0>
+ fbd:	pop    rdi
+ fbe:	pop    rsi
+ fbf:	vzeroupper
+ fc2:	ret
+ fc3:	shl    r10,0x6
+ fc7:	mov    rdx,r10
+ fca:	jmp    fb0 <orig20+0x1d0>
