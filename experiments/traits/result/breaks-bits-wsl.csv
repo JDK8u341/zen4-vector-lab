@@ -1,0 +1,11 @@
+A,B,bytes,offset,old,new,bits
+dep1ecopy00,dep1ecopy10,142,87,0xef,0xe7,1
+dep1ezero00,dep1ezero10,142,87,0xef,0xe7,1
+dep1eset00,dep1eset10,142,87,0xe8,0xe0,1
+dep1eadd00,dep1eadd10,142,87,0xef,0xe7,1
+dep1etrue00,dep1etrue10,142,87,0xef,0xe7,1
+dep1ecopy01,dep1ecopy11,142,87,0xef,0xe7,1
+dep1ezero01,dep1ezero11,142,87,0xef,0xe7,1
+dep1eset01,dep1eset11,142,87,0xe8,0xe0,1
+dep1eadd01,dep1eadd11,142,87,0xef,0xe7,1
+dep1etrue01,dep1etrue11,142,87,0xef,0xe7,1

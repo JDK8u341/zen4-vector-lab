@@ -1,4 +1,4 @@
-"""Download and verify a selected v1.0.0 experiment. Python 3.10+, stdlib only."""
+"""Download and verify a selected experiment. Python 3.10+, stdlib only."""
 import argparse
 import hashlib
 from pathlib import Path
@@ -11,8 +11,10 @@ import urllib.error
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-BASE = "https://github.com/JDK8u341/zen4-vector-lab/releases/download/v1.0.0/"
+BASE = "https://github.com/JDK8u341/zen4-vector-lab/releases/download/"
+VERSIONS = {"traits": "v1.1.0"}
 PACKS = {
+    "traits": ("Zen4-Traits-Lab.zip",),
     "guide": ("Zen4-Guide-Lab.zip",),
     "pmc": ("Zen4-PMC-Lab.zip",),
     "pmc-full": ("Zen4-PMC-Lab.zip", "Zen4-PMC-Raw.zip"),
@@ -91,7 +93,8 @@ def main():
                 if not snapshot:
                     print("Downloading", name, flush=True)
                     try:
-                        download(BASE + name, archive)
+                        version = VERSIONS.get(args.lab, "v1.0.0")
+                        download(BASE + version + "/" + name, archive)
                     except (urllib.error.URLError, TimeoutError, ConnectionError, http.client.HTTPException):
                         print("Release download unavailable. Trying the verified GitHub snapshot.")
                         snapshot = True

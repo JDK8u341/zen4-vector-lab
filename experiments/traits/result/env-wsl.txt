@@ -1,0 +1,14 @@
+brand=AMD Ryzen 7 8745H with Radeon 780M Graphics
+family=0x19 model=0x75 stepping=2
+hypervisor=1
+BMI2=1 AVX2=1 AVX512F=1 BW=1 VL=1 VBMI=1 VBMI2=1 VNNI=1 BITALG=1 VPOPCNTDQ=1
+L1D line=64 ways=8 sets=64 partitions=1 bytes=32768
+L1I line=64 ways=8 sets=64 partitions=1 bytes=32768
+L2U line=64 ways=8 sets=2048 partitions=1 bytes=1048576
+L3U line=64 ways=16 sets=16384 partitions=1 bytes=16777216
+
+OS: Linux 6.6.87.2-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Thu Jun  5 18:30:46 UTC 2025
+Python: 3.10.12
+gcc (Ubuntu 11.4.0-1ubuntu1~22.04.5) 11.4.0
+Ubuntu clang version 14.0.0-1ubuntu1.1
+GNU objdump (GNU Binutils for Ubuntu) 2.38

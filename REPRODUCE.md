@@ -22,10 +22,11 @@ git clone --depth 1 --single-branch --no-tags https://github.com/JDK8u341/zen4-v
 cd zen4-vector-lab
 ```
 
-全量数据打包在 [GitHub Release](https://github.com/JDK8u341/zen4-vector-lab/releases/tag/v1.0.0)。直接克隆仓库、下载 GitHub 自动生成的 Source code，均可获得文档、源码和部分结果表。大型输入另选一行下载即可。
+进阶实验见 [v1.1.0](https://github.com/JDK8u341/zen4-vector-lab/releases/tag/v1.1.0)。前 21 页和独立报告对应的原始数据见 [v1.0.0](https://github.com/JDK8u341/zen4-vector-lab/releases/tag/v1.0.0)。直接克隆仓库、下载 GitHub 自动生成的 Source code，均可获得文档、源码和部分结果表。大型输入另选一行下载即可。
 
 | 代号 | 实验包 | 主要内容 |
 | --- | --- | --- |
+| `traits` | [Zen4-Traits-Lab.zip](https://github.com/JDK8u341/zen4-vector-lab/releases/download/v1.1.0/Zen4-Traits-Lab.zip) | 第 22–37 页的计时、uProf 数值、汇编摘录、头文件与复算程序 |
 | `guide` | [Zen4-Guide-Lab.zip](https://github.com/JDK8u341/zen4-vector-lab/releases/download/v1.0.0/Zen4-Guide-Lab.zip) | 主指南原始计时、汇编、计划、复算程序与上一轮实验包 |
 | `pmc` | [Zen4-PMC-Lab.zip](https://github.com/JDK8u341/zen4-vector-lab/releases/download/v1.0.0/Zen4-PMC-Lab.zip) | uProf 数值导出、进度记录、配置、配对表、统计与报告生成 |
 | `pmc-full` | 上一行加 [Zen4-PMC-Raw.zip](https://github.com/JDK8u341/zen4-vector-lab/releases/download/v1.0.0/Zen4-PMC-Raw.zip) | 额外 132 份压缩的逐次读数，重做端点与探测统计需要这一组 |
@@ -50,6 +51,7 @@ python tools/fetch.py guide --from-dir downloads --out my-guide
 
 | 实验 | 在线浏览数据 | 下载快照 |
 | --- | --- | --- |
+| 进阶实验 | [data-traits-v1](https://github.com/JDK8u341/zen4-vector-lab/tree/data-traits-v1/data) | [ZIP](https://github.com/JDK8u341/zen4-vector-lab/archive/refs/tags/data-traits-v1.zip) |
 | 主指南 | [data-guide-v1](https://github.com/JDK8u341/zen4-vector-lab/tree/data-guide-v1/data) | [ZIP](https://github.com/JDK8u341/zen4-vector-lab/archive/refs/tags/data-guide-v1.zip) |
 | uProf 实验 | [data-pmc-v1](https://github.com/JDK8u341/zen4-vector-lab/tree/data-pmc-v1/data) | [ZIP](https://github.com/JDK8u341/zen4-vector-lab/archive/refs/tags/data-pmc-v1.zip) |
 | uProf 逐次数据 | [data-raw-v1](https://github.com/JDK8u341/zen4-vector-lab/tree/data-raw-v1/data) | [ZIP](https://github.com/JDK8u341/zen4-vector-lab/archive/refs/tags/data-raw-v1.zip) |
@@ -59,7 +61,20 @@ python tools/fetch.py guide --from-dir downloads --out my-guide
 | 密集演化案例 | [data-life-v1](https://github.com/JDK8u341/zen4-vector-lab/tree/data-life-v1/data) | [ZIP](https://github.com/JDK8u341/zen4-vector-lab/archive/refs/tags/data-life-v1.zip) |
 | 搜索案例 | [data-gol-v1](https://github.com/JDK8u341/zen4-vector-lab/tree/data-gol-v1/data) | [ZIP](https://github.com/JDK8u341/zen4-vector-lab/archive/refs/tags/data-gol-v1.zip) |
 
-## 主指南
+## 进阶实测，第 22–37 页
+
+在仓库根目录执行第一行即可从现有表格核对两个关键实验。接下来三行用完整实验包校验文件并重算 177 张结果表，输出目录必须是新目录。
+
+```sh
+python experiments/traits/quick.py
+python tools/fetch.py traits
+python datasets/traits/recompute.py --check-only
+python datasets/traits/recompute.py rebuilt
+```
+
+[实验索引](experiments/traits)列出了各页对应的程序、输入分布、计数器筛选规则和重新测量的步骤。脚本按自身所在目录解析输出路径。
+
+## 主指南，第 1–21 页
 
 ```sh
 python tools/fetch.py guide

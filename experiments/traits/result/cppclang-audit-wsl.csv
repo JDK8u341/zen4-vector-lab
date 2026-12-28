@@ -1,0 +1,7 @@
+name,tool,platform,version,shared,broadcast,imm,shifts,srld,pop
+cpzpr,clang,wsl,Ubuntu clang version 14.0.0-1ubuntu1.1,36,0,0,36,0,36
+cpzpv,clang,wsl,Ubuntu clang version 14.0.0-1ubuntu1.1,0,36,0,36,0,36
+cpzpi,clang,wsl,Ubuntu clang version 14.0.0-1ubuntu1.1,0,0,27,27,0,36
+cpztr,clang,wsl,Ubuntu clang version 14.0.0-1ubuntu1.1,36,0,0,36,36,0
+cpztv,clang,wsl,Ubuntu clang version 14.0.0-1ubuntu1.1,0,36,0,36,36,0
+cpzti,clang,wsl,Ubuntu clang version 14.0.0-1ubuntu1.1,0,0,0,0,36,0

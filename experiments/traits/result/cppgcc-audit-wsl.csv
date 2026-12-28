@@ -1,0 +1,7 @@
+name,tool,platform,version,shared,broadcast,imm,shifts,srld,pop
+cpzpr,gcc,wsl,g++ (Ubuntu 11.4.0-1ubuntu1~22.04.5) 11.4.0,4,0,0,4,0,4
+cpzpv,gcc,wsl,g++ (Ubuntu 11.4.0-1ubuntu1~22.04.5) 11.4.0,0,4,0,4,0,4
+cpzpi,gcc,wsl,g++ (Ubuntu 11.4.0-1ubuntu1~22.04.5) 11.4.0,0,0,4,4,0,4
+cpztr,gcc,wsl,g++ (Ubuntu 11.4.0-1ubuntu1~22.04.5) 11.4.0,4,0,0,4,4,0
+cpztv,gcc,wsl,g++ (Ubuntu 11.4.0-1ubuntu1~22.04.5) 11.4.0,0,4,0,4,4,0
+cpzti,gcc,wsl,g++ (Ubuntu 11.4.0-1ubuntu1~22.04.5) 11.4.0,0,0,4,4,4,0

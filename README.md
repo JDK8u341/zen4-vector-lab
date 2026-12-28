@@ -4,18 +4,26 @@
 
 这里用 AMD Ryzen 7 8745H 的单线程实测，介绍 SIMD 如何让一条指令同时处理多个数，以及怎样判断程序在等待计算还是等待数据。读指南、看图和复算已有数据都不需要 Zen 4 处理器。
 
-**[从零开始读 SIMD](GUIDE.md)**　·　[翻阅完整指南 PDF](reports/Zen4-Guide.pdf)　·　[复现实验](REPRODUCE.md)　·　[下载报告、源码和数据](https://github.com/JDK8u341/zen4-vector-lab/releases/tag/v1.0.0)
+**[从零开始读 SIMD](GUIDE.md)**　·　[翻阅完整指南 PDF](reports/Zen4-Guide.pdf)　·　[复现实验](REPRODUCE.md)　·　[下载报告、源码和数据](https://github.com/JDK8u341/zen4-vector-lab/releases/tag/v1.1.0)
 
 ![逐字节计数时，向量变宽的收益随工作集变化。8 KiB 接近持平，4 MiB 有时更快，64 MiB 更慢。](assets/width.svg)
 
 图中两版都使用 AVX-512 字节计数指令。每个点来自同一编译器、同一容量的 108 组配对。开头提到的 69% 来自另一个对照，比较的是 AVX2 查表和 256 位 AVX-512。[怎样读这张图](GUIDE.md#同一份数据做两次比较) · [查看计时记录](experiments/initial/outputs/samples.csv)
+
+## 同一份筛选代码，为什么有人测到十几倍，有人只测到三成？
+
+在这台 8745H 上，Windows 单线程从 256 KiB 的无符号 32 位整数中随机保留一半。用寄存器压紧后再精确写回，相对直接压缩写入内存，GCC 测到 16.22×。换成预留尾段的 AVX2 作基准，优势缩到 **1.31×**。把输入增至 64 MiB，仅剩 **1.05×**。比较完整程序时，先让两边都用上合理的写回方法。
+
+[进阶实测，第 22–37 页](GUIDE.md#进阶实测) · [C++ 头文件](include) · [原始记录与复算](experiments/traits) · [下载实验包](https://github.com/JDK8u341/zen4-vector-lab/releases/download/v1.1.0/Zen4-Traits-Lab.zip)
+
+运行 `python experiments/traits/quick.py` 即可核对两款编译器的结果。交互版可切换输入分布、编译器、输出地址和指令组合。
 
 ## 选一条阅读路线
 
 | 你想了解什么 | 从这里开始 |
 | --- | --- |
 | 我刚接触 SIMD，想知道这些数字代表什么 | [入门图解与三个小实验](GUIDE.md) |
-| 我在写 C++，想试试求和、计数和读写优化 | [21 页完整指南](reports/Zen4-Guide.pdf) · [交互版下载](https://github.com/JDK8u341/zen4-vector-lab/releases/download/v1.0.0/Zen4-Guide.html) · [示例代码](examples) |
+| 我在写 C++，想试试求和、计数和读写优化 | [37 页完整指南](reports/Zen4-Guide.pdf) · [交互版下载](https://github.com/JDK8u341/zen4-vector-lab/releases/download/v1.1.0/Zen4-Guide.html) · [示例代码](examples) |
 | 为什么多读一个字节、只改一位机器码，速度就变了 | [25 页 AMD uProf 研究报告](reports/Zen4-PMC.pdf) · [交互版下载](https://github.com/JDK8u341/zen4-vector-lab/releases/download/v1.0.0/Zen4-PMC.html) · [如何读计数器](GUIDE.md#用硬件计数器查原因) |
 | 为什么两个数组挪开 64 字节，性能会大变 | [地址偏移扫描](reports/offset-results.md) · [加载与写回调查](reports/Zen4-investigation.md) |
 | 怎么把这些方法用到完整程序 | [生命游戏案例](REPORT.md) · [密集棋盘交互版](https://github.com/JDK8u341/zen4-vector-lab/releases/download/v1.0.0/Zen4-Life.html) |

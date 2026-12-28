@@ -1,0 +1,5 @@
+name,tool,platform,version,memory,reg,bzhi,pext
+cfzdm,gcc,wsl,g++ (Ubuntu 11.4.0-1ubuntu1~22.04.5) 11.4.0,1,0,0,0
+cfzde,gcc,wsl,g++ (Ubuntu 11.4.0-1ubuntu1~22.04.5) 11.4.0,0,1,0,1
+cfzdz,gcc,wsl,g++ (Ubuntu 11.4.0-1ubuntu1~22.04.5) 11.4.0,0,1,1,0
+cfzdt,gcc,wsl,g++ (Ubuntu 11.4.0-1ubuntu1~22.04.5) 11.4.0,0,1,0,1

@@ -131,30 +131,35 @@ td.emph{font-weight:700;color:#164e7b}
 @media(max-width:1110px){#data,#detail{scroll-margin-top:68px}}
 @media(max-width:640px){#filters{grid-template-columns:1fr 1fr}#filters label:nth-child(2){grid-column:1/-1;grid-row:1}#detail{padding:10px}#data{margin-top:10px}#detail .gauge{width:54px}}
 }
+</style><style>
+.newer pre code{white-space:pre-wrap;overflow-wrap:anywhere;padding:0;color:inherit;background:none}.newer pre{white-space:pre-wrap}.newer .inner{font-size:14.6px;line-height:1.72}.newer p{margin:.75em 0;font-size:inherit;line-height:inherit}.newer p.deck{font-size:16px}.newer li{margin:.35em 0}.newer h3{margin-top:20px}.newer strong{color:#007567}
+.newer .ql{max-width:86%;overflow-wrap:anywhere}.newer code{font-size:.93em;overflow-wrap:anywhere}.newer pre code{color:inherit;padding:0;background:inherit}.ntchart{padding:12px 16px;background:#f0f5f5;margin:14px 0;font-size:13px}.ntchart>div{display:grid;grid-template-columns:1.1fr 2fr .65fr;align-items:center;gap:10px;margin:5px 0}.ntchart i{height:9px;background:#dae4e7}.ntchart em{display:block;height:100%}.ntchart strong{text-align:right}
+@media print{*{print-color-adjust:exact;-webkit-print-color-adjust:exact}.newer h2{font-size:27px}.newer .inner{font-size:14.35px;line-height:1.73}}
+@media screen and (max-width:830px){.newer .inner{min-width:0}.newer .ql{max-width:78%}.newer .ntchart>div{grid-template-columns:1.3fr 1fr 1fr}#traits,.sheet{scroll-margin-top:58px}}
 </style></head>
-<body><nav id="toc" aria-label="章节"><div class="brand">Zen 4　优化指南</div><a href="#p1"><span>01</span>速查与阅读路线</a><a href="#p2"><span>02</span>三种宽度</a><a href="#p3"><span>03</span>累加链和寄存器吞吐</a><a href="#p4"><span>04</span>AVX2 求字节和</a><a href="#p5"><span>05</span>浮点精度和自动向量化</a><a href="#p6"><span>06</span>加载次序和 Clang 修复</a><a href="#p7"><span>07</span>原始 11.7% 与复测</a><a href="#p8"><span>08</span>工作集与真实归约</a><a href="#p9"><span>09</span>+511 和 +512 的边界</a><a href="#p10"><span>10</span>机器码只差一个比特</a><a href="#p11"><span>11</span>寻址方式的迁移验证</a><a href="#p12"><span>12</span>连续段长度与吞吐</a><a href="#p13"><span>13</span>预取与未通过的预测</a><a href="#p14"><span>14</span>整体偏移和对齐</a><a href="#p15"><span>15</span>双输入 SAD 与寄存器复用</a><a href="#p16"><span>16</span>双缓冲区与 4 KiB 假依赖</a><a href="#p17"><span>17</span>写回策略与多行交错</a><a href="#p18"><span>18</span>位打包生命游戏</a><a href="#p19"><span>19</span>C++ 接口与边界</a><a href="#p20"><span>20</span>复现步骤与验收</a><a href="#p21"><span>21</span>统计与适用范围</a><div class="actions"><a id="open-data" href="#data">查看实验数据 ↗</a><button type="button" id="print">打印或保存正文</button></div></nav>
-<div id="mobile"><select aria-label="选择章节" id="choose"><option value="p1">01　速查与阅读路线</option><option value="p2">02　三种宽度</option><option value="p3">03　累加链和寄存器吞吐</option><option value="p4">04　AVX2 求字节和</option><option value="p5">05　浮点精度和自动向量化</option><option value="p6">06　加载次序和 Clang 修复</option><option value="p7">07　原始 11.7% 与复测</option><option value="p8">08　工作集与真实归约</option><option value="p9">09　+511 和 +512 的边界</option><option value="p10">10　机器码只差一个比特</option><option value="p11">11　寻址方式的迁移验证</option><option value="p12">12　连续段长度与吞吐</option><option value="p13">13　预取与未通过的预测</option><option value="p14">14　整体偏移和对齐</option><option value="p15">15　双输入 SAD 与寄存器复用</option><option value="p16">16　双缓冲区与 4 KiB 假依赖</option><option value="p17">17　写回策略与多行交错</option><option value="p18">18　位打包生命游戏</option><option value="p19">19　C++ 接口与边界</option><option value="p20">20　复现步骤与验收</option><option value="p21">21　统计与适用范围</option></select><a href="#data">数据表</a></div>
+<body><nav id="toc" aria-label="章节"><div class="brand">Zen 4　优化指南</div><a href="#traits">新实验 · 交互图表 ↗</a><a href="#p22">跳到进阶实测 ↓</a><a href="#p1"><span>01</span>速查与阅读路线</a><a href="#p2"><span>02</span>三种宽度</a><a href="#p3"><span>03</span>累加链和寄存器吞吐</a><a href="#p4"><span>04</span>AVX2 求字节和</a><a href="#p5"><span>05</span>浮点精度和自动向量化</a><a href="#p6"><span>06</span>加载次序和 Clang 修复</a><a href="#p7"><span>07</span>原始 11.7% 与复测</a><a href="#p8"><span>08</span>工作集与真实归约</a><a href="#p9"><span>09</span>+511 和 +512 的边界</a><a href="#p10"><span>10</span>机器码只差一个比特</a><a href="#p11"><span>11</span>寻址方式的迁移验证</a><a href="#p12"><span>12</span>连续段长度与吞吐</a><a href="#p13"><span>13</span>预取与未通过的预测</a><a href="#p14"><span>14</span>整体偏移和对齐</a><a href="#p15"><span>15</span>双输入 SAD 与寄存器复用</a><a href="#p16"><span>16</span>双缓冲区与 4 KiB 假依赖</a><a href="#p17"><span>17</span>写回策略与多行交错</a><a href="#p18"><span>18</span>位打包生命游戏</a><a href="#p19"><span>19</span>C++ 接口与边界</a><a href="#p20"><span>20</span>复现步骤与验收</a><a href="#p21"><span>21</span>统计与适用范围</a><a href="#p22"><span>22</span>筛选算法的基线</a><a href="#p23"><span>23</span>精确压紧与写回</a><a href="#p24"><span>24</span>压缩写的操作数</a><a href="#p25"><span>25</span>命中率与排列</a><a href="#p26"><span>26</span>AVX2 预留尾段</a><a href="#p27"><span>27</span>两种掩码读写</a><a href="#p28"><span>28</span>输出地址的周期</a><a href="#p29"><span>29</span>寄存器中的一比特</a><a href="#p30"><span>30</span>依赖与吞吐</a><a href="#p31"><span>31</span>指令组合</a><a href="#p32"><span>32</span>四列打包</a><a href="#p33"><span>33</span>容量与组冲突</a><a href="#p34"><span>34</span>八行距离复测</a><a href="#p35"><span>35</span>预取的反转</a><a href="#p36"><span>36</span>求和中的基线</a><a href="#p37"><span>37</span>计时与核验</a><div class="actions"><a id="open-data" href="#data">查看实验数据 ↗</a><button type="button" id="print">打印或保存正文</button></div></nav>
+<div id="mobile"><select aria-label="选择章节" id="choose"><option value="p1">01　速查与阅读路线</option><option value="p2">02　三种宽度</option><option value="p3">03　累加链和寄存器吞吐</option><option value="p4">04　AVX2 求字节和</option><option value="p5">05　浮点精度和自动向量化</option><option value="p6">06　加载次序和 Clang 修复</option><option value="p7">07　原始 11.7% 与复测</option><option value="p8">08　工作集与真实归约</option><option value="p9">09　+511 和 +512 的边界</option><option value="p10">10　机器码只差一个比特</option><option value="p11">11　寻址方式的迁移验证</option><option value="p12">12　连续段长度与吞吐</option><option value="p13">13　预取与未通过的预测</option><option value="p14">14　整体偏移和对齐</option><option value="p15">15　双输入 SAD 与寄存器复用</option><option value="p16">16　双缓冲区与 4 KiB 假依赖</option><option value="p17">17　写回策略与多行交错</option><option value="p18">18　位打包生命游戏</option><option value="p19">19　C++ 接口与边界</option><option value="p20">20　复现步骤与验收</option><option value="p21">21　统计与适用范围</option><option value="p22">22　筛选算法的基线</option><option value="p23">23　精确压紧与写回</option><option value="p24">24　压缩写的操作数</option><option value="p25">25　命中率与排列</option><option value="p26">26　AVX2 预留尾段</option><option value="p27">27　两种掩码读写</option><option value="p28">28　输出地址的周期</option><option value="p29">29　寄存器中的一比特</option><option value="p30">30　依赖与吞吐</option><option value="p31">31　指令组合</option><option value="p32">32　四列打包</option><option value="p33">33　容量与组冲突</option><option value="p34">34　八行距离复测</option><option value="p35">35　预取的反转</option><option value="p36">36　求和中的基线</option><option value="p37">37　计时与核验</option><option value="traits">进阶交互图表</option></select><a href="#data">数据表</a></div>
 <main><section id="p1" class="sheet cover" aria-labelledby="hd1">
       <header><b><i></i>ZEN 4　向量计算优化指南</b><span>RYZEN 7 8745H　／　单线程实测</span></header>
       <div class="inner"><div class="kicker">工程实测  /  01</div>
       <h1 id="hd1">Zen 4 向量计算优化指南</h1><div class="deck">先选能少做工作的指令，再调独立累加链和访存顺序，最后拿同一份任务比较 YMM 与 ZMM。以下结果来自一台 Ryzen 7 8745H，全部为单线程测量。</div>
       <div class="box night"><b>从那条多出来的字节加载说起</b><div>每读 64 B，额外读一次行首字节。最初在 64 MiB 顺读里快了 11.7%。重新配对复测后，多读一字节和直接拆成两次 32 B 加载都能提速。两种快写法直接对决，差距很小。</div></div><div class="kpi"><div><strong>+7.4%</strong><span>ZMM 加行首字节 / 原 ZMM</span></div><div><strong>+7.9%</strong><span>两次 YMM / 原 ZMM</span></div><div><strong>1.013×</strong><span>加字节的 ZMM / 两次 YMM</span></div></div><div class="caption">独立复测的三组直接对照，每组 12 次进程启动、192 个配对区组。各组分别取中位数。</div><h3>按你手上的循环查</h3><div class="twrap compact"><table><thead><tr><th class="lf">任务</th><th class="lf">优先尝试</th><th class="lf">接着核对</th></tr></thead><tbody><tr><td class="lf"><a href="#p2" class="jump">逐字节置位计数</a></td><td class="lf">先用 AVX-512VL 的 YMM 版</td><td class="lf">看 VPOPCNTB 和查表代价</td></tr><tr><td class="lf"><a href="#p3" class="jump">双精度平方和</a></td><td class="lf">对照 8 条 YMM 与 4 条 ZMM 累加链</td><td class="lf">输入小，检查循环依赖</td></tr><tr><td class="lf"><a href="#p4" class="jump">无符号字节求和</a></td><td class="lf">试 AVX2 的 VPSADBW 配零向量</td><td class="lf">确认编译器是否仍在逐级扩宽</td></tr><tr><td class="lf"><a href="#p6" class="jump">大数组突然掉速</a></td><td class="lf">展开汇编，按顺序记下加载偏移</td><td class="lf">检查是否提前跳过十几行</td></tr><tr><td class="lf"><a href="#p7" class="jump">多读 1 B 变快</a></td><td class="lf">先跑无额外读取的双 YMM 对照</td><td class="lf">再查偏移、容量和访问次序</td></tr><tr><td class="lf"><a href="#p16" class="jump">两块小数组读写</a></td><td class="lf">用真实地址分布测前进、后退与拆读</td><td class="lf">只在独立缓冲区改变方向</td></tr><tr><td class="lf"><a href="#p17" class="jump">长输出不马上用</a></td><td class="lf">测试整行非临时写入和普通写入</td><td class="lf">计入读回与必要的写入屏障</td></tr><tr><td class="lf"><a href="#p18" class="jump">位打包邻域计算</a></td><td class="lf">先复用中间位平面，再比较位宽</td><td class="lf">用完整迭代验收</td></tr></tbody></table></div><h3>两条阅读路线</h3><p>想写得更快，先看 <a href="#p3" class="jump">累加链</a>、<a href="#p4" class="jump">求和</a> 和 <a href="#p6" class="jump">Clang 代码生成</a>，再取 <a href="#p19" class="jump">C++ 示例</a>。追查那个字节，从 <a href="#p7" class="jump">第 7 页</a> 连读到第 15 页。第 10 页给出机器码只差一个比特的对照。</p><div class="box blue"><b>先认清倍率的分母</b><div>全文的倍率表示同一工作量下 B 的吞吐除以 A 的吞吐。1.40× 表示吞吐提高 40%，用时约缩短 29%。特定慢样本的恢复幅度不能当成一般程序的收益。</div></div></div>
-      <footer><div class="ql"><span>第 20 页可复跑实验。第 21 页说明统计口径与资料来源。</span><button class="evidence" type="button" data-find="confirm">confirm</button></div>
-      <div class="number">01 <small>/ 21</small></div></footer>
+      <footer><div class="ql"><span><a href="#p22">新增第 22–37 页</a>　筛选、寄存器、移位与预取　·　<a href="#traits" class="no-print">交互图表</a></span><button class="evidence" type="button" data-find="confirm">confirm</button></div>
+      <div class="number">01 <small>/ 37</small></div></footer>
       </section><section id="p2" class="sheet " aria-labelledby="hd2">
       <header><b><i></i>ZEN 4　向量计算优化指南</b><span>RYZEN 7 8745H　／　单线程实测</span></header>
       <div class="inner"><div class="kicker">基础  /  02</div>
       <h2 id="hd2">把指令集、寄存器和执行宽度分开</h2><div class="deck">Zen 4 支持完整的 512 位寄存器操作。256 位执行数据通路决定了它如何消化这些工作。看到 ZMM 指令，仍然要问瓶颈在哪。</div>
       <div class="graph"><svg class="fig" viewBox="0 0 680 143" role="img" aria-label="YMM 以两条指令加载 64 B，ZMM 用一条指令覆盖两个 256 位部分" xmlns="http://www.w3.org/2000/svg"><title>YMM 以两条指令加载 64 B，ZMM 用一条指令覆盖两个 256 位部分</title><text x="0" y="20" font-weight="450" font-size="12" fill="#526679" text-anchor="start">每条指令的可见宽度</text><text x="254" y="20" font-weight="450" font-size="12" fill="#526679" text-anchor="start">同样处理 64 B 的两种方式</text><text x="0" y="55" font-weight="650" font-size="14.5" fill="#152c40" text-anchor="start">YMM  ·  256 位</text><rect x="254" y="34" width="196" height="32" rx="3" fill="#456791"/><text x="352" y="55" font-weight="600" font-size="13.4" fill="white" text-anchor="middle">加载 1  ·  32 B</text><rect x="456" y="34" width="196" height="32" rx="3" fill="#456791"/><text x="554" y="55" font-weight="600" font-size="13.4" fill="white" text-anchor="middle">加载 2  ·  32 B</text><text x="0" y="99" font-weight="650" font-size="14.5" fill="#152c40" text-anchor="start">ZMM  ·  512 位</text><rect x="254" y="78" width="196" height="32" rx="3" fill="#007567"/><text x="352" y="99" font-weight="600" font-size="13.4" fill="white" text-anchor="middle">低 256 位</text><rect x="456" y="78" width="196" height="32" rx="3" fill="#007567"/><text x="554" y="99" font-weight="600" font-size="13.4" fill="white" text-anchor="middle">高 256 位</text><line x1="254" y1="118" x2="652" y2="118" stroke="#007567" stroke-width="2" stroke-dasharray="none"/><text x="453" y="135" font-weight="600" font-size="12.2" fill="#007567" text-anchor="middle">一条 512 位指令，两个 256 位部分</text></svg></div><div class="caption">示意只表示数据分组，不代表精确的发射时序。一个 YMM 寄存器为 32 B，一个 ZMM 为 64 B。</div><h3>哪些是已公开的架构事实</h3><p>AMD 说明，浮点单元能保存 512 位寄存器和接收 512 位宏操作，调度器通过 256 位数据通路分两个连续周期发射。相比写成更多窄指令，宽指令可能节省前端与循环开销。不能由此推导每条指令的吞吐或延迟都恰好相差两倍。见 <a href="https://www.numberworld.org/blogs/2024_8_7_zen5_avx512_teardown/57647_zen4_sog.pdf#page=34">AMD 57647 §2.11</a>。</p><p>512 位加载占用 256 位加载流水线两个周期，跨越 32 B 对齐约束时为三个周期。相比 256 位及更小的加载，结果可用时间还多一个周期。512 位写入拆为两次 256 位写入。见 <a href="https://www.numberworld.org/blogs/2024_8_7_zen5_avx512_teardown/57647_zen4_sog.pdf#page=18">AMD 57647 §2.6.2.2</a>。</p><h3>先把专用指令的收益算出来</h3><div class="twrap "><table><thead><tr><th class="lf">页对齐逐字节 popcount</th><th class="nr">GCC 的 ZMM / YMM</th><th class="nr">Clang 的 ZMM / YMM</th></tr></thead><tbody><tr><td class="lf">8 KiB</td><td class="nr">1.002×</td><td class="nr">0.996×</td></tr><tr><td class="lf">256 KiB</td><td class="nr">0.974×</td><td class="nr">0.998×</td></tr><tr><td class="lf">4 MiB</td><td class="nr">1.036×</td><td class="nr">1.089×</td></tr><tr><td class="lf">64 MiB</td><td class="nr down">0.838×</td><td class="nr down">0.903×</td></tr></tbody></table></div><div class="caption">早期基线，每格 108 个同轮对照。AVX2 用半字节查表。YMM 和 ZMM 都用 VPOPCNTB，并把每个字节的结果写回。4 MiB 两组的中间 50% 均跨过 1。</div><div class="box "><b>这道题，先保留 BITALG</b><div>在 8 KiB 上，YMM 版相对 AVX2 查表在 GCC 下达到 1.68×，Clang 下达到 1.69×。已经用了专用指令，再换 ZMM 的配对中位数仅变化约 0.5%。</div></div><p>若只比较普通 256 位纯加载，本次 8 KiB 对齐实验中 EVEX / VEX 为 0.999×。AVX-512VL 让不少专用操作可以在 YMM 上使用，编码本身不保证加速。</p></div>
       <footer><div class="ql"><span>旧基线见 previous/results.md。硬件信息见 evidence/cacheinfo.txt。</span><button class="evidence" type="button" data-find="alignment">alignment</button></div>
-      <div class="number">02 <small>/ 21</small></div></footer>
+      <div class="number">02 <small>/ 37</small></div></footer>
       </section><section id="p3" class="sheet shrink" aria-labelledby="hd3">
       <header><b><i></i>ZEN 4　向量计算优化指南</b><span>RYZEN 7 8745H　／　单线程实测</span></header>
       <div class="inner"><div class="kicker">计算  /  03</div>
       <h2 id="hd3">先数独立的累加链</h2><div class="deck">每次运算都等上一次的结果时，宽向量能让同一次等待覆盖更多元素。并行链足够多时，执行资源和循环开销开始主导。两种场景要分开测。</div>
       <h3>纯寄存器吞吐比　ZMM / YMM</h3><div class="twrap compact"><table><thead><tr><th class="lf">32 条向量指令 / 轮</th><th class="nr">1 条链</th><th class="nr">2 条链</th><th class="nr">4 条链</th><th class="nr">8 条链</th><th class="nr">16 条链</th></tr></thead><tbody><tr><td class="lf">VFMADD231PS</td><td class="nr up">2.00</td><td class="nr up">2.01</td><td class="nr up">2.00</td><td class="nr">1.07</td><td class="nr">1.00</td></tr><tr><td class="lf">VADDPS</td><td class="nr up">2.00</td><td class="nr up">2.01</td><td class="nr up">1.50</td><td class="nr">1.00</td><td class="nr">1.00</td></tr><tr><td class="lf">VPDPBUSD</td><td class="nr up">2.01</td><td class="nr up">2.01</td><td class="nr up">2.00</td><td class="nr">1.07</td><td class="nr">1.00</td></tr><tr><td class="lf">VPADDD</td><td class="nr up">2.00</td><td class="nr">1.00</td><td class="nr down">0.74</td><td class="nr down">0.89</td><td class="nr">0.97</td></tr><tr><td class="lf">VPMULLD</td><td class="nr up">2.01</td><td class="nr up">2.00</td><td class="nr up">1.50</td><td class="nr">1.00</td><td class="nr">1.00</td></tr><tr><td class="lf">VPTERNLOGD</td><td class="nr up">2.00</td><td class="nr">0.99</td><td class="nr down">0.85</td><td class="nr down">0.87</td><td class="nr down">0.85</td></tr><tr><td class="lf">VPANDD</td><td class="nr up">2.00</td><td class="nr">1.00</td><td class="nr down">0.74</td><td class="nr down">0.89</td><td class="nr">0.97</td></tr><tr><td class="lf">VPOPCNTB</td><td class="nr up">2.01</td><td class="nr up">2.00</td><td class="nr">1.00</td><td class="nr">1.00</td><td class="nr">1.00</td></tr><tr><td class="lf">VPOPCNTQ</td><td class="nr up">2.01</td><td class="nr up">2.00</td><td class="nr">1.00</td><td class="nr">1.00</td><td class="nr">1.00</td></tr><tr><td class="lf">VPERMB</td><td class="nr up">1.60</td><td class="nr up">1.60</td><td class="nr up">1.60</td><td class="nr">1.00</td><td class="nr">1.00</td></tr><tr><td class="lf">VPSHUFB</td><td class="nr up">2.01</td><td class="nr up">2.00</td><td class="nr">1.00</td><td class="nr">1.00</td><td class="nr">1.00</td></tr><tr><td class="lf">VPSLLQ</td><td class="nr up">2.00</td><td class="nr">1.00</td><td class="nr">1.00</td><td class="nr">1.00</td><td class="nr">1.00</td></tr></tbody></table></div><div class="caption">每格 84 个区组。青色 ≥ 1.15，橙色 ≤ 0.90。两版处理相同逻辑字节数，ZMM 的循环次数减半。只在初始化时读入常量。结果包含分支和循环控制成本，不能当作每条指令的周期表。</div><h3>真数组验证　双精度平方和</h3><div class="twrap compact"><table><thead><tr><th class="lf">输入</th><th class="nr">YMM 4 链 / 1 链</th><th class="nr">YMM 8 链 / 4 链</th><th class="nr">Z4 / Y4</th><th class="nr">Z4 / Y8</th></tr></thead><tbody><tr><td class="lf">8 KiB</td><td class="nr">3.550×</td><td class="nr">1.481×</td><td class="nr">1.493×</td><td class="nr">1.007×</td></tr><tr><td class="lf">256 KiB</td><td class="nr">3.949×</td><td class="nr">1.000×</td><td class="nr">1.002×</td><td class="nr">1.001×</td></tr><tr><td class="lf">4 MiB</td><td class="nr">3.291×</td><td class="nr">0.996×</td><td class="nr">1.003×</td><td class="nr">1.008×</td></tr><tr><td class="lf">64 MiB</td><td class="nr">1.222×</td><td class="nr">0.990×</td><td class="nr">1.008×</td><td class="nr">0.962×</td></tr></tbody></table></div><div class="caption">固定每轮 8 条缓存行。Z4 表示 4 个独立的 ZMM 累加器，Y8 表示 8 个 YMM。此处使用双精度 FMA，和上表单精度的纯寄存器测试分开计。</div><div class="box "><b>一个会改变结论的对照</b><div>8 KiB 下同用 4 条链，ZMM 领先 49.3%。给 YMM 也提供 32 个并行 double 累加位置，差距收至约 0.7%。先给两版都找足够的链数，再选宽度。注意寄存器溢出到栈的代价。</div></div></div>
       <footer><div class="ql"><span>每条链轮流更新自己的寄存器。ZMM 与 YMM 两版都使用高编号向量寄存器。</span><button class="evidence" type="button" data-find="registers">registers</button><button class="evidence" type="button" data-find="accfp">accfp</button><button class="evidence" type="button" data-find="accint">accint</button></div>
-      <div class="number">03 <small>/ 21</small></div></footer>
+      <div class="number">03 <small>/ 37</small></div></footer>
       </section><section id="p4" class="sheet shrink" aria-labelledby="hd4">
       <header><b><i></i>ZEN 4　向量计算优化指南</b><span>RYZEN 7 8745H　／　单线程实测</span></header>
       <div class="inner"><div class="kicker">计算  /  04</div>
@@ -171,7 +176,7 @@ while (n &gt;= 128) {
     n -= 128;
 }</pre><div class="caption">节选自 detail::sum256，省略目标属性、展开提示、最后的横向归约与标量尾部。每组最大为 8 × 255 = 2040。用 64 位加法累积，避免反复用 16 位加法溢出。详见 <a href="https://clang.llvm.org/doxygen/avx2intrin_8h.html">Clang 的 _mm256_sad_epu8 说明</a>。</div><h3>直接对照普通的 C++ 字节求和</h3><div class="twrap compact"><table><thead><tr><th class="lf">编译器</th><th class="lf">输入</th><th class="nr">自动 GB/s</th><th class="nr">YMM GB/s</th><th class="nr">YMM / 自动</th><th class="nr">ZMM / YMM</th></tr></thead><tbody><tr><td class="lf">GCC</td><td class="lf">8 KiB</td><td class="nr">14.9</td><td class="nr">246.9</td><td class="nr up">16.52×</td><td class="nr">0.888×</td></tr><tr><td class="lf">GCC</td><td class="lf">4 MiB</td><td class="nr">14.9</td><td class="nr">131.4</td><td class="nr up">8.79×</td><td class="nr">0.982×</td></tr><tr><td class="lf">GCC</td><td class="lf">64 MiB</td><td class="nr">14.8</td><td class="nr">38.2</td><td class="nr up">2.61×</td><td class="nr">0.942×</td></tr><tr><td class="lf">Clang</td><td class="lf">8 KiB</td><td class="nr">31.6</td><td class="nr">249.5</td><td class="nr up">7.88×</td><td class="nr">0.949×</td></tr><tr><td class="lf">Clang</td><td class="lf">4 MiB</td><td class="nr">31.4</td><td class="nr">133.9</td><td class="nr up">4.27×</td><td class="nr">0.990×</td></tr><tr><td class="lf">Clang</td><td class="lf">64 MiB</td><td class="nr">30.6</td><td class="nr">45.5</td><td class="nr up">1.50×</td><td class="nr">0.942×</td></tr></tbody></table></div><div class="caption">每格 60 个配对区组。自动版本为 uint64_t s 初值 0，循环 s += x[i]，使用 -O3 -march=znver4。手写版调用随包的 sum_bytes。右侧最后一列为另一组直接配对。</div><p>反汇编里，GCC 依次把字节扩为字、双字、四字，Clang 使用 VPMOVZXBQ。两者都没有自动换成 SAD。数组变大以后，读取成本上升，算法收益随之收窄。</p><div class="box "><b>适用边界</b><div>仅求总和时才可以提前合并。需要每字节结果、输入有符号、需要饱和累加时，这段等式或输出布局就不满足需求。</div></div></div>
       <footer><div class="ql"><span>完整函数见 src/zen4_kernels.hpp。两套目标文件反汇编见 evidence。</span><button class="evidence" type="button" data-find="bytesg">bytesg</button><button class="evidence" type="button" data-find="bytesc">bytesc</button><button class="evidence" type="button" data-find="autoint">autoint</button></div>
-      <div class="number">04 <small>/ 21</small></div></footer>
+      <div class="number">04 <small>/ 37</small></div></footer>
       </section><section id="p5" class="sheet shrink" aria-labelledby="hd5">
       <header><b><i></i>ZEN 4　向量计算优化指南</b><span>RYZEN 7 8745H　／　单线程实测</span></header>
       <div class="inner"><div class="kicker">编译器  /  05</div>
@@ -179,7 +184,7 @@ while (n &gt;= 128) {
       <pre aria-label="">double s = 0;
 for (size_t i = 0; i &lt; n; ++i) s += x[i] * x[i];</pre><h3>普通双精度平方和　只改变目标文件的选项</h3><div class="twrap "><table><thead><tr><th class="lf">工具链</th><th class="lf">数据</th><th class="nr">默认 512/256</th><th class="nr">fast-math 512/256</th><th class="nr">fast-math / 默认</th></tr></thead><tbody><tr><td class="lf">GCC</td><td class="lf">8 KiB</td><td class="nr">0.981×</td><td class="nr">1.904×</td><td class="nr">8.71×</td></tr><tr><td class="lf">GCC</td><td class="lf">64 MiB</td><td class="nr">0.980×</td><td class="nr">1.027×</td><td class="nr">2.94×</td></tr><tr><td class="lf">Clang</td><td class="lf">8 KiB</td><td class="nr">1.003×</td><td class="nr">1.584×</td><td class="nr">26.78×</td></tr><tr><td class="lf">Clang</td><td class="lf">64 MiB</td><td class="nr">1.001×</td><td class="nr">0.995×</td><td class="nr">3.56×</td></tr></tbody></table></div><div class="caption">每格 48 个区组。均用 -O3 -march=znver4。中间两列用 -mprefer-vector-width=512 与 256 做配对。最右列不指定位宽，只对该函数的目标文件增加 -ffast-math。计时数据是平方和可精确表示的小整数。</div><p>本次默认设置下，GCC 发出打包乘法和标量加法，Clang 的核心是标量 FMA。允许重排后，两者都能生成并行归约。指定宽度偏好没有消除原有的归约约束。</p><h3>用 4,097 个数看清舍入差异</h3><p>让首项为 2²⁷，后面是 4,096 个 1。平方和的精确值为 2⁵⁴ + 4,096。到 2⁵⁴ 这一量级，向上的下一个 double 相距 4，单次加 1 会被舍去。</p><div class="twrap compact"><table><thead><tr><th class="lf">方法</th><th class="nr">大数在前的误差</th><th class="nr">大数在后的误差</th></tr></thead><tbody><tr><td class="lf">GCC / Clang 默认浮点设置</td><td class="nr">−4,096</td><td class="nr">0</td></tr><tr><td class="lf">GCC fast-math，默认位宽</td><td class="nr">−512</td><td class="nr">0</td></tr><tr><td class="lf">Clang fast-math，默认位宽</td><td class="nr">−128</td><td class="nr">0</td></tr><tr><td class="lf">示例头文件的 Y8 / Z4</td><td class="nr">−128</td><td class="nr">0</td></tr></tbody></table></div><div class="caption">误差为计算结果减精确值。本例中并行求和反而更接近精确值，其他输入没有同样保证。原始数值见 evidence/rounding.csv。</div><div class="box warm"><b>写进接口约定</b><div>如果要求逐位重现，先固定求和树、FMA 策略和舍入环境。允许误差时，按真实数据验证绝对和相对误差，也要检查特殊值。仅为得到 ZMM 就全局启用 fast-math，会同时改变其他浮点语义。</div></div></div>
       <footer><div class="ql"><span><a href="https://gcc.gnu.org/onlinedocs/gcc/Optimize-Options.html">GCC 数学选项</a>　<a href="https://gcc.gnu.org/onlinedocs/gcc/x86-Options.html">GCC 位宽</a>　<a href="https://clang.llvm.org/docs/UsersManual.html">Clang 浮点选项</a>　<a href="https://clang.llvm.org/docs/ClangCommandLineReference.html">Clang 位宽</a></span><button class="evidence" type="button" data-find="autofp">autofp</button></div>
-      <div class="number">05 <small>/ 21</small></div></footer>
+      <div class="number">05 <small>/ 37</small></div></footer>
       </section><section id="p6" class="sheet shrink" aria-labelledby="hd6">
       <header><b><i></i>ZEN 4　向量计算优化指南</b><span>RYZEN 7 8745H　／　单线程实测</span></header>
       <div class="inner"><div class="kicker">编译器  /  06</div>
@@ -195,7 +200,7 @@ while (n &gt;= 32) {   // s 是 4 个初始化为零的 __m512d
     p += 32; n -= 32;
 }</pre><div class="box "><b>保留四条累加链，只限制外层展开</b><div>修改后主体回到 0、64、128、192 B。独立复验中，修复后 ZMM 相对 YMM 为 0.982×。提速主要来自修复这份代码的访问次序。完整代码对内层另有展开提示。</div></div></div>
       <footer><div class="ql"><span><a href="https://clang.llvm.org/docs/LanguageExtensions.html#loop-unrolling">Clang 循环展开说明</a>　反汇编见 evidence/clang-evidence.asm。</span><button class="evidence" type="button" data-find="replay">replay</button><button class="evidence" type="button" data-find="orderonly">orderonly</button><button class="evidence" type="button" data-find="fixfp_clang">fixfp_clang</button><button class="evidence" type="button" data-find="steadyfp">steadyfp</button></div>
-      <div class="number">06 <small>/ 21</small></div></footer>
+      <div class="number">06 <small>/ 37</small></div></footer>
       </section><section id="p7" class="sheet shrink" aria-labelledby="hd7">
       <header><b><i></i>ZEN 4　向量计算优化指南</b><span>RYZEN 7 8745H　／　单线程实测</span></header>
       <div class="inner"><div class="kicker">多读一个字节  /  07</div>
@@ -204,21 +209,21 @@ while (n &gt;= 32) {   // s 是 4 个初始化为零的 __m512d
 movzx     r11d, byte ptr [rcx + rax + i]     ; B 才有这一条
 vmovdqa64 zmm0,          [rcx + rax + i]     ; A 和 B 都执行</pre><h3>原记录　64 MiB，逐轮配对</h3><p>重新读取 4 个进程的 112 轮记录。每轮用普通 ZMM 耗时除以加字节后的耗时，得到倍率。中位数 <b>1.1170×</b>，中间 50% 为 1.023–1.214×，89 轮更快。四次启动分别快 5.0%、8.4%、17.4%、19.8%。</p><div class="caption">64 MiB 对应 1,048,576 条缓存行，每遍额外执行同样多条字节加载。应用有效输入仍为 64 MiB，无法从中推出多读了 1 MiB 的 DRAM。两列单独的中位速率为 36.02 和 41.48 GB/s。</div><h3>独立复测　每次计时前先跑一遍对应方法</h3><div class="twrap compact"><table><thead><tr><th class="lf">B 相对原 ZMM</th><th class="nr">倍率</th><th class="nr">中间 50%</th><th class="nr">赢的区组</th><th class="nr">赢的进程</th></tr></thead><tbody><tr><td class="lf">行首先读 1 B</td><td class="nr up">1.074×</td><td class="nr">1.012–1.154</td><td class="nr">154/192</td><td class="nr">12/12</td></tr><tr><td class="lf">先读整行，后读 1 B</td><td class="nr up">1.078×</td><td class="nr">1.008–1.160</td><td class="nr">150/192</td><td class="nr">12/12</td></tr><tr><td class="lf">重复读固定四行的行首</td><td class="nr">1.029×</td><td class="nr">0.974–1.113</td><td class="nr">125/192</td><td class="nr">12/12</td></tr><tr><td class="lf">用 NOP 替代额外读取</td><td class="nr">0.996×</td><td class="nr">0.949–1.065</td><td class="nr">94/192</td><td class="nr">6/12</td></tr><tr><td class="lf">两次 32 B 加载</td><td class="nr up">1.079×</td><td class="nr">1.007–1.146</td><td class="nr">147/192</td><td class="nr">12/12</td></tr><tr><td class="lf">同一 ZMM 对自己</td><td class="nr">0.987×</td><td class="nr">0.939–1.048</td><td class="nr">92/192</td><td class="nr">3/12</td></tr></tbody></table></div><div class="caption">每次进程启动 16 个 ABBA 或 BAAB 区组。固定热区只反复访问最前面四行。加字节组按进程整体重采样的中间 95% 为 1.067–1.093×。第 21 页解释其适用范围。</div><div class="box "><b>实际代码先用两条 YMM 作对照</b><div>拿加字节的 ZMM 与普通 YMM 直接配对，中位数 1.013×，按进程重采样区间 0.990–1.031×。本机没有足够证据说额外的字节操作稳定胜过 YMM。</div></div><p>后置加载同样有效，重复读固定热地址也有部分收益。因此，仅靠“第一字节先把当前行带进缓存”解释不了全部观察。</p><h3>额外操作必须是 1 B 吗</h3><p>同一轮宽度扫描中，重复读 1、2、4、8、16、32、64 B 的中位收益分别为 9.2%、7.7%、7.3%、7.1%、8.1%、6.9%、6.0%。收益没有随附加宽度单调上升。固定热区是辅助对照，两类读取的寻址也不同。</p></div>
       <footer><div class="ql"><span>旧记录重算见 results/original.csv。新记录用预热后的 confirm。</span><button class="evidence" type="button" data-find="check">check</button><button class="evidence" type="button" data-find="border">border</button><button class="evidence" type="button" data-find="confirm">confirm</button><button class="evidence" type="button" data-find="width">width</button></div>
-      <div class="number">07 <small>/ 21</small></div></footer>
+      <div class="number">07 <small>/ 37</small></div></footer>
       </section><section id="p8" class="sheet shrink" aria-labelledby="hd8">
       <header><b><i></i>ZEN 4　向量计算优化指南</b><span>RYZEN 7 8745H　／　单线程实测</span></header>
       <div class="inner"><div class="kicker">多读一个字节  /  08</div>
       <h2 id="hd8">同一行的收益和跨行的损失可以分开</h2><div class="deck">把输入从 8 KiB 扫到 96 MiB。多读本行字节在小工作集会亏，在大流上才有机会赚。另一种损失在刚超过本机 L2 容量时就出现了。</div>
       <div class="graph"><svg class="fig" viewBox="0 0 680 223" role="img" aria-label="额外加载和偏移跨行随工作集变化。横轴采用以 2 为底的对数。" xmlns="http://www.w3.org/2000/svg"><title>额外加载和偏移跨行随工作集变化。横轴采用以 2 为底的对数。</title><line x1="49" y1="194.0" x2="643" y2="194.0" stroke="#d5dfe3" stroke-width="1" stroke-dasharray="none"/><text x="40" y="198.0" font-weight="450" font-size="11.2" fill="#526679" text-anchor="end">0.60×</text><line x1="49" y1="168.16666666666669" x2="643" y2="168.16666666666669" stroke="#d5dfe3" stroke-width="1" stroke-dasharray="none"/><text x="40" y="172.16666666666669" font-weight="450" font-size="11.2" fill="#526679" text-anchor="end">0.70×</text><line x1="49" y1="142.33333333333331" x2="643" y2="142.33333333333331" stroke="#d5dfe3" stroke-width="1" stroke-dasharray="none"/><text x="40" y="146.33333333333331" font-weight="450" font-size="11.2" fill="#526679" text-anchor="end">0.80×</text><line x1="49" y1="116.49999999999999" x2="643" y2="116.49999999999999" stroke="#d5dfe3" stroke-width="1" stroke-dasharray="none"/><text x="40" y="120.49999999999999" font-weight="450" font-size="11.2" fill="#526679" text-anchor="end">0.90×</text><line x1="49" y1="90.66666666666666" x2="643" y2="90.66666666666666" stroke="#526679" stroke-width="1" stroke-dasharray="5 3"/><text x="40" y="94.66666666666666" font-weight="450" font-size="11.2" fill="#526679" text-anchor="end">1.00×</text><line x1="49" y1="64.83333333333329" x2="643" y2="64.83333333333329" stroke="#d5dfe3" stroke-width="1" stroke-dasharray="none"/><text x="40" y="68.83333333333329" font-weight="450" font-size="11.2" fill="#526679" text-anchor="end">1.10×</text><line x1="49" y1="39.0" x2="643" y2="39.0" stroke="#d5dfe3" stroke-width="1" stroke-dasharray="none"/><text x="40" y="43.0" font-weight="450" font-size="11.2" fill="#526679" text-anchor="end">1.20×</text><line x1="49.0" y1="194" x2="49.0" y2="198" stroke="#526679" stroke-width="1" stroke-dasharray="none"/><text x="49.0" y="215" font-weight="500" font-size="11.7" fill="#526679" text-anchor="middle">8 KiB</text><line x1="136.44963410365946" y1="194" x2="136.44963410365946" y2="198" stroke="#526679" stroke-width="1" stroke-dasharray="none"/><text x="136.44963410365946" y="215" font-weight="500" font-size="11.7" fill="#526679" text-anchor="middle">32 K</text><line x1="267.62408525914867" y1="194" x2="267.62408525914867" y2="198" stroke="#526679" stroke-width="1" stroke-dasharray="none"/><text x="267.62408525914867" y="215" font-weight="500" font-size="11.7" fill="#526679" text-anchor="middle">256 K</text><line x1="355.07371936280816" y1="194" x2="355.07371936280816" y2="198" stroke="#526679" stroke-width="1" stroke-dasharray="none"/><text x="355.07371936280816" y="215" font-weight="500" font-size="11.7" fill="#526679" text-anchor="middle">1 M</text><line x1="442.5233534664676" y1="194" x2="442.5233534664676" y2="198" stroke="#526679" stroke-width="1" stroke-dasharray="none"/><text x="442.5233534664676" y="215" font-weight="500" font-size="11.7" fill="#526679" text-anchor="middle">4 M</text><line x1="486.24817051829734" y1="194" x2="486.24817051829734" y2="198" stroke="#526679" stroke-width="1" stroke-dasharray="none"/><text x="486.24817051829734" y="215" font-weight="500" font-size="11.7" fill="#526679" text-anchor="middle">8 M</text><line x1="529.9729875701271" y1="194" x2="529.9729875701271" y2="198" stroke="#526679" stroke-width="1" stroke-dasharray="none"/><text x="529.9729875701271" y="215" font-weight="500" font-size="11.7" fill="#526679" text-anchor="middle">16 M</text><line x1="573.6978046219568" y1="194" x2="573.6978046219568" y2="198" stroke="#526679" stroke-width="1" stroke-dasharray="none"/><text x="573.6978046219568" y="215" font-weight="500" font-size="11.7" fill="#526679" text-anchor="middle">32 M</text><line x1="617.4226216737866" y1="194" x2="617.4226216737866" y2="198" stroke="#526679" stroke-width="1" stroke-dasharray="none"/><text x="617.4226216737866" y="215" font-weight="500" font-size="11.7" fill="#526679" text-anchor="middle">64 M</text><line x1="643.0" y1="194" x2="643.0" y2="198" stroke="#526679" stroke-width="1" stroke-dasharray="none"/><text x="652.0" y="215" font-weight="500" font-size="11.7" fill="#526679" text-anchor="middle">96 M</text><line x1="12.0" y1="14" x2="36.0" y2="14" stroke="#007567" stroke-width="2.5" stroke-dasharray="none"/><g><title></title><circle cx="24.0" cy="14" r="3.8" fill="#007567" stroke="white" stroke-width="1.25"/></g><text x="44.0" y="18" font-weight="600" font-size="12.6" fill="#152c40" text-anchor="start">同行字节 / ZMM</text><polyline points="49.00,145.45 136.45,147.71 180.17,91.03 267.62,91.42 311.35,93.18 355.07,99.07 398.80,91.50 442.52,94.74 486.25,91.39 511.83,101.24 529.97,113.78 544.05,110.56 555.55,102.21 573.70,91.02 599.28,76.87 617.42,77.83 643.00,66.69" fill="none" stroke="#007567" stroke-width="2.45" stroke-linejoin="round"/><g><title>同行字节 / ZMM  ·  8  →  0.7879×</title><circle cx="49.0" cy="145.4549620779548" r="3.75" fill="#007567" stroke="white" stroke-width="1.25"/></g><g><title>同行字节 / ZMM  ·  32  →  0.7792×</title><circle cx="136.44963410365946" cy="147.71478060725434" r="3.75" fill="#007567" stroke="white" stroke-width="1.25"/></g><g><title>同行字节 / ZMM  ·  64  →  0.9986×</title><circle cx="180.1744511554892" cy="91.02920531021977" r="3.75" fill="#007567" stroke="white" stroke-width="1.25"/></g><g><title>同行字节 / ZMM  ·  256  →  0.9971×</title><circle cx="267.62408525914867" cy="91.41628712908408" r="3.75" fill="#007567" stroke="white" stroke-width="1.25"/></g><g><title>同行字节 / ZMM  ·  512  →  0.9903×</title><circle cx="311.3489023109784" cy="93.18175920692079" r="3.75" fill="#007567" stroke="white" stroke-width="1.25"/></g><g><title>同行字节 / ZMM  ·  1024  →  0.9675×</title><circle cx="355.07371936280816" cy="99.07008080273454" r="3.75" fill="#007567" stroke="white" stroke-width="1.25"/></g><g><title>同行字节 / ZMM  ·  2048  →  0.9968×</title><circle cx="398.79853641463785" cy="91.5048916074615" r="3.75" fill="#007567" stroke="white" stroke-width="1.25"/></g><g><title>同行字节 / ZMM  ·  4096  →  0.9842×</title><circle cx="442.5233534664676" cy="94.74304974094791" r="3.75" fill="#007567" stroke="white" stroke-width="1.25"/></g><g><title>同行字节 / ZMM  ·  8192  →  0.9972×</title><circle cx="486.24817051829734" cy="91.38963499486229" r="3.75" fill="#007567" stroke="white" stroke-width="1.25"/></g><g><title>同行字节 / ZMM  ·  12288  →  0.9591×</title><circle cx="511.82554884451076" cy="101.23701005776418" r="3.75" fill="#007567" stroke="white" stroke-width="1.25"/></g><g><title>同行字节 / ZMM  ·  16384  →  0.9105×</title><circle cx="529.9729875701271" cy="113.7812798091025" r="3.75" fill="#007567" stroke="white" stroke-width="1.25"/></g><g><title>同行字节 / ZMM  ·  20480  →  0.9230×</title><circle cx="544.0492346229211" cy="110.55622840053972" r="3.75" fill="#007567" stroke="white" stroke-width="1.25"/></g><g><title>同行字节 / ZMM  ·  24576  →  0.9553×</title><circle cx="555.5503658963405" cy="102.20591864734278" r="3.75" fill="#007567" stroke="white" stroke-width="1.25"/></g><g><title>同行字节 / ZMM  ·  32768  →  0.9986×</title><circle cx="573.6978046219568" cy="91.01720500759261" r="3.75" fill="#007567" stroke="white" stroke-width="1.25"/></g><g><title>同行字节 / ZMM  ·  49152  →  1.0534×</title><circle cx="599.2751829481703" cy="76.87058434384048" r="3.75" fill="#007567" stroke="white" stroke-width="1.25"/></g><g><title>同行字节 / ZMM  ·  65536  →  1.0497×</title><circle cx="617.4226216737866" cy="77.82666286096072" r="3.75" fill="#007567" stroke="white" stroke-width="1.25"/></g><g><title>同行字节 / ZMM  ·  98304  →  1.0928×</title><circle cx="643.0" cy="66.68689047394253" r="3.75" fill="#007567" stroke="white" stroke-width="1.25"/></g><line x1="327.0" y1="14" x2="351.0" y2="14" stroke="#b6451a" stroke-width="2.5" stroke-dasharray="none"/><g><title></title><rect x="335.2" y="10.2" width="7.6" height="7.6" rx="0" fill="#b6451a"/></g><text x="359.0" y="18" font-weight="600" font-size="12.6" fill="#152c40" text-anchor="start">额外 +512 B / +511 B</text><polyline points="49.00,91.70 136.45,90.46 180.17,91.02 267.62,88.35 311.35,88.76 355.07,92.62 398.80,174.63 442.52,174.99 486.25,176.78 511.83,167.30 529.97,159.12 544.05,150.79 555.55,148.28 573.70,120.60 599.28,125.61 617.42,125.05 643.00,114.71" fill="none" stroke="#b6451a" stroke-width="2.45" stroke-linejoin="round"/><g><title>额外 +512 B / +511 B  ·  8  →  0.9960×</title><rect x="45.25" y="87.94635693108278" width="7.5" height="7.5" rx="0" fill="#b6451a"/></g><g><title>额外 +512 B / +511 B  ·  32  →  1.0008×</title><rect x="132.69963410365946" y="86.70995113854049" width="7.5" height="7.5" rx="0" fill="#b6451a"/></g><g><title>额外 +512 B / +511 B  ·  64  →  0.9986×</title><rect x="176.4244511554892" y="87.27476631741509" width="7.5" height="7.5" rx="0" fill="#b6451a"/></g><g><title>额外 +512 B / +511 B  ·  256  →  1.0090×</title><rect x="263.87408525914867" y="84.5983205890666" width="7.5" height="7.5" rx="0" fill="#b6451a"/></g><g><title>额外 +512 B / +511 B  ·  512  →  1.0074×</title><rect x="307.5989023109784" y="85.006429796724" width="7.5" height="7.5" rx="0" fill="#b6451a"/></g><g><title>额外 +512 B / +511 B  ·  1024  →  0.9924×</title><rect x="351.32371936280816" y="88.87008247616576" width="7.5" height="7.5" rx="0" fill="#b6451a"/></g><g><title>额外 +512 B / +511 B  ·  2048  →  0.6750×</title><rect x="395.04853641463785" y="170.87774517949606" width="7.5" height="7.5" rx="0" fill="#b6451a"/></g><g><title>额外 +512 B / +511 B  ·  4096  →  0.6736×</title><rect x="438.7733534664676" y="171.23700855354707" width="7.5" height="7.5" rx="0" fill="#b6451a"/></g><g><title>额外 +512 B / +511 B  ·  8192  →  0.6667×</title><rect x="482.49817051829734" y="173.0317434463057" width="7.5" height="7.5" rx="0" fill="#b6451a"/></g><g><title>额外 +512 B / +511 B  ·  12288  →  0.7033×</title><rect x="508.07554884451076" y="163.5527446559073" width="7.5" height="7.5" rx="0" fill="#b6451a"/></g><g><title>额外 +512 B / +511 B  ·  16384  →  0.7350×</title><rect x="526.2229875701271" y="155.3709574094963" width="7.5" height="7.5" rx="0" fill="#b6451a"/></g><g><title>额外 +512 B / +511 B  ·  20480  →  0.7673×</title><rect x="540.2992346229211" y="147.04128591871475" width="7.5" height="7.5" rx="0" fill="#b6451a"/></g><g><title>额外 +512 B / +511 B  ·  24576  →  0.7770×</title><rect x="551.8003658963405" y="144.53014241919004" width="7.5" height="7.5" rx="0" fill="#b6451a"/></g><g><title>额外 +512 B / +511 B  ·  32768  →  0.8841×</title><rect x="569.9478046219568" y="116.84986652421716" width="7.5" height="7.5" rx="0" fill="#b6451a"/></g><g><title>额外 +512 B / +511 B  ·  49152  →  0.8647×</title><rect x="595.5251829481703" y="121.85808350901388" width="7.5" height="7.5" rx="0" fill="#b6451a"/></g><g><title>额外 +512 B / +511 B  ·  65536  →  0.8669×</title><rect x="613.6726216737866" y="121.30384874693969" width="7.5" height="7.5" rx="0" fill="#b6451a"/></g><g><title>额外 +512 B / +511 B  ·  98304  →  0.9069×</title><rect x="639.25" y="110.95597690808687" width="7.5" height="7.5" rx="0" fill="#b6451a"/></g></svg></div><div class="caption">横轴为输入容量，对数刻度，K、M 分别指 KiB、MiB。每点 60 个区组。青线对照普通 ZMM。橙线的两版都有额外读取，只把它从 +511 B 改到 +512 B。两条线的分母不同。</div><p>在 8 KiB，同行字节版为 0.788×。到 4 MiB，同行字节版为 0.984×，而跨行对照为 0.674×。同一工作集就能看到两种现象的差别。容量是实验条件，不能直接当成缓存命中率。</p><h3>把加载的结果用起来　64 MiB，四条累加链</h3><div class="twrap compact"><table><thead><tr><th class="lf">归约项目</th><th class="nr">加字节 Z / 普通 Z</th><th class="nr">加字节 Z / 普通 Y</th><th class="nr">普通 Z / 普通 Y</th></tr></thead><tbody><tr><td class="lf">64 位无符号加和</td><td class="nr">1.092×</td><td class="nr">0.955×</td><td class="nr">0.940×</td></tr><tr><td class="lf">按位异或</td><td class="nr">1.104×</td><td class="nr">0.996×</td><td class="nr">0.917×</td></tr><tr><td class="lf">无符号字节和</td><td class="nr">1.083×</td><td class="nr">1.005×</td><td class="nr">0.988×</td></tr><tr><td class="lf">总置位数</td><td class="nr">1.052×</td><td class="nr">1.038×</td><td class="nr">0.972×</td></tr><tr><td class="lf">双精度平方和</td><td class="nr">1.047×</td><td class="nr">1.015×</td><td class="nr">0.959×</td></tr></tbody></table></div><div class="caption">整数每格 60 个区组，浮点 72 个。每次调用都核对标量答案。Z 和 Y 分别为 512 位与 256 位版本。各列来自独立的直接配对。</div><div class="box warm"><b>先看工作集，再看备选实现</b><div>加一个字节确实可以让部分 ZMM 归约变快。改用普通 YMM 作基线后，中位数都落在约 ±5% 内。为一个纯读微基准永久增加冗余访问，很容易让热缓存路径付出代价。</div></div><h3>把下一批地址的生成放慢</h3><p>另一个 64 MiB 实验在每推进 256 B 时串接 12 条相依 LEA。额外字节相对同样带延迟的对照由 1.102× 变成 0.994×。普通版本本身的速度也会变化，不能据此测算未完成的访存请求数。</p></div>
       <footer><div class="ql"><span>容量扫描采用独立的第二指针。与第 7 页的同基址对照分别统计。</span><button class="evidence" type="button" data-find="size">size</button><button class="evidence" type="button" data-find="integer">integer</button><button class="evidence" type="button" data-find="fp">fp</button><button class="evidence" type="button" data-find="pace">pace</button></div>
-      <div class="number">08 <small>/ 21</small></div></footer>
+      <div class="number">08 <small>/ 37</small></div></footer>
       </section><section id="p9" class="sheet shrink" aria-labelledby="hd9">
       <header><b><i></i>ZEN 4　向量计算优化指南</b><span>RYZEN 7 8745H　／　单线程实测</span></header>
       <div class="inner"><div class="kicker">多读一个字节  /  09</div>
       <h2 id="hd9">只差 1 B，吞吐为什么掉了三成</h2><div class="deck">当前行起点记作 p，主读取覆盖 p 到 p+63。额外的一字节在 p+d。d 从 511 改成 512，它就从向前第 7 行的最后一个字节，移到了第 8 行的第一个字节。</div>
       <h3>4 MiB　横轴是向前的缓存行数，纵轴相对普通 ZMM</h3><div class="graph"><svg class="fig" viewBox="0 0 680 213" role="img" aria-label="每行额外访问的前移量，从第 7 行到第 8 行的局部变化。" xmlns="http://www.w3.org/2000/svg"><title>每行额外访问的前移量，从第 7 行到第 8 行的局部变化。</title><rect x="346.0" y="39" width="84.85714285714283" height="145" rx="0" fill="#fff2e9"/><line x1="49" y1="169.20408163265307" x2="643" y2="169.20408163265307" stroke="#d5dfe3" stroke-width="1" stroke-dasharray="none"/><text x="40" y="173.20408163265307" font-weight="450" font-size="11.2" fill="#526679" text-anchor="end">0.60×</text><line x1="49" y1="139.61224489795921" x2="643" y2="139.61224489795921" stroke="#d5dfe3" stroke-width="1" stroke-dasharray="none"/><text x="40" y="143.61224489795921" font-weight="450" font-size="11.2" fill="#526679" text-anchor="end">0.70×</text><line x1="49" y1="110.0204081632653" x2="643" y2="110.0204081632653" stroke="#d5dfe3" stroke-width="1" stroke-dasharray="none"/><text x="40" y="114.0204081632653" font-weight="450" font-size="11.2" fill="#526679" text-anchor="end">0.80×</text><line x1="49" y1="80.42857142857143" x2="643" y2="80.42857142857143" stroke="#d5dfe3" stroke-width="1" stroke-dasharray="none"/><text x="40" y="84.42857142857143" font-weight="450" font-size="11.2" fill="#526679" text-anchor="end">0.90×</text><line x1="49" y1="50.83673469387756" x2="643" y2="50.83673469387756" stroke="#526679" stroke-width="1" stroke-dasharray="5 3"/><text x="40" y="54.83673469387756" font-weight="450" font-size="11.2" fill="#526679" text-anchor="end">1.00×</text><line x1="49.0" y1="184" x2="49.0" y2="188" stroke="#526679" stroke-width="1" stroke-dasharray="none"/><text x="49.0" y="205" font-weight="500" font-size="11.7" fill="#526679" text-anchor="middle">0</text><line x1="91.42857142857143" y1="184" x2="91.42857142857143" y2="188" stroke="#526679" stroke-width="1" stroke-dasharray="none"/><text x="91.42857142857143" y="205" font-weight="500" font-size="11.7" fill="#526679" text-anchor="middle">1</text><line x1="133.85714285714286" y1="184" x2="133.85714285714286" y2="188" stroke="#526679" stroke-width="1" stroke-dasharray="none"/><text x="133.85714285714286" y="205" font-weight="500" font-size="11.7" fill="#526679" text-anchor="middle">2</text><line x1="176.28571428571428" y1="184" x2="176.28571428571428" y2="188" stroke="#526679" stroke-width="1" stroke-dasharray="none"/><text x="176.28571428571428" y="205" font-weight="500" font-size="11.7" fill="#526679" text-anchor="middle">3</text><line x1="218.71428571428572" y1="184" x2="218.71428571428572" y2="188" stroke="#526679" stroke-width="1" stroke-dasharray="none"/><text x="218.71428571428572" y="205" font-weight="500" font-size="11.7" fill="#526679" text-anchor="middle">4</text><line x1="261.1428571428571" y1="184" x2="261.1428571428571" y2="188" stroke="#526679" stroke-width="1" stroke-dasharray="none"/><text x="261.1428571428571" y="205" font-weight="500" font-size="11.7" fill="#526679" text-anchor="middle">5</text><line x1="303.57142857142856" y1="184" x2="303.57142857142856" y2="188" stroke="#526679" stroke-width="1" stroke-dasharray="none"/><text x="303.57142857142856" y="205" font-weight="500" font-size="11.7" fill="#526679" text-anchor="middle">6</text><line x1="346.0" y1="184" x2="346.0" y2="188" stroke="#526679" stroke-width="1" stroke-dasharray="none"/><text x="346.0" y="205" font-weight="500" font-size="11.7" fill="#526679" text-anchor="middle">7</text><line x1="388.42857142857144" y1="184" x2="388.42857142857144" y2="188" stroke="#526679" stroke-width="1" stroke-dasharray="none"/><text x="388.42857142857144" y="205" font-weight="500" font-size="11.7" fill="#526679" text-anchor="middle">8</text><line x1="430.85714285714283" y1="184" x2="430.85714285714283" y2="188" stroke="#526679" stroke-width="1" stroke-dasharray="none"/><text x="430.85714285714283" y="205" font-weight="500" font-size="11.7" fill="#526679" text-anchor="middle">9</text><line x1="473.2857142857143" y1="184" x2="473.2857142857143" y2="188" stroke="#526679" stroke-width="1" stroke-dasharray="none"/><text x="473.2857142857143" y="205" font-weight="500" font-size="11.7" fill="#526679" text-anchor="middle">10</text><line x1="515.7142857142858" y1="184" x2="515.7142857142858" y2="188" stroke="#526679" stroke-width="1" stroke-dasharray="none"/><text x="515.7142857142858" y="205" font-weight="500" font-size="11.7" fill="#526679" text-anchor="middle">11</text><line x1="558.1428571428571" y1="184" x2="558.1428571428571" y2="188" stroke="#526679" stroke-width="1" stroke-dasharray="none"/><text x="558.1428571428571" y="205" font-weight="500" font-size="11.7" fill="#526679" text-anchor="middle">12</text><line x1="600.5714285714286" y1="184" x2="600.5714285714286" y2="188" stroke="#526679" stroke-width="1" stroke-dasharray="none"/><text x="600.5714285714286" y="205" font-weight="500" font-size="11.7" fill="#526679" text-anchor="middle">13</text><line x1="643.0" y1="184" x2="643.0" y2="188" stroke="#526679" stroke-width="1" stroke-dasharray="none"/><text x="652.0" y="205" font-weight="500" font-size="11.7" fill="#526679" text-anchor="middle">14</text><line x1="12.0" y1="14" x2="36.0" y2="14" stroke="#007567" stroke-width="2.5" stroke-dasharray="none"/><g><title></title><circle cx="24.0" cy="14" r="3.8" fill="#007567" stroke="white" stroke-width="1.25"/></g><text x="44.0" y="18" font-weight="600" font-size="12.6" fill="#152c40" text-anchor="start">先读 1 B</text><polyline points="49.00,64.77 91.43,59.57 133.86,58.10 176.29,56.17 218.71,59.31 261.14,58.60 303.57,57.45 346.00,58.86 388.43,144.97 430.86,156.40 473.29,159.14 515.71,161.76 558.14,157.97 600.57,162.02 643.00,161.90" fill="none" stroke="#007567" stroke-width="2.45" stroke-linejoin="round"/><g><title>先读 1 B  ·  0  →  0.9529×</title><circle cx="49.0" cy="64.773944020069" r="3.75" fill="#007567" stroke="white" stroke-width="1.25"/></g><g><title>先读 1 B  ·  1  →  0.9705×</title><circle cx="91.42857142857143" cy="59.57066658729785" r="3.75" fill="#007567" stroke="white" stroke-width="1.25"/></g><g><title>先读 1 B  ·  2  →  0.9754×</title><circle cx="133.85714285714286" cy="58.101593317756" r="3.75" fill="#007567" stroke="white" stroke-width="1.25"/></g><g><title>先读 1 B  ·  3  →  0.9820×</title><circle cx="176.28571428571428" cy="56.16632883227899" r="3.75" fill="#007567" stroke="white" stroke-width="1.25"/></g><g><title>先读 1 B  ·  4  →  0.9714×</title><circle cx="218.71428571428572" cy="59.31075020112006" r="3.75" fill="#007567" stroke="white" stroke-width="1.25"/></g><g><title>先读 1 B  ·  5  →  0.9738×</title><circle cx="261.1428571428571" cy="58.598093932058276" r="3.75" fill="#007567" stroke="white" stroke-width="1.25"/></g><g><title>先读 1 B  ·  6  →  0.9776×</title><circle cx="303.57142857142856" cy="57.45116502254777" r="3.75" fill="#007567" stroke="white" stroke-width="1.25"/></g><g><title>先读 1 B  ·  7  →  0.9729×</title><circle cx="346.0" cy="58.863303784992965" r="3.75" fill="#007567" stroke="white" stroke-width="1.25"/></g><g><title>先读 1 B  ·  8  →  0.6819×</title><circle cx="388.42857142857144" cy="144.97135890956824" r="3.75" fill="#007567" stroke="white" stroke-width="1.25"/></g><g><title>先读 1 B  ·  9  →  0.6433×</title><circle cx="430.85714285714283" cy="156.40288664781716" r="3.75" fill="#007567" stroke="white" stroke-width="1.25"/></g><g><title>先读 1 B  ·  10  →  0.6340×</title><circle cx="473.2857142857143" cy="159.14032984717252" r="3.75" fill="#007567" stroke="white" stroke-width="1.25"/></g><g><title>先读 1 B  ·  11  →  0.6252×</title><circle cx="515.7142857142858" cy="161.75793269651828" r="3.75" fill="#007567" stroke="white" stroke-width="1.25"/></g><g><title>先读 1 B  ·  12  →  0.6380×</title><circle cx="558.1428571428571" cy="157.9702303799552" r="3.75" fill="#007567" stroke="white" stroke-width="1.25"/></g><g><title>先读 1 B  ·  13  →  0.6243×</title><circle cx="600.5714285714286" cy="162.01952291531938" r="3.75" fill="#007567" stroke="white" stroke-width="1.25"/></g><g><title>先读 1 B  ·  14  →  0.6247×</title><circle cx="643.0" cy="161.90243040325865" r="3.75" fill="#007567" stroke="white" stroke-width="1.25"/></g><line x1="222.0" y1="14" x2="246.0" y2="14" stroke="#b6451a" stroke-width="2.5" stroke-dasharray="none"/><g><title></title><rect x="230.2" y="10.2" width="7.6" height="7.6" rx="0" fill="#b6451a"/></g><text x="254.0" y="18" font-weight="600" font-size="12.6" fill="#152c40" text-anchor="start">后读 1 B</text><polyline points="49.00,60.66 91.43,60.38 133.86,61.73 176.29,59.22 218.71,56.77 261.14,56.27 303.57,62.74 346.00,58.55 388.43,60.97 430.86,152.59 473.29,159.75 515.71,161.37 558.14,162.50 600.57,160.90 643.00,165.73" fill="none" stroke="#b6451a" stroke-width="2.45" stroke-linejoin="round"/><g><title>后读 1 B  ·  0  →  0.9668×</title><rect x="45.25" y="56.907505466355346" width="7.5" height="7.5" rx="0" fill="#b6451a"/></g><g><title>后读 1 B  ·  1  →  0.9677×</title><rect x="87.67857142857143" y="56.632163128339755" width="7.5" height="7.5" rx="0" fill="#b6451a"/></g><g><title>后读 1 B  ·  2  →  0.9632×</title><rect x="130.10714285714286" y="57.98218276103478" width="7.5" height="7.5" rx="0" fill="#b6451a"/></g><g><title>后读 1 B  ·  3  →  0.9717×</title><rect x="172.53571428571428" y="55.47272087874741" width="7.5" height="7.5" rx="0" fill="#b6451a"/></g><g><title>后读 1 B  ·  4  →  0.9800×</title><rect x="214.96428571428572" y="53.01673773639939" width="7.5" height="7.5" rx="0" fill="#b6451a"/></g><g><title>后读 1 B  ·  5  →  0.9816×</title><rect x="257.3928571428571" y="52.52373983332545" width="7.5" height="7.5" rx="0" fill="#b6451a"/></g><g><title>后读 1 B  ·  6  →  0.9598×</title><rect x="299.82142857142856" y="58.99363523235793" width="7.5" height="7.5" rx="0" fill="#b6451a"/></g><g><title>后读 1 B  ·  7  →  0.9739×</title><rect x="342.25" y="54.79568606069584" width="7.5" height="7.5" rx="0" fill="#b6451a"/></g><g><title>后读 1 B  ·  8  →  0.9657×</title><rect x="384.67857142857144" y="57.22240318325021" width="7.5" height="7.5" rx="0" fill="#b6451a"/></g><g><title>后读 1 B  ·  9  →  0.6561×</title><rect x="427.10714285714283" y="148.84281512519266" width="7.5" height="7.5" rx="0" fill="#b6451a"/></g><g><title>后读 1 B  ·  10  →  0.6320×</title><rect x="469.5357142857143" y="155.99719258804555" width="7.5" height="7.5" rx="0" fill="#b6451a"/></g><g><title>后读 1 B  ·  11  →  0.6265×</title><rect x="511.9642857142858" y="157.62491881752737" width="7.5" height="7.5" rx="0" fill="#b6451a"/></g><g><title>后读 1 B  ·  12  →  0.6226×</title><rect x="554.3928571428571" y="158.75238868580652" width="7.5" height="7.5" rx="0" fill="#b6451a"/></g><g><title>后读 1 B  ·  13  →  0.6281×</title><rect x="596.8214285714286" y="157.15338710682096" width="7.5" height="7.5" rx="0" fill="#b6451a"/></g><g><title>后读 1 B  ·  14  →  0.6118×</title><rect x="639.25" y="161.97503001779512" width="7.5" height="7.5" rx="0" fill="#b6451a"/></g><line x1="432.0" y1="14" x2="456.0" y2="14" stroke="#456791" stroke-width="2.5" stroke-dasharray="none"/><g><title></title><path d="M444.0,9.2 l4.8,4.8 l-4.8,4.8 l-4.8,-4.8Z" fill="#456791" stroke="white" stroke-width="1"/></g><text x="464.0" y="18" font-weight="600" font-size="12.6" fill="#152c40" text-anchor="start">先发 T1 提示</text><polyline points="49.00,94.64 91.43,96.54 133.86,98.13 176.29,97.87 218.71,98.37 261.14,96.25 303.57,98.38 346.00,99.61 388.43,97.54 430.86,99.79 473.29,99.48 515.71,98.53 558.14,98.93 600.57,101.81 643.00,104.19" fill="none" stroke="#456791" stroke-width="2.45" stroke-linejoin="round"/><g><title>先发 T1 提示  ·  0  →  0.8520×</title><path d="M49.0,89.88869423693212 l4.75,4.75 l-4.75,4.75 l-4.75,-4.75Z" fill="#456791" stroke="white" stroke-width="1"/></g><g><title>先发 T1 提示  ·  1  →  0.8456×</title><path d="M91.42857142857143,91.78902893840606 l4.75,4.75 l-4.75,4.75 l-4.75,-4.75Z" fill="#456791" stroke="white" stroke-width="1"/></g><g><title>先发 T1 提示  ·  2  →  0.8402×</title><path d="M133.85714285714286,93.3790349271001 l4.75,4.75 l-4.75,4.75 l-4.75,-4.75Z" fill="#456791" stroke="white" stroke-width="1"/></g><g><title>先发 T1 提示  ·  3  →  0.8411×</title><path d="M176.28571428571428,93.12235571221994 l4.75,4.75 l-4.75,4.75 l-4.75,-4.75Z" fill="#456791" stroke="white" stroke-width="1"/></g><g><title>先发 T1 提示  ·  4  →  0.8394×</title><path d="M218.71428571428572,93.62304090471349 l4.75,4.75 l-4.75,4.75 l-4.75,-4.75Z" fill="#456791" stroke="white" stroke-width="1"/></g><g><title>先发 T1 提示  ·  5  →  0.8465×</title><path d="M261.1428571428571,91.50245238976304 l4.75,4.75 l-4.75,4.75 l-4.75,-4.75Z" fill="#456791" stroke="white" stroke-width="1"/></g><g><title>先发 T1 提示  ·  6  →  0.8394×</title><path d="M303.57142857142856,93.6252695379726 l4.75,4.75 l-4.75,4.75 l-4.75,-4.75Z" fill="#456791" stroke="white" stroke-width="1"/></g><g><title>先发 T1 提示  ·  7  →  0.8352×</title><path d="M346.0,94.85928336051904 l4.75,4.75 l-4.75,4.75 l-4.75,-4.75Z" fill="#456791" stroke="white" stroke-width="1"/></g><g><title>先发 T1 提示  ·  8  →  0.8422×</title><path d="M388.42857142857144,92.79089901982236 l4.75,4.75 l-4.75,4.75 l-4.75,-4.75Z" fill="#456791" stroke="white" stroke-width="1"/></g><g><title>先发 T1 提示  ·  9  →  0.8346×</title><path d="M430.85714285714283,95.03692693641487 l4.75,4.75 l-4.75,4.75 l-4.75,-4.75Z" fill="#456791" stroke="white" stroke-width="1"/></g><g><title>先发 T1 提示  ·  10  →  0.8356×</title><path d="M473.2857142857143,94.73000055597856 l4.75,4.75 l-4.75,4.75 l-4.75,-4.75Z" fill="#456791" stroke="white" stroke-width="1"/></g><g><title>先发 T1 提示  ·  11  →  0.8388×</title><path d="M515.7142857142858,93.7792259712325 l4.75,4.75 l-4.75,4.75 l-4.75,-4.75Z" fill="#456791" stroke="white" stroke-width="1"/></g><g><title>先发 T1 提示  ·  12  →  0.8375×</title><path d="M558.1428571428571,94.1847420861607 l4.75,4.75 l-4.75,4.75 l-4.75,-4.75Z" fill="#456791" stroke="white" stroke-width="1"/></g><g><title>先发 T1 提示  ·  13  →  0.8277×</title><path d="M600.5714285714286,97.06247367884832 l4.75,4.75 l-4.75,4.75 l-4.75,-4.75Z" fill="#456791" stroke="white" stroke-width="1"/></g><g><title>先发 T1 提示  ·  14  →  0.8197×</title><path d="M643.0,99.44225586125934 l4.75,4.75 l-4.75,4.75 l-4.75,-4.75Z" fill="#456791" stroke="white" stroke-width="1"/></g></svg></div><div class="caption">主指令顺序为正向，每轮四行。先读时从 7 到 8 行，倍率由 0.973 降到 0.682。后读时从 8 到 9 行，由 0.966 降到 0.656。T1 是单独测试的提示指令。每点 72 个区组。</div><h3>进一步缩小到相邻字节　同一个函数，只换第二指针</h3><div class="twrap compact"><table><thead><tr><th class="lf">主读与额外读</th><th class="lf">A → B 的 d 值</th><th class="nr">工作集</th><th class="nr">B / A</th><th class="nr">中间 50%</th></tr></thead><tbody><tr><td class="lf">正向，先读</td><td class="lf">+447 → +448</td><td class="nr">64 MiB</td><td class="nr">1.013×</td><td class="nr">0.927–1.078</td></tr><tr><td class="lf">正向，先读</td><td class="lf">+511 → +512</td><td class="nr">64 MiB</td><td class="nr down">0.871×</td><td class="nr">0.815–0.930</td></tr><tr><td class="lf">正向，先读</td><td class="lf">+512 → +575</td><td class="nr">64 MiB</td><td class="nr">1.004×</td><td class="nr">0.925–1.103</td></tr><tr><td class="lf">正向，后读</td><td class="lf">+575 → +576</td><td class="nr">64 MiB</td><td class="nr down">0.895×</td><td class="nr">0.811–0.960</td></tr><tr><td class="lf">反向，先读</td><td class="lf">−448 → −449</td><td class="nr">64 MiB</td><td class="nr down">0.901×</td><td class="nr">0.816–0.969</td></tr><tr><td class="lf">正向，先读，复验</td><td class="lf">+511 → +512</td><td class="nr">4 MiB</td><td class="nr down">0.660×</td><td class="nr">0.651–0.675</td></tr></tbody></table></div><div class="caption">每格 192 个区组。64 MiB 的第二行在 12 个进程中都变慢。4 MiB 的最后一行，192 个区组中有 191 个变慢。实际读取都在已初始化的私有缓冲区内。</div><div class="box "><b>先看容量再定位</b><div>同一 +512 / +511 对照，在 1,024、1,152、1,280、1,536 KiB 时分别为 0.996、0.874、0.763、0.681×。这一变化靠近本机 L2 容量。它不要求工作集大于 L3，也不足以证明某一级缓存的内部机制。</div></div><div class="caption">同一批 64 MiB 的 d = 511 → 512，对照只改第二指针的初始常量，主指令地址和每次迭代的步长不变。由此可以单独检验边界，仍不能把“预取固定看 8 行”当成结论。</div></div>
       <footer><div class="ql"><span>d 表示字节偏移。图中 d 是横轴数值的 64 倍。</span><button class="evidence" type="button" data-find="edge4">edge4</button><button class="evidence" type="button" data-find="border">border</button><button class="evidence" type="button" data-find="cache">cache</button><button class="evidence" type="button" data-find="confirm">confirm</button></div>
-      <div class="number">09 <small>/ 21</small></div></footer>
+      <div class="number">09 <small>/ 37</small></div></footer>
       </section><section id="p10" class="sheet shrink" aria-labelledby="hd10">
       <header><b><i></i>ZEN 4　向量计算优化指南</b><span>RYZEN 7 8745H　／　单线程实测</span></header>
       <div class="inner"><div class="kicker">多读一个字节  /  10</div>
@@ -229,7 +234,7 @@ cmovz  r10, rdx        ; 两条路径都令 r10 等于 rdx
 movzx  r11d, byte ptr [rdx + rax + 128]  ; A，直接
 ; B 仅在上一条把 rdx 换成 r10。两版都有前三条指令。</pre><div class="graph"><svg class="fig" viewBox="0 0 680 103" role="img" aria-label="两条九字节 MOVZX 的编码只有 44 和 45 即 REX.B 不同" xmlns="http://www.w3.org/2000/svg"><title>两条九字节 MOVZX 的编码只有 44 和 45 即 REX.B 不同</title><rect x="0" y="0" width="680" height="103" rx="5" fill="#edf3f5"/><text x="14" y="30" font-weight="650" font-size="13" fill="#152c40" text-anchor="start">直接</text><rect x="65" y="10" width="35" height="28" rx="2" fill="#456791"/><text x="82" y="30" font-weight="640" font-size="14" fill="white" text-anchor="middle">44</text><rect x="106" y="10" width="35" height="28" rx="2" fill="white"/><text x="123" y="30" font-weight="640" font-size="14" fill="#152c40" text-anchor="middle">0F</text><rect x="147" y="10" width="35" height="28" rx="2" fill="white"/><text x="164" y="30" font-weight="640" font-size="14" fill="#152c40" text-anchor="middle">B6</text><rect x="188" y="10" width="35" height="28" rx="2" fill="white"/><text x="205" y="30" font-weight="640" font-size="14" fill="#152c40" text-anchor="middle">9C</text><rect x="229" y="10" width="35" height="28" rx="2" fill="white"/><text x="246" y="30" font-weight="640" font-size="14" fill="#152c40" text-anchor="middle">02</text><rect x="270" y="10" width="35" height="28" rx="2" fill="white"/><text x="287" y="30" font-weight="640" font-size="14" fill="#152c40" text-anchor="middle">80</text><rect x="311" y="10" width="35" height="28" rx="2" fill="white"/><text x="328" y="30" font-weight="640" font-size="14" fill="#152c40" text-anchor="middle">00</text><rect x="352" y="10" width="35" height="28" rx="2" fill="white"/><text x="369" y="30" font-weight="640" font-size="14" fill="#152c40" text-anchor="middle">00</text><rect x="393" y="10" width="35" height="28" rx="2" fill="white"/><text x="410" y="30" font-weight="640" font-size="14" fill="#152c40" text-anchor="middle">00</text><text x="448" y="30" font-weight="650" font-size="14" fill="#456791" text-anchor="start">基址  RDX</text><text x="565" y="30" font-weight="670" font-size="13.5" fill="#456791" text-anchor="start">0100 0100</text><text x="14" y="69" font-weight="650" font-size="13" fill="#152c40" text-anchor="start">依赖</text><rect x="65" y="49" width="35" height="28" rx="2" fill="#007567"/><text x="82" y="69" font-weight="640" font-size="14" fill="white" text-anchor="middle">45</text><rect x="106" y="49" width="35" height="28" rx="2" fill="white"/><text x="123" y="69" font-weight="640" font-size="14" fill="#152c40" text-anchor="middle">0F</text><rect x="147" y="49" width="35" height="28" rx="2" fill="white"/><text x="164" y="69" font-weight="640" font-size="14" fill="#152c40" text-anchor="middle">B6</text><rect x="188" y="49" width="35" height="28" rx="2" fill="white"/><text x="205" y="69" font-weight="640" font-size="14" fill="#152c40" text-anchor="middle">9C</text><rect x="229" y="49" width="35" height="28" rx="2" fill="white"/><text x="246" y="69" font-weight="640" font-size="14" fill="#152c40" text-anchor="middle">02</text><rect x="270" y="49" width="35" height="28" rx="2" fill="white"/><text x="287" y="69" font-weight="640" font-size="14" fill="#152c40" text-anchor="middle">80</text><rect x="311" y="49" width="35" height="28" rx="2" fill="white"/><text x="328" y="69" font-weight="640" font-size="14" fill="#152c40" text-anchor="middle">00</text><rect x="352" y="49" width="35" height="28" rx="2" fill="white"/><text x="369" y="69" font-weight="640" font-size="14" fill="#152c40" text-anchor="middle">00</text><rect x="393" y="49" width="35" height="28" rx="2" fill="white"/><text x="410" y="69" font-weight="640" font-size="14" fill="#152c40" text-anchor="middle">00</text><text x="448" y="69" font-weight="650" font-size="14" fill="#007567" text-anchor="start">基址  R10</text><text x="565" y="69" font-weight="670" font-size="13.5" fill="#007567" text-anchor="start">0100 0101</text><text x="65" y="94" font-weight="450" font-size="11.5" fill="#526679" text-anchor="start">仅首字节的最低位改变，加载偏移仍为 128 B。</text></svg></div><div class="caption">公式中第二指针 RDX = 输入起点 + d。图示每轮的第 3 行。两函数入口在各自 4 KiB 页内的位置相同。布局甲入口为 0，乙为 576 B 并交换两版排列先后。反汇编逐字节验证了全部 24 对函数。</div><h3>4 MiB　用条件移动结果的版本 / 直接用 RDX</h3><div class="twrap compact"><table><thead><tr><th class="lf">第几次读 1 B</th><th class="nr">+512，布局甲</th><th class="nr">+512，布局乙</th><th class="nr">+511，甲</th><th class="nr">+511，乙</th><th class="nr">+0，甲</th></tr></thead><tbody><tr><td class="lf">1</td><td class="nr">1.020×</td><td class="nr">1.020×</td><td class="nr">0.997×</td><td class="nr">0.999×</td><td class="nr">1.000×</td></tr><tr><td class="lf">2</td><td class="nr">1.261×</td><td class="nr">1.255×</td><td class="nr">1.003×</td><td class="nr">1.003×</td><td class="nr">0.999×</td></tr><tr><td class="lf">3</td><td class="nr up">1.403×</td><td class="nr up">1.396×</td><td class="nr">1.001×</td><td class="nr">0.997×</td><td class="nr">1.004×</td></tr><tr><td class="lf">4</td><td class="nr">1.012×</td><td class="nr">1.013×</td><td class="nr">1.005×</td><td class="nr">1.006×</td><td class="nr">0.998×</td></tr></tbody></table></div><p>第 3 次读取、d = 512 时，甲由 93.5 增至 131.0 GB/s，乙由 93.4 增至 130.5 GB/s。共 120 个区组，119 个更快。先前用另一个寄存器、8 种入口偏移测相同位置，提升范围为 37.5% 至 41.9%。</p><div class="box "><b>这能说明什么</b><div>只靠地址序列不足以预测这段循环的性能。结果支持“地址何时准备好、访问如何排入执行”会影响吞吐的解释。两版函数仍有不同的完整指令地址，内部调度和预取行为没有直接计数。</div></div><p>把 d 换成 511 或 0，优势消失。去掉额外字节，再对主加载或字节求和做同样的依赖改变，也没得到类似收益。<b>它是一项诊断实验，别把 CMOV 塞进通用循环。</b></p><div class="caption">64 MiB 的第 3 次读取在 +512 B 仅为 1.090× 和 1.111×。第 11 页会再改变寻址形式，检验这个位置能否迁移。</div></div>
       <footer><div class="ql"><span>完整编码见 evidence/loop-evidence.asm。独立检查用 python lab.py audit。</span><button class="evidence" type="button" data-find="link">link</button><button class="evidence" type="button" data-find="equal">equal</button></div>
-      <div class="number">10 <small>/ 21</small></div></footer>
+      <div class="number">10 <small>/ 37</small></div></footer>
       </section><section id="p11" class="sheet shrink" aria-labelledby="hd11">
       <header><b><i></i>ZEN 4　向量计算优化指南</b><span>RYZEN 7 8745H　／　单线程实测</span></header>
       <div class="inner"><div class="kicker">多读一个字节  /  11</div>
@@ -237,28 +242,28 @@ movzx  r11d, byte ptr [rdx + rax + 128]  ; A，直接
       <h3>哪些现象能跨这四种循环复现</h3><div class="twrap compact"><table><thead><tr><th class="lf">寻址与寄存器数</th><th class="nr">64 MiB 加 1 B / Z</th><th class="nr">64 MiB 加 1 B / Y</th><th class="nr">4 MiB +512 / +511</th></tr></thead><tbody><tr><td class="lf">下标　1 个</td><td class="nr">1.090×</td><td class="nr">0.985×</td><td class="nr">0.660×</td></tr><tr><td class="lf">下标　4 个</td><td class="nr">1.089×</td><td class="nr">0.983×</td><td class="nr">0.661×</td></tr><tr><td class="lf">指针　1 个</td><td class="nr">1.092×</td><td class="nr">0.999×</td><td class="nr">0.664×</td></tr><tr><td class="lf">指针　4 个</td><td class="nr">1.111×</td><td class="nr">1.016×</td><td class="nr">0.666×</td></tr></tbody></table></div><div class="caption">每格 96 个区组。加 1 B 表示每行额外读取本行首字节的 ZMM 版。Z 为一次 64 B 加载，Y 为两次 32 B 加载。三项预设判断都命中，前者高于 1.03，中间落在 0.95–1.05，最右低于 0.85。</div><h3>再做第 10 页的基址选择　4 MiB，偏移 +512 B</h3><div class="twrap "><table><thead><tr><th class="lf">寻址方式</th><th class="nr">第 1 次</th><th class="nr">第 2 次</th><th class="nr">第 3 次</th><th class="nr">第 4 次</th></tr></thead><tbody><tr><td class="lf">固定基址加下标</td><td class="nr">1.058×</td><td class="nr">1.267×</td><td class="nr up">1.381×</td><td class="nr">1.051×</td></tr><tr><td class="lf">每轮推进指针</td><td class="nr up">1.428×</td><td class="nr">1.100×</td><td class="nr">1.054×</td><td class="nr">1.272×</td></tr></tbody></table></div><div class="caption">每格为条件移动基址 / 直接基址。四列按额外读取的程序顺序排列。TEST 用下标或指针，掩码 63。</div><p>另一次 forms 对照中，第 3 次读取使用下标时，速率由 93.0 增至 130.9 GB/s。推进指针时，已经是 125.9 再到 132.2 GB/s。约 40% 和约 4% 的差别，大部分来自基线。</p><h3>再换一位机器码，检验“必须等下标”这个猜想</h3><pre aria-label="">test r8,  r9       ; 4D 85 C8，循环上界固定
 test rax, r9       ; 4C 85 C8，循环下标递增。二选一</pre><p>掩码 r9 为 63。两数都是 64 的倍数，所需标志位相同。若动态下标本身决定了收益，第 3 次读取应快 10% 以上。实测仅 0.996×，直接用 RDX 的对照为 1.000×。预设判断失败。</p><div class="box "><b>可复用的方法</b><div>固定地址序列也要检查机器码。改变寻址形式时，指令长度、标量增量和依赖都可能一起变化。用这组对照能检查现象是否稳定，仍不能单独归因给地址生成单元。</div></div></div>
       <footer><div class="ql"><span>寻址背景见 <a href="https://www.numberworld.org/blogs/2024_8_7_zen5_avx512_teardown/57647_zen4_sog.pdf#page=40">AMD 57647 §2.12</a>。测试同值条件码的代码见 flag_*。</span><button class="evidence" type="button" data-find="forms">forms</button><button class="evidence" type="button" data-find="flags">flags</button></div>
-      <div class="number">11 <small>/ 21</small></div></footer>
+      <div class="number">11 <small>/ 37</small></div></footer>
       </section><section id="p12" class="sheet " aria-labelledby="hd12">
       <header><b><i></i>ZEN 4　向量计算优化指南</b><span>RYZEN 7 8745H　／　单线程实测</span></header>
       <div class="inner"><div class="kicker">多读一个字节  /  12</div>
       <h2 id="hd12">打断连续访问，差距去了哪里</h2><div class="deck">将 4 MiB 分成等长段，段内顺读。取段号 0、3、6、9……到末尾按段数取模。段数为 2 的幂，奇数步长保证每段正好读一次。所有条件共用同一个循环。</div>
       <h3>绝对吞吐 GB/s　横轴为每段连续读取的长度</h3><div class="graph"><svg class="fig" viewBox="0 0 680 218" role="img" aria-label="连续段的长度和 4 MiB 有效吞吐，单位 GB/s。两组吞吐在短段都降低。" xmlns="http://www.w3.org/2000/svg"><title>连续段的长度和 4 MiB 有效吞吐，单位 GB/s。两组吞吐在短段都降低。</title><line x1="49" y1="189.0" x2="643" y2="189.0" stroke="#d5dfe3" stroke-width="1" stroke-dasharray="none"/><text x="40" y="193.0" font-weight="450" font-size="11.2" fill="#526679" text-anchor="end">40</text><line x1="49" y1="159.0" x2="643" y2="159.0" stroke="#d5dfe3" stroke-width="1" stroke-dasharray="none"/><text x="40" y="163.0" font-weight="450" font-size="11.2" fill="#526679" text-anchor="end">60</text><line x1="49" y1="129.0" x2="643" y2="129.0" stroke="#d5dfe3" stroke-width="1" stroke-dasharray="none"/><text x="40" y="133.0" font-weight="450" font-size="11.2" fill="#526679" text-anchor="end">80</text><line x1="49" y1="99.0" x2="643" y2="99.0" stroke="#d5dfe3" stroke-width="1" stroke-dasharray="none"/><text x="40" y="103.0" font-weight="450" font-size="11.2" fill="#526679" text-anchor="end">100</text><line x1="49" y1="69.0" x2="643" y2="69.0" stroke="#d5dfe3" stroke-width="1" stroke-dasharray="none"/><text x="40" y="73.0" font-weight="450" font-size="11.2" fill="#526679" text-anchor="end">120</text><line x1="49" y1="39.0" x2="643" y2="39.0" stroke="#d5dfe3" stroke-width="1" stroke-dasharray="none"/><text x="40" y="43.0" font-weight="450" font-size="11.2" fill="#526679" text-anchor="end">140</text><line x1="49.0" y1="189" x2="49.0" y2="193" stroke="#526679" stroke-width="1" stroke-dasharray="none"/><text x="49.0" y="210" font-weight="500" font-size="11.7" fill="#526679" text-anchor="middle">256 B</text><line x1="148.0" y1="189" x2="148.0" y2="193" stroke="#526679" stroke-width="1" stroke-dasharray="none"/><text x="148.0" y="210" font-weight="500" font-size="11.7" fill="#526679" text-anchor="middle">1 KiB</text><line x1="247.0" y1="189" x2="247.0" y2="193" stroke="#526679" stroke-width="1" stroke-dasharray="none"/><text x="247.0" y="210" font-weight="500" font-size="11.7" fill="#526679" text-anchor="middle">4 K</text><line x1="296.5" y1="189" x2="296.5" y2="193" stroke="#526679" stroke-width="1" stroke-dasharray="none"/><text x="296.5" y="210" font-weight="500" font-size="11.7" fill="#526679" text-anchor="middle">8 K</text><line x1="346.0" y1="189" x2="346.0" y2="193" stroke="#526679" stroke-width="1" stroke-dasharray="none"/><text x="346.0" y="210" font-weight="500" font-size="11.7" fill="#526679" text-anchor="middle">16 K</text><line x1="395.5" y1="189" x2="395.5" y2="193" stroke="#526679" stroke-width="1" stroke-dasharray="none"/><text x="395.5" y="210" font-weight="500" font-size="11.7" fill="#526679" text-anchor="middle">32 K</text><line x1="445.0" y1="189" x2="445.0" y2="193" stroke="#526679" stroke-width="1" stroke-dasharray="none"/><text x="445.0" y="210" font-weight="500" font-size="11.7" fill="#526679" text-anchor="middle">64 K</text><line x1="494.5" y1="189" x2="494.5" y2="193" stroke="#526679" stroke-width="1" stroke-dasharray="none"/><text x="494.5" y="210" font-weight="500" font-size="11.7" fill="#526679" text-anchor="middle">128 K</text><line x1="544.0" y1="189" x2="544.0" y2="193" stroke="#526679" stroke-width="1" stroke-dasharray="none"/><text x="544.0" y="210" font-weight="500" font-size="11.7" fill="#526679" text-anchor="middle">256 K</text><line x1="593.5" y1="189" x2="593.5" y2="193" stroke="#526679" stroke-width="1" stroke-dasharray="none"/><text x="593.5" y="210" font-weight="500" font-size="11.7" fill="#526679" text-anchor="middle">512 K</text><line x1="643.0" y1="189" x2="643.0" y2="193" stroke="#526679" stroke-width="1" stroke-dasharray="none"/><text x="652.0" y="210" font-weight="500" font-size="11.7" fill="#526679" text-anchor="middle">1 MiB</text><line x1="12.0" y1="14" x2="36.0" y2="14" stroke="#007567" stroke-width="2.5" stroke-dasharray="none"/><g><title></title><circle cx="24.0" cy="14" r="3.8" fill="#007567" stroke="white" stroke-width="1.25"/></g><text x="44.0" y="18" font-weight="600" font-size="12.6" fill="#152c40" text-anchor="start">步长 3，+511 B</text><polyline points="49.00,170.87 148.00,153.59 247.00,124.66 296.50,107.84 346.00,107.68 395.50,98.92 445.00,77.19 494.50,71.52 544.00,61.03 593.50,55.57 643.00,54.03" fill="none" stroke="#007567" stroke-width="2.45" stroke-linejoin="round"/><g><title>步长 3，+511 B  ·  256  →  52.0844</title><circle cx="49.0" cy="170.87346617596864" r="3.75" fill="#007567" stroke="white" stroke-width="1.25"/></g><g><title>步长 3，+511 B  ·  1024  →  63.6068</title><circle cx="148.0" cy="153.58977463318408" r="3.75" fill="#007567" stroke="white" stroke-width="1.25"/></g><g><title>步长 3，+511 B  ·  4096  →  82.8922</title><circle cx="247.0" cy="124.66172306177732" r="3.75" fill="#007567" stroke="white" stroke-width="1.25"/></g><g><title>步长 3，+511 B  ·  8192  →  94.1095</title><circle cx="296.5" cy="107.8357779030492" r="3.75" fill="#007567" stroke="white" stroke-width="1.25"/></g><g><title>步长 3，+511 B  ·  16384  →  94.2117</title><circle cx="346.0" cy="107.68252423200684" r="3.75" fill="#007567" stroke="white" stroke-width="1.25"/></g><g><title>步长 3，+511 B  ·  32768  →  100.0526</title><circle cx="395.5" cy="98.92102512584128" r="3.75" fill="#007567" stroke="white" stroke-width="1.25"/></g><g><title>步长 3，+511 B  ·  65536  →  114.5398</title><circle cx="445.0" cy="77.19035494875432" r="3.75" fill="#007567" stroke="white" stroke-width="1.25"/></g><g><title>步长 3，+511 B  ·  131072  →  118.3231</title><circle cx="494.5" cy="71.51541874419833" r="3.75" fill="#007567" stroke="white" stroke-width="1.25"/></g><g><title>步长 3，+511 B  ·  262144  →  125.3140</title><circle cx="544.0" cy="61.028945496352094" r="3.75" fill="#007567" stroke="white" stroke-width="1.25"/></g><g><title>步长 3，+511 B  ·  524288  →  128.9556</title><circle cx="593.5" cy="55.56659541748664" r="3.75" fill="#007567" stroke="white" stroke-width="1.25"/></g><g><title>步长 3，+511 B  ·  1048576  →  129.9788</title><circle cx="643.0" cy="54.03175083793681" r="3.75" fill="#007567" stroke="white" stroke-width="1.25"/></g><line x1="222.0" y1="14" x2="246.0" y2="14" stroke="#b6451a" stroke-width="2.5" stroke-dasharray="none"/><g><title></title><rect x="230.2" y="10.2" width="7.6" height="7.6" rx="0" fill="#b6451a"/></g><text x="254.0" y="18" font-weight="600" font-size="12.6" fill="#152c40" text-anchor="start">步长 3，+512 B</text><polyline points="49.00,170.78 148.00,156.70 247.00,124.09 296.50,110.38 346.00,101.54 395.50,104.62 445.00,108.35 494.50,112.64 544.00,115.19 593.50,115.61 643.00,116.20" fill="none" stroke="#b6451a" stroke-width="2.45" stroke-linejoin="round"/><g><title>步长 3，+512 B  ·  256  →  52.1448</title><rect x="45.25" y="167.03287288334758" width="7.5" height="7.5" rx="0" fill="#b6451a"/></g><g><title>步长 3，+512 B  ·  1024  →  61.5316</title><rect x="144.25" y="152.9526422103429" width="7.5" height="7.5" rx="0" fill="#b6451a"/></g><g><title>步长 3，+512 B  ·  4096  →  83.2745</title><rect x="243.25" y="120.33821272796197" width="7.5" height="7.5" rx="0" fill="#b6451a"/></g><g><title>步长 3，+512 B  ·  8192  →  92.4161</title><rect x="292.75" y="106.62579316126958" width="7.5" height="7.5" rx="0" fill="#b6451a"/></g><g><title>步长 3，+512 B  ·  16384  →  98.3067</title><rect x="342.25" y="97.78996449287419" width="7.5" height="7.5" rx="0" fill="#b6451a"/></g><g><title>步长 3，+512 B  ·  32768  →  96.2503</title><rect x="391.75" y="100.87452102213828" width="7.5" height="7.5" rx="0" fill="#b6451a"/></g><g><title>步长 3，+512 B  ·  65536  →  93.7670</title><rect x="441.25" y="104.59943728384711" width="7.5" height="7.5" rx="0" fill="#b6451a"/></g><g><title>步长 3，+512 B  ·  131072  →  90.9098</title><rect x="490.75" y="108.88527968728799" width="7.5" height="7.5" rx="0" fill="#b6451a"/></g><g><title>步长 3，+512 B  ·  262144  →  89.2072</title><rect x="540.25" y="111.43913296016517" width="7.5" height="7.5" rx="0" fill="#b6451a"/></g><g><title>步长 3，+512 B  ·  524288  →  88.9267</title><rect x="589.75" y="111.85997507084326" width="7.5" height="7.5" rx="0" fill="#b6451a"/></g><g><title>步长 3，+512 B  ·  1048576  →  88.5363</title><rect x="639.25" y="112.44558412676541" width="7.5" height="7.5" rx="0" fill="#b6451a"/></g><line x1="432.0" y1="14" x2="456.0" y2="14" stroke="#456791" stroke-width="2.5" stroke-dasharray="none"/><g><title></title><path d="M444.0,9.2 l4.8,4.8 l-4.8,4.8 l-4.8,-4.8Z" fill="#456791" stroke="white" stroke-width="1"/></g><text x="464.0" y="18" font-weight="600" font-size="12.6" fill="#152c40" text-anchor="start">步长 1，+511 B</text><polyline points="49.00,55.72 148.00,56.40 247.00,55.95 296.50,56.45 346.00,54.98 395.50,53.35 445.00,57.34 494.50,51.56 544.00,54.22 593.50,62.02 643.00,57.65" fill="none" stroke="#456791" stroke-width="2.45" stroke-linejoin="round"/><g><title>步长 1，+511 B  ·  256  →  128.8537</title><path d="M49.0,50.96941444650227 l4.75,4.75 l-4.75,4.75 l-4.75,-4.75Z" fill="#456791" stroke="white" stroke-width="1"/></g><g><title>步长 1，+511 B  ·  1024  →  128.3989</title><path d="M148.0,51.6515872869125 l4.75,4.75 l-4.75,4.75 l-4.75,-4.75Z" fill="#456791" stroke="white" stroke-width="1"/></g><g><title>步长 1，+511 B  ·  4096  →  128.6987</title><path d="M247.0,51.20190794741637 l4.75,4.75 l-4.75,4.75 l-4.75,-4.75Z" fill="#456791" stroke="white" stroke-width="1"/></g><g><title>步长 1，+511 B  ·  8192  →  128.3638</title><path d="M296.5,51.7043049574101 l4.75,4.75 l-4.75,4.75 l-4.75,-4.75Z" fill="#456791" stroke="white" stroke-width="1"/></g><g><title>步长 1，+511 B  ·  16384  →  129.3465</title><path d="M346.0,50.23030457015764 l4.75,4.75 l-4.75,4.75 l-4.75,-4.75Z" fill="#456791" stroke="white" stroke-width="1"/></g><g><title>步长 1，+511 B  ·  32768  →  130.4364</title><path d="M395.5,48.5953494759558 l4.75,4.75 l-4.75,4.75 l-4.75,-4.75Z" fill="#456791" stroke="white" stroke-width="1"/></g><g><title>步长 1，+511 B  ·  65536  →  127.7753</title><path d="M445.0,52.587071334782564 l4.75,4.75 l-4.75,4.75 l-4.75,-4.75Z" fill="#456791" stroke="white" stroke-width="1"/></g><g><title>步长 1，+511 B  ·  131072  →  131.6299</title><path d="M494.5,46.805159854333255 l4.75,4.75 l-4.75,4.75 l-4.75,-4.75Z" fill="#456791" stroke="white" stroke-width="1"/></g><g><title>步长 1，+511 B  ·  262144  →  129.8536</title><path d="M544.0,49.46958200117581 l4.75,4.75 l-4.75,4.75 l-4.75,-4.75Z" fill="#456791" stroke="white" stroke-width="1"/></g><g><title>步长 1，+511 B  ·  524288  →  124.6515</title><path d="M593.5,57.27276814903466 l4.75,4.75 l-4.75,4.75 l-4.75,-4.75Z" fill="#456791" stroke="white" stroke-width="1"/></g><g><title>步长 1，+511 B  ·  1048576  →  127.5662</title><path d="M643.0,52.90067218082913 l4.75,4.75 l-4.75,4.75 l-4.75,-4.75Z" fill="#456791" stroke="white" stroke-width="1"/></g></svg></div><div class="caption">两条实测偏移曲线用步长 3。蓝线保留步长 1 作参照。每点 48 个区组。横轴为对数，K 表示 KiB。</div><div class="twrap compact"><table><thead><tr><th class="lf">每段长度</th><th class="nr">顺序，步长 1</th><th class="nr">步长 3</th><th class="nr">步长 127</th></tr></thead><tbody><tr><td class="lf">4 KiB</td><td class="nr">0.674×</td><td class="nr">0.989×</td><td class="nr">0.991×</td></tr><tr><td class="lf">32 KiB</td><td class="nr">0.671×</td><td class="nr">0.958×</td><td class="nr">0.928×</td></tr><tr><td class="lf">64 KiB</td><td class="nr">0.677×</td><td class="nr down">0.813×</td><td class="nr down">0.810×</td></tr><tr><td class="lf">256 KiB</td><td class="nr">0.679×</td><td class="nr">0.707×</td><td class="nr">0.699×</td></tr><tr><td class="lf">1 MiB</td><td class="nr">0.674×</td><td class="nr">0.677×</td><td class="nr">0.680×</td></tr></tbody></table></div><div class="caption">表内统一为 +512 B / +511 B 的配对倍率。段数很少时，不同步长取模后可能相同。例如 4 段时，3 与 127 都等价于逆序。</div><p>在 4 KiB 段里，步长从 1 改为 3，+511 B 从 128.7 掉到 82.9 GB/s，+512 B 从 87.3 降到 83.3 GB/s。两者打平主要因为快路径丢失了优势。</p><div class="box "><b>事先写下的预测通过了这组测试</b><div>预先选 0.85× 作“差距明显”的阈值。两种跳读步长均在已测的 64 KiB 档首次低于阈值，256 KiB 档也都低于阈值。结果支持连续访问历史有影响。64 KiB 只是本次扫描点，不能称为预取器窗口长度。</div></div><h3>64 MiB 上，段长的影响仍然可见</h3><p>以步长 3 为例，4 KiB、64 KiB、1 MiB 三档的 +512 / +511 是 0.982、0.958、0.891×。对应的 +511 B 版本只有 16.1、36.6、45.7 GB/s。实际优化要以最快的正常连续输入为标准。</p></div>
       <footer><div class="ql"><span>只改段间访问次序，段内保持连续。预测记录见 evidence/hypotheses.md。</span><button class="evidence" type="button" data-find="walk">walk</button><button class="evidence" type="button" data-find="segments">segments</button></div>
-      <div class="number">12 <small>/ 21</small></div></footer>
+      <div class="number">12 <small>/ 37</small></div></footer>
       </section><section id="p13" class="sheet shrink" aria-labelledby="hd13">
       <header><b><i></i>ZEN 4　向量计算优化指南</b><span>RYZEN 7 8745H　／　单线程实测</span></header>
       <div class="inner"><div class="kicker">多读一个字节  /  13</div>
       <h2 id="hd13">哪些解释经不起对照</h2><div class="deck">改变访问的时间和距离，可以重复改变吞吐。要把某个现象归给一款具体的硬件预取器，还缺直接观测。下面保留了命中与失手的预测。</div>
       <h3>每行在 +512 B 字节前再插一次 +256 B 操作</h3><div class="graph"><svg class="fig" viewBox="0 0 680 115" role="img" aria-label="4 MiB。对照是特意选出的慢循环。T0 1.434 倍，T1 接近持平。" xmlns="http://www.w3.org/2000/svg"><title>4 MiB。对照是特意选出的慢循环。T0 1.434 倍，T1 接近持平。</title><text x="0" y="20.55" font-weight="550" font-size="13.2" fill="#152c40" text-anchor="start">PREFETCHT0</text><rect x="155" y="8.940000000000001" width="437.0" height="14.850000000000001" rx="2" fill="#eff3f4"/><rect x="155" y="8.940000000000001" width="417.85121687388494" height="14.850000000000001" rx="2" fill="#007567"/><text x="672" y="20.55" font-weight="680" font-size="13.7" fill="#007567" text-anchor="end">1.434×</text><text x="0" y="47.55" font-weight="550" font-size="13.2" fill="#152c40" text-anchor="start">真实字节加载</text><rect x="155" y="35.94" width="437.0" height="14.850000000000001" rx="2" fill="#eff3f4"/><rect x="155" y="35.94" width="373.9806183529153" height="14.850000000000001" rx="2" fill="#007567"/><text x="672" y="47.55" font-weight="680" font-size="13.7" fill="#007567" text-anchor="end">1.284×</text><text x="0" y="74.55" font-weight="550" font-size="13.2" fill="#152c40" text-anchor="start">仅计算地址 LEA</text><rect x="155" y="62.94" width="437.0" height="14.850000000000001" rx="2" fill="#eff3f4"/><rect x="155" y="62.94" width="302.5851108066965" height="14.850000000000001" rx="2" fill="#456791"/><text x="672" y="74.55" font-weight="680" font-size="13.7" fill="#456791" text-anchor="end">1.039×</text><text x="0" y="101.55" font-weight="550" font-size="13.2" fill="#152c40" text-anchor="start">PREFETCHT1</text><rect x="155" y="89.94" width="437.0" height="14.850000000000001" rx="2" fill="#eff3f4"/><rect x="155" y="89.94" width="294.0565754681713" height="14.850000000000001" rx="2" fill="#456791"/><text x="672" y="101.55" font-weight="680" font-size="13.7" fill="#456791" text-anchor="end">1.009×</text><line x1="446.3333333333333" y1="1" x2="446.3333333333333" y2="114" stroke="#526679" stroke-width="1.2" stroke-dasharray="3 3"/></svg></div><div class="caption">分母固定为已经变慢的 +512 B 版本。1.434× 表示从该慢点恢复。AMD 将 T0 列为包含 L1 的提示目标，T1/T2 的目标不含 L1。提示不保证一次具体取数。见 <a href="https://www.numberworld.org/blogs/2024_8_7_zen5_avx512_teardown/57647_zen4_sog.pdf#page=42">AMD 57647 §2.13</a>。</div><h3>预测一　相邻访问的最大前跳能解释边界吗</h3><p>在主读第 i 行前，先对 i+m 发提示或读字节，再读 i+d 的字节。若前跳超过 8 行就触发下降，d 从 5 扫到 18 时，最大相邻跌幅应在 m+9。16 格只命中 4 格。</p><div class="twrap compact"><table><thead><tr><th class="lf">m，单位为行</th><th class="nr">0</th><th class="nr">1</th><th class="nr">2</th><th class="nr">3</th><th class="nr">4</th><th class="nr">5</th><th class="nr">6</th><th class="nr">7</th></tr></thead><tbody><tr><td class="lf">预测 d</td><td class="nr">9</td><td class="nr">10</td><td class="nr">11</td><td class="nr">12</td><td class="nr">13</td><td class="nr">14</td><td class="nr">15</td><td class="nr">16</td></tr><tr><td class="lf">T0 实测</td><td class="nr up">9</td><td class="nr">9</td><td class="nr">10</td><td class="nr">10</td><td class="nr">10</td><td class="nr">11</td><td class="nr">10</td><td class="nr">10</td></tr><tr><td class="lf">字节实测</td><td class="nr up">9</td><td class="nr up">10</td><td class="nr up">11</td><td class="nr">10</td><td class="nr">10</td><td class="nr">9</td><td class="nr">10</td><td class="nr">10</td></tr></tbody></table></div><h3>预测二　偶尔跨过边界会持续拖慢吗</h3><p>在 4 MiB 中，每 64 行只改一次，从 +511 改到 +512。预测倍率低于 0.90，实测 1.005×。反向改变为 1.084×。再换四个插入位置，反向倍率依次为 1.083×、1.102×、0.996×、1.115×。第 3 个位置的原始基线已经快，促成了第 10 页的等值基址实验。</p><div class="box blue"><b>仍然可能的机制</b><div>AMD 公开了多种 L1、L2 预取机制。预取、请求并行度和调度时机都能与部分现象相容。全零掩码的附加加载从 +448 改为 +512，4 MiB 仍跌到 0.697×。架构上无需返回源字节，无法据此判断物理请求是否发生。</div></div><h3>不要用屏障换取漂亮的倍率</h3><p>64 MiB 的另一项对照里，每 256 B 加一条 MFENCE，带字节和不带字节两版的倍率由 1.092× 降到 1.003×。普通版也从 40.1 跌到 2.0 GB/s。人为限制并行会改变现象，却让整体性能变坏。</p></div>
       <footer><div class="ql"><span><a href="https://www.numberworld.org/blogs/2024_8_7_zen5_avx512_teardown/57647_zen4_sog.pdf#page=41">AMD 57647 §2.13</a>　探索过程先记录预测，再测新条件。</span><button class="evidence" type="button" data-find="phase">phase</button><button class="evidence" type="button" data-find="bridge">bridge</button><button class="evidence" type="button" data-find="pulse">pulse</button><button class="evidence" type="button" data-find="periodic">periodic</button><button class="evidence" type="button" data-find="mask">mask</button><button class="evidence" type="button" data-find="fences">fences</button></div>
-      <div class="number">13 <small>/ 21</small></div></footer>
+      <div class="number">13 <small>/ 37</small></div></footer>
       </section><section id="p14" class="sheet " aria-labelledby="hd14">
       <header><b><i></i>ZEN 4　向量计算优化指南</b><span>RYZEN 7 8745H　／　单线程实测</span></header>
       <div class="inner"><div class="kicker">访存布局  /  14</div>
       <h2 id="hd14">把整个起点挪 1 B 会怎样</h2><div class="deck">这里没有额外加载。指针整体改到 p+d，读取长度仍是 n。把前 64 B 复制到末尾，测试中的每个数组都是同一组数据的循环移位，求和答案保持一致。</div>
       <div class="graph"><svg class="fig" viewBox="0 0 680 150" role="img" aria-label="每格 32 字节。起点偏移 1 字节跨过 32 字节边界。偏移 32 字节仍然按 32 字节对齐。" xmlns="http://www.w3.org/2000/svg"><title>每格 32 字节。起点偏移 1 字节跨过 32 字节边界。偏移 32 字节仍然按 32 字节对齐。</title><text x="0" y="23" font-weight="650" font-size="13" fill="#152c40" text-anchor="start">+0 B</text><rect x="114" y="6" width="128" height="25" rx="2" fill="#e9eff1"/><rect x="244" y="6" width="128" height="25" rx="2" fill="#e9eff1"/><rect x="374" y="6" width="128" height="25" rx="2" fill="#e9eff1"/><rect x="504" y="6" width="128" height="25" rx="2" fill="#e9eff1"/><rect x="114.0" y="10" width="128" height="17" rx="1" fill="#007567"/><rect x="244.0" y="10" width="128" height="17" rx="1" fill="#456791"/><line x1="113" y1="2" x2="113" y2="35" stroke="#526679" stroke-width="1" stroke-dasharray="2 2"/><line x1="243" y1="2" x2="243" y2="35" stroke="#526679" stroke-width="1" stroke-dasharray="2 2"/><line x1="373" y1="2" x2="373" y2="35" stroke="#526679" stroke-width="1" stroke-dasharray="2 2"/><line x1="503" y1="2" x2="503" y2="35" stroke="#526679" stroke-width="1" stroke-dasharray="2 2"/><line x1="633" y1="2" x2="633" y2="35" stroke="#526679" stroke-width="1" stroke-dasharray="2 2"/><text x="0" y="69" font-weight="650" font-size="13" fill="#152c40" text-anchor="start">+1 B</text><rect x="114" y="52" width="128" height="25" rx="2" fill="#e9eff1"/><rect x="244" y="52" width="128" height="25" rx="2" fill="#e9eff1"/><rect x="374" y="52" width="128" height="25" rx="2" fill="#e9eff1"/><rect x="504" y="52" width="128" height="25" rx="2" fill="#e9eff1"/><rect x="118.0625" y="56" width="128" height="17" rx="1" fill="#b6451a"/><rect x="248.0625" y="56" width="128" height="17" rx="1" fill="#b6451a"/><line x1="113" y1="48" x2="113" y2="81" stroke="#526679" stroke-width="1" stroke-dasharray="2 2"/><line x1="243" y1="48" x2="243" y2="81" stroke="#526679" stroke-width="1" stroke-dasharray="2 2"/><line x1="373" y1="48" x2="373" y2="81" stroke="#526679" stroke-width="1" stroke-dasharray="2 2"/><line x1="503" y1="48" x2="503" y2="81" stroke="#526679" stroke-width="1" stroke-dasharray="2 2"/><line x1="633" y1="48" x2="633" y2="81" stroke="#526679" stroke-width="1" stroke-dasharray="2 2"/><text x="0" y="115" font-weight="650" font-size="13" fill="#152c40" text-anchor="start">+32 B</text><rect x="114" y="98" width="128" height="25" rx="2" fill="#e9eff1"/><rect x="244" y="98" width="128" height="25" rx="2" fill="#e9eff1"/><rect x="374" y="98" width="128" height="25" rx="2" fill="#e9eff1"/><rect x="504" y="98" width="128" height="25" rx="2" fill="#e9eff1"/><rect x="244.0" y="102" width="128" height="17" rx="1" fill="#007567"/><rect x="374.0" y="102" width="128" height="17" rx="1" fill="#456791"/><line x1="113" y1="94" x2="113" y2="127" stroke="#526679" stroke-width="1" stroke-dasharray="2 2"/><line x1="243" y1="94" x2="243" y2="127" stroke="#526679" stroke-width="1" stroke-dasharray="2 2"/><line x1="373" y1="94" x2="373" y2="127" stroke="#526679" stroke-width="1" stroke-dasharray="2 2"/><line x1="503" y1="94" x2="503" y2="127" stroke="#526679" stroke-width="1" stroke-dasharray="2 2"/><line x1="633" y1="94" x2="633" y2="127" stroke="#526679" stroke-width="1" stroke-dasharray="2 2"/><text x="113" y="144" font-weight="450" font-size="11.5" fill="#526679" text-anchor="middle">0</text><text x="243" y="144" font-weight="450" font-size="11.5" fill="#526679" text-anchor="middle">32</text><text x="373" y="144" font-weight="450" font-size="11.5" fill="#526679" text-anchor="middle">64</text><text x="503" y="144" font-weight="450" font-size="11.5" fill="#526679" text-anchor="middle">96</text><text x="633" y="144" font-weight="450" font-size="11.5" fill="#526679" text-anchor="middle">128</text></svg></div><div class="caption">每个色块代表 32 B。d = 32 时，64 B 读取会跨缓存行，但仍可分成两个对齐的 32 B 部分。d = 1 时两个部分都失去自然对齐。见 <a href="https://www.numberworld.org/blogs/2024_8_7_zen5_avx512_teardown/57647_zen4_sog.pdf#page=18">AMD 57647 §2.6.2.2</a>。</div><h3>移动后的 ZMM / 同一 ZMM 实现的对齐基线</h3><div class="twrap compact"><table><thead><tr><th class="lf">工作集与算法</th><th class="nr">+1 B</th><th class="nr">+16 B</th><th class="nr">+31 B</th><th class="nr">+32 B</th><th class="nr">+33 B</th><th class="nr">+64 B</th></tr></thead><tbody><tr><td class="lf">8 KiB 纯读</td><td class="nr down">0.627×</td><td class="nr down">0.651×</td><td class="nr down">0.624×</td><td class="nr">0.966×</td><td class="nr down">0.624×</td><td class="nr">1.000×</td></tr><tr><td class="lf">8 KiB 字节和</td><td class="nr down">0.823×</td><td class="nr down">0.853×</td><td class="nr down">0.816×</td><td class="nr">0.998×</td><td class="nr down">0.822×</td><td class="nr">0.999×</td></tr><tr><td class="lf">4 MiB 字节和</td><td class="nr">0.951×</td><td class="nr">0.955×</td><td class="nr">0.951×</td><td class="nr">0.997×</td><td class="nr">0.956×</td><td class="nr">1.001×</td></tr><tr><td class="lf">64 MiB 纯读</td><td class="nr">1.088×</td><td class="nr">1.085×</td><td class="nr">1.084×</td><td class="nr">1.058×</td><td class="nr">1.054×</td><td class="nr">0.975×</td></tr><tr><td class="lf">64 MiB 字节和</td><td class="nr">1.039×</td><td class="nr">1.035×</td><td class="nr">1.031×</td><td class="nr">1.016×</td><td class="nr">1.075×</td><td class="nr">1.005×</td></tr></tbody></table></div><div class="caption">每格 80 个区组。纯读用 VMOVDQU64，真实求和为含内存操作数的 VPSADBW，均可接受未按向量宽度对齐的地址。</div><p>热数组中，+1 B 的字节和慢 17.7%，没有达到预先预测的 20% 损失。+32 B 几乎不变。64 MiB 时，+1 B 和 +32 B 分别快了 3.9% 和 1.6%，只有前者超过预先选定的 3% 门槛。</p><div class="box "><b>能控制分配时，优先让热数据按 32 B 对齐</b><div>需要整行写入或明确使用 64 B 对齐指令时再满足 64 B 约束。未知对齐用 loadu 或合法的非对齐内存操作数。大数组的 +1 B 字节和相对对齐 YMM 为 0.998×，不值得为它主动错位。</div></div><div class="caption">实测既没有越界，也没有把错误对齐的指针传给要求对齐的内建函数。末尾补首行只为制造等价测试输入。</div><h3>先检查“偏移只有 1 B”究竟指什么</h3><p>额外探针改 1 B，改变的是另一条读取访问哪一行。把主输入挪 1 B，改变的是所有向量的对齐。两者在 4 MiB 时分别得到 0.660× 和 0.975× 的纯读结果，不能混为一种惩罚。</p></div>
       <footer><div class="ql"><span>逐项检查过所有移位的求和答案。支持标量尾部的接口见第 19 页。</span><button class="evidence" type="button" data-find="alignment">alignment</button><button class="evidence" type="button" data-find="rotation">rotation</button></div>
-      <div class="number">14 <small>/ 21</small></div></footer>
+      <div class="number">14 <small>/ 37</small></div></footer>
       </section><section id="p15" class="sheet shrink" aria-labelledby="hd15">
       <header><b><i></i>ZEN 4　向量计算优化指南</b><span>RYZEN 7 8745H　／　单线程实测</span></header>
       <div class="inner"><div class="kicker">访存布局  /  15</div>
@@ -268,28 +273,28 @@ vmovdqu64 zmm5, [q]
 vpsadbw   zmm4, zmm5, [p]
 ; B，将第一条中的 q 和第二条中的 p 互换</pre><h3>先读当前块 / 先读前方块　4 MiB 的 ZMM 版</h3><div class="twrap compact"><table><thead><tr><th class="lf">距离 d</th><th class="nr">+448</th><th class="nr">+480</th><th class="nr">+511</th><th class="nr">+512</th><th class="nr">+513</th><th class="nr">+544</th><th class="nr">+576</th></tr></thead><tbody><tr><td class="lf">吞吐比</td><td class="nr">1.009×</td><td class="nr">1.111×</td><td class="nr">1.004×</td><td class="nr up">1.185×</td><td class="nr">1.007×</td><td class="nr">1.136×</td><td class="nr">1.129×</td></tr></tbody></table></div><div class="caption">每格 72 个区组。逐列只比较相同 d 的两种指令安排。d 改变时输入对、对齐与数值都可能改变。+511 到 +513 的局部差异，不足以断言只有 +512 值得处理。</div><h3>固定 d = 512，可把前一次的结果留在寄存器</h3><div class="graph"><svg class="fig" viewBox="0 0 680 130" role="img" aria-label="每轮前方的 512 B 在下一轮成为当前块，可通过 8 个 ZMM 寄存器复用。" xmlns="http://www.w3.org/2000/svg"><title>每轮前方的 512 B 在下一轮成为当前块，可通过 8 个 ZMM 寄存器复用。</title><text x="0" y="28" font-weight="650" font-size="13" fill="#152c40" text-anchor="start">循环 0</text><rect x="96" y="8" width="138" height="29" rx="2" fill="#456791"/><text x="165" y="27" font-weight="650" font-size="12.7" fill="#fff" text-anchor="middle">块 A · 当前</text><rect x="237" y="8" width="138" height="29" rx="2" fill="#007567"/><text x="306" y="27" font-weight="650" font-size="12.7" fill="#fff" text-anchor="middle">块 B · 向前</text><text x="0" y="71" font-weight="650" font-size="13" fill="#152c40" text-anchor="start">循环 1</text><rect x="237" y="51" width="138" height="29" rx="2" fill="#456791"/><text x="306" y="70" font-weight="650" font-size="12.7" fill="#fff" text-anchor="middle">块 B · 当前</text><line x1="306" y1="37" x2="306" y2="51" stroke="#152c40" stroke-width="2" stroke-dasharray="none"/><rect x="378" y="51" width="138" height="29" rx="2" fill="#007567"/><text x="447" y="70" font-weight="650" font-size="12.7" fill="#fff" text-anchor="middle">块 C · 向前</text><text x="0" y="114" font-weight="650" font-size="13" fill="#152c40" text-anchor="start">循环 2</text><rect x="378" y="94" width="138" height="29" rx="2" fill="#456791"/><text x="447" y="113" font-weight="650" font-size="12.7" fill="#fff" text-anchor="middle">块 C · 当前</text><line x1="447" y1="80" x2="447" y2="94" stroke="#152c40" stroke-width="2" stroke-dasharray="none"/><rect x="519" y="94" width="138" height="29" rx="2" fill="#007567"/><text x="588" y="113" font-weight="650" font-size="12.7" fill="#fff" text-anchor="middle">块 D · 向前</text></svg></div><p>每块 512 B。先装入 A，读 B 时完成 A 与 B 的比较，再保留 B 给下一轮。八个 ZMM 足以装下一块。以先读前方块为基线，汇编复用版在 8 KiB 为 1.493×、4 MiB 为 1.204×。若改用先读当前块做基线，4 MiB 只剩 1.016×。</p><div class="twrap compact"><table><thead><tr><th class="lf">C++ 复用开 / 关</th><th class="nr">8 KiB</th><th class="nr">256 KiB</th><th class="nr">4 MiB</th><th class="nr">64 MiB</th></tr></thead><tbody><tr><td class="lf">GCC</td><td class="nr">1.102×</td><td class="nr">1.001×</td><td class="nr">0.992×</td><td class="nr">0.991×</td></tr><tr><td class="lf">Clang</td><td class="nr">1.000×</td><td class="nr">1.002×</td><td class="nr">0.985×</td><td class="nr">0.931×</td></tr></tbody></table></div><div class="box "><b>编译器也可能改变加载安排</b><div>两种 C++ 写法没有固定机器指令次序。请用最终二进制对比 sad512 的 true 与 false。Clang 的 64 MiB 结果尤其不支持盲开复用。</div></div><div class="caption">容量跨到 64 MiB 时，汇编的先读当前块 / 先读前方块仍为 1.111×，而复用 / 先读当前块为 0.994×。检查读取顺序，往往比额外保留八个寄存器更简单。</div></div>
       <footer><div class="ql"><span>本节容量以比较对数计，需要另有 d 字节可读。</span><button class="evidence" type="button" data-find="sad">sad</button><button class="evidence" type="button" data-find="sadlag">sadlag</button><button class="evidence" type="button" data-find="nativeint_clang">nativeint_clang</button><button class="evidence" type="button" data-find="nativeint_gcc">nativeint_gcc</button></div>
-      <div class="number">15 <small>/ 21</small></div></footer>
+      <div class="number">15 <small>/ 37</small></div></footer>
       </section><section id="p16" class="sheet shrink" aria-labelledby="hd16">
       <header><b><i></i>ZEN 4　向量计算优化指南</b><span>RYZEN 7 8745H　／　单线程实测</span></header>
       <div class="inner"><div class="kicker">访存布局  /  16</div>
       <h2 id="hd16">有输入也有输出，再查 4 KiB 地址别名</h2><div class="deck">双缓冲区掉速时，比较的是相邻的写和读。只看两个数组的起点是否页对齐，很可能盯错位置。前面纯读的现象不需要任何输出写入。</div>
       <div class="graph"><svg class="fig" viewBox="0 0 680 109" role="img" aria-label="前一次写和后续读即使分属不同页，也可能具有相同页内偏移。" xmlns="http://www.w3.org/2000/svg"><title>前一次写和后续读即使分属不同页，也可能具有相同页内偏移。</title><text x="0" y="25" font-weight="650" font-size="12.5" fill="#152c40" text-anchor="start">读入第 i+k 块</text><rect x="150" y="6" width="60" height="28" rx="2" fill="#e6eef2"/><rect x="213" y="6" width="60" height="28" rx="2" fill="#e6eef2"/><rect x="276" y="6" width="60" height="28" rx="2" fill="#e6eef2"/><rect x="339" y="6" width="60" height="28" rx="2" fill="#e6eef2"/><rect x="402" y="6" width="60" height="28" rx="2" fill="#456791"/><text x="432" y="25" font-weight="600" font-size="11.5" fill="#fff" text-anchor="middle">同偏移</text><rect x="465" y="6" width="60" height="28" rx="2" fill="#e6eef2"/><rect x="528" y="6" width="60" height="28" rx="2" fill="#e6eef2"/><rect x="591" y="6" width="60" height="28" rx="2" fill="#e6eef2"/><text x="0" y="71" font-weight="650" font-size="12.5" fill="#152c40" text-anchor="start">写出第 i 块</text><rect x="150" y="52" width="60" height="28" rx="2" fill="#e6eef2"/><rect x="213" y="52" width="60" height="28" rx="2" fill="#e6eef2"/><rect x="276" y="52" width="60" height="28" rx="2" fill="#e6eef2"/><rect x="339" y="52" width="60" height="28" rx="2" fill="#e6eef2"/><rect x="402" y="52" width="60" height="28" rx="2" fill="#b6451a"/><text x="432" y="71" font-weight="600" font-size="11.5" fill="#fff" text-anchor="middle">同偏移</text><rect x="465" y="52" width="60" height="28" rx="2" fill="#e6eef2"/><rect x="528" y="52" width="60" height="28" rx="2" fill="#e6eef2"/><rect x="591" y="52" width="60" height="28" rx="2" fill="#e6eef2"/><line x1="432" y1="34" x2="432" y2="52" stroke="#152c40" stroke-width="1.7" stroke-dasharray="3 2"/><text x="150" y="102" font-weight="450" font-size="12" fill="#526679" text-anchor="start">同一列表示相同页内位置，两块数据实际分属不同页。</text></svg></div><h3>预测慢点　先读 k 个块，随后写 i、读 i+k</h3><p>每块 64 B，令 d 为输出起点减输入起点在页内的相对偏移。正向时，前一次写在 d + 64i，后一次读在 64(i+k)。取模 4096 后两者相等，就得到候选位置 <b>d ≡ +64k</b>。反向处理则为 <b>d ≡ −64k</b>。</p><p>AMD 说明存储到加载转发会检查低 12 位，实际转发还要求早先的写覆盖所读字节。实验中数据完全分离。时间特征支持假依赖解释，不能证明真的发生了数据转发。见 <a href="https://www.numberworld.org/blogs/2024_8_7_zen5_avx512_teardown/57647_zen4_sog.pdf#page=39">AMD 57647 §2.12</a>。</p><div class="twrap "><table><thead><tr><th class="lf">2 KiB 独立缓冲区</th><th class="nr">最慢位置命中</th><th class="nr">预测点低于对照的 40%</th></tr></thead><tbody><tr><td class="lf">预先选出有明显慢点的页对</td><td class="nr">168 / 168</td><td class="nr">168 / 168</td></tr><tr><td class="lf">普通对照页对</td><td class="nr">31 / 168</td><td class="nr">0 / 168</td></tr></tbody></table></div><div class="caption">上轮研究以 7 个新 k 值、正反两方向、3 类操作和 4 次进程启动组成 168 条曲线。同次启动共用页对。筛选过的异常组用于检验位置预测，不能据此估计普通内存分配的发生概率。</div><h3>需要逐字节写回时，怎么处理</h3><p>若数组互不重叠且结果不依赖顺序，试按地址选择方向。示例将输出相对输入的差折回 0–4095 B，落在 1–2047 B 时后退，其余正向。160 组伪随机偏移中，固定正向 ZMM 有 27 组不到对照的一半，按方向版本为 0 组。</p><div class="box warm"><b>读、算、写可以分别选宽度</b><div>保留 ZMM 计算和写回，只把读取拆成两次 YMM 再合并。+64 B 的预选慢页对有 12.17× 恢复，对照页对却只有 0.999×。先确认程序确有这种异常。部分重叠的缓冲区不适用。</div></div><h3>例子　k = 5 为什么要看 +320 B</h3><p>假设输入起点在页内 1024 B，写出的第 0 块位于另一个页的 1344 B，下一次读取是输入的第 5 块，也在页内 1344 B。两个地址页内相等。反转遍历后再查 −320 B。若输入输出本来就有真实依赖，必须先保证语义允许这种变更。</p></div>
       <footer><div class="ql"><span>历史证据　previous/Zen4-investigation.md 第 1–5 节及旧包的 holdout、matched、application。</span></div>
-      <div class="number">16 <small>/ 21</small></div></footer>
+      <div class="number">16 <small>/ 37</small></div></footer>
       </section><section id="p17" class="sheet shrink" aria-labelledby="hd17">
       <header><b><i></i>ZEN 4　向量计算优化指南</b><span>RYZEN 7 8745H　／　单线程实测</span></header>
       <div class="inner"><div class="kicker">访存布局  /  17</div>
       <h2 id="hd17">输出多久会被再用</h2><div class="deck">逐字节计数并写出时，先问下一步是否立刻消费结果。整行连续写完就丢给下游的大块输出，值得测试非临时写入。热循环反复用同一小块时要格外谨慎。</div>
       <h3>YMM 非临时写入 / YMM 普通写入</h3><div class="graph"><svg class="fig" viewBox="0 0 680 200" role="img" aria-label="不同容量的非临时写入吞吐比，是否马上读回会改变收益。" xmlns="http://www.w3.org/2000/svg"><title>不同容量的非临时写入吞吐比，是否马上读回会改变收益。</title><line x1="49" y1="171.0" x2="643" y2="171.0" stroke="#d5dfe3" stroke-width="1" stroke-dasharray="none"/><text x="40" y="175.0" font-weight="450" font-size="11.2" fill="#526679" text-anchor="end">0.00×</text><line x1="49" y1="138.0" x2="643" y2="138.0" stroke="#d5dfe3" stroke-width="1" stroke-dasharray="none"/><text x="40" y="142.0" font-weight="450" font-size="11.2" fill="#526679" text-anchor="end">0.50×</text><line x1="49" y1="105.0" x2="643" y2="105.0" stroke="#526679" stroke-width="1" stroke-dasharray="5 3"/><text x="40" y="109.0" font-weight="450" font-size="11.2" fill="#526679" text-anchor="end">1.00×</text><line x1="49" y1="72.0" x2="643" y2="72.0" stroke="#d5dfe3" stroke-width="1" stroke-dasharray="none"/><text x="40" y="76.0" font-weight="450" font-size="11.2" fill="#526679" text-anchor="end">1.50×</text><line x1="49" y1="39.0" x2="643" y2="39.0" stroke="#d5dfe3" stroke-width="1" stroke-dasharray="none"/><text x="40" y="43.0" font-weight="450" font-size="11.2" fill="#526679" text-anchor="end">2.00×</text><line x1="49.0" y1="171" x2="49.0" y2="175" stroke="#526679" stroke-width="1" stroke-dasharray="none"/><text x="49.0" y="192" font-weight="500" font-size="11.7" fill="#526679" text-anchor="middle">8 KiB</text><line x1="277.46153846153845" y1="171" x2="277.46153846153845" y2="175" stroke="#526679" stroke-width="1" stroke-dasharray="none"/><text x="277.46153846153845" y="192" font-weight="500" font-size="11.7" fill="#526679" text-anchor="middle">256 KiB</text><line x1="460.2307692307692" y1="171" x2="460.2307692307692" y2="175" stroke="#526679" stroke-width="1" stroke-dasharray="none"/><text x="460.2307692307692" y="192" font-weight="500" font-size="11.7" fill="#526679" text-anchor="middle">4 MiB</text><line x1="551.6153846153846" y1="171" x2="551.6153846153846" y2="175" stroke="#526679" stroke-width="1" stroke-dasharray="none"/><text x="551.6153846153846" y="192" font-weight="500" font-size="11.7" fill="#526679" text-anchor="middle">16 MiB</text><line x1="643.0" y1="171" x2="643.0" y2="175" stroke="#526679" stroke-width="1" stroke-dasharray="none"/><text x="652.0" y="192" font-weight="500" font-size="11.7" fill="#526679" text-anchor="middle">64 MiB</text><line x1="12.0" y1="14" x2="36.0" y2="14" stroke="#007567" stroke-width="2.5" stroke-dasharray="none"/><g><title></title><circle cx="24.0" cy="14" r="3.8" fill="#007567" stroke="white" stroke-width="1.25"/></g><text x="44.0" y="18" font-weight="600" font-size="12.6" fill="#152c40" text-anchor="start">写完即结束</text><polyline points="49.00,158.39 277.46,131.47 460.23,102.69 551.62,57.08 643.00,54.05" fill="none" stroke="#007567" stroke-width="2.45" stroke-linejoin="round"/><g><title>写完即结束  ·  8  →  0.1910×</title><circle cx="49.0" cy="158.394" r="3.75" fill="#007567" stroke="white" stroke-width="1.25"/></g><g><title>写完即结束  ·  256  →  0.5990×</title><circle cx="277.46153846153845" cy="131.466" r="3.75" fill="#007567" stroke="white" stroke-width="1.25"/></g><g><title>写完即结束  ·  4096  →  1.0350×</title><circle cx="460.2307692307692" cy="102.69000000000001" r="3.75" fill="#007567" stroke="white" stroke-width="1.25"/></g><g><title>写完即结束  ·  16384  →  1.7260×</title><circle cx="551.6153846153846" cy="57.084" r="3.75" fill="#007567" stroke="white" stroke-width="1.25"/></g><g><title>写完即结束  ·  65536  →  1.7720×</title><circle cx="643.0" cy="54.048" r="3.75" fill="#007567" stroke="white" stroke-width="1.25"/></g><line x1="327.0" y1="14" x2="351.0" y2="14" stroke="#b6451a" stroke-width="2.5" stroke-dasharray="none"/><g><title></title><rect x="335.2" y="10.2" width="7.6" height="7.6" rx="0" fill="#b6451a"/></g><text x="359.0" y="18" font-weight="600" font-size="12.6" fill="#152c40" text-anchor="start">每轮随后读回求和</text><polyline points="49.00,164.60 277.46,143.41 460.23,122.09 551.62,83.55 643.00,73.72" fill="none" stroke="#b6451a" stroke-width="2.45" stroke-linejoin="round"/><g><title>每轮随后读回求和  ·  8  →  0.0970×</title><rect x="45.25" y="160.848" width="7.5" height="7.5" rx="0" fill="#b6451a"/></g><g><title>每轮随后读回求和  ·  256  →  0.4180×</title><rect x="273.71153846153845" y="139.662" width="7.5" height="7.5" rx="0" fill="#b6451a"/></g><g><title>每轮随后读回求和  ·  4096  →  0.7410×</title><rect x="456.4807692307692" y="118.344" width="7.5" height="7.5" rx="0" fill="#b6451a"/></g><g><title>每轮随后读回求和  ·  16384  →  1.3250×</title><rect x="547.8653846153846" y="79.8" width="7.5" height="7.5" rx="0" fill="#b6451a"/></g><g><title>每轮随后读回求和  ·  65536  →  1.4740×</title><rect x="639.25" y="69.96600000000001" width="7.5" height="7.5" rx="0" fill="#b6451a"/></g></svg></div><div class="caption">横轴为单个数组大小，对数刻度。两条线分别对比相同工作流下的普通写入。两种方法都包含相应的结束处理。</div><p>4 MiB 时，只计写出为 1.035×，把读回计入后降到 0.741×。64 MiB 时分别为 1.772×、1.474×。8 KiB 立刻读回只有 0.097×。具体交叉点依赖工作集与复用间隔。</p><pre aria-label="">zen4::count_bytes(src, dst, n, zen4::mode::stream);</pre><p>示例先用普通写入处理头部，按 64 B 对齐后用两次 32 B 流式写入填满整行，包含屏障和尾部处理。原地或 n 小于 128 时回退。128 是接口可行下限，不能当作性能阈值。跨线程发布仍要使用适当同步。</p><h3>多行交错时，顺手扫描行距</h3><div class="twrap compact"><table><thead><tr><th class="lf">64 MiB 总有效数据</th><th class="nr">行距 +64 B</th><th class="nr">行距 +512 B</th></tr></thead><tbody><tr><td class="lf">16 路交错，ZMM</td><td class="nr">3.47×</td><td class="nr">4.63×</td></tr><tr><td class="lf">8 路交错，ZMM</td><td class="nr">1.04×</td><td class="nr">该批未测</td></tr></tbody></table></div><div class="caption">上轮 padding 实验，在每行之间增加空白，分母是同路数、零填充的 ZMM。16 路每行有效内容 4 MiB。+512 B 四次启动的倍率从 1.73 到 12.75，波动很大。</div><div class="box "><b>优先尝试的变更</b><div>把连续方向放进内层循环，减少同时推进的行数。需要交错时，保留逻辑行宽，单独试几种物理行距，测完整程序。这也是纯读现象，无法靠读写假依赖解释。</div></div></div>
       <footer><div class="ql"><span>历史证据　旧包 application-results.csv、padding-results.csv。另见 <a href="https://www.numberworld.org/blogs/2024_8_7_zen5_avx512_teardown/57647_zen4_sog.pdf#page=42">AMD 57647 §2.13</a>。</span></div>
-      <div class="number">17 <small>/ 21</small></div></footer>
+      <div class="number">17 <small>/ 37</small></div></footer>
       </section><section id="p18" class="sheet shrink" aria-labelledby="hd18">
       <header><b><i></i>ZEN 4　向量计算优化指南</b><span>RYZEN 7 8745H　／　单线程实测</span></header>
       <div class="inner"><div class="kicker">完整程序  /  18</div>
       <h2 id="hd18">生命游戏先合并三行，再横移</h2><div class="deck">单条 VPTERNLOGD 的微基准无法替整盘更新选位宽。改变布尔网络，把需要跨向量移位的对象从三行减为两张位平面，收益更大。</div>
       <div class="graph"><svg class="fig" viewBox="0 0 680 134" role="img" aria-label="对九宫格按列累加，每列用低位和高位两个位平面编码。" xmlns="http://www.w3.org/2000/svg"><title>对九宫格按列累加，每列用低位和高位两个位平面编码。</title><rect x="19" y="3" width="37" height="37" rx="3" fill="#007567"/><text x="37" y="28" font-weight="650" font-size="16" fill="white" text-anchor="middle">1</text><rect x="60" y="3" width="37" height="37" rx="3" fill="#e4eaee"/><text x="78" y="28" font-weight="650" font-size="16" fill="#152c40" text-anchor="middle">0</text><rect x="101" y="3" width="37" height="37" rx="3" fill="#007567"/><text x="119" y="28" font-weight="650" font-size="16" fill="white" text-anchor="middle">1</text><rect x="19" y="44" width="37" height="37" rx="3" fill="#007567"/><text x="37" y="69" font-weight="650" font-size="16" fill="white" text-anchor="middle">1</text><rect x="60" y="44" width="37" height="37" rx="3" fill="#007567"/><text x="78" y="69" font-weight="650" font-size="16" fill="white" text-anchor="middle">1</text><rect x="101" y="44" width="37" height="37" rx="3" fill="#e4eaee"/><text x="119" y="69" font-weight="650" font-size="16" fill="#152c40" text-anchor="middle">0</text><rect x="19" y="85" width="37" height="37" rx="3" fill="#e4eaee"/><text x="37" y="110" font-weight="650" font-size="16" fill="#152c40" text-anchor="middle">0</text><rect x="60" y="85" width="37" height="37" rx="3" fill="#007567"/><text x="78" y="110" font-weight="650" font-size="16" fill="white" text-anchor="middle">1</text><rect x="101" y="85" width="37" height="37" rx="3" fill="#e4eaee"/><text x="119" y="110" font-weight="650" font-size="16" fill="#152c40" text-anchor="middle">0</text><text x="154" y="71" font-weight="450" font-size="24" fill="#152c40" text-anchor="start">→</text><text x="205" y="46" font-weight="640" font-size="13" fill="#152c40" text-anchor="start">低位 XOR</text><rect x="291" y="21" width="35" height="35" rx="3" fill="#007567"/><text x="308" y="45" font-weight="650" font-size="16" fill="white" text-anchor="middle">0</text><rect x="330" y="21" width="35" height="35" rx="3" fill="#007567"/><text x="347" y="45" font-weight="650" font-size="16" fill="white" text-anchor="middle">0</text><rect x="369" y="21" width="35" height="35" rx="3" fill="#007567"/><text x="386" y="45" font-weight="650" font-size="16" fill="white" text-anchor="middle">1</text><text x="205" y="93" font-weight="640" font-size="13" fill="#152c40" text-anchor="start">高位 MAJ</text><rect x="291" y="68" width="35" height="35" rx="3" fill="#456791"/><text x="308" y="92" font-weight="650" font-size="16" fill="white" text-anchor="middle">1</text><rect x="330" y="68" width="35" height="35" rx="3" fill="#456791"/><text x="347" y="92" font-weight="650" font-size="16" fill="white" text-anchor="middle">1</text><rect x="369" y="68" width="35" height="35" rx="3" fill="#456791"/><text x="386" y="92" font-weight="650" font-size="16" fill="white" text-anchor="middle">0</text><text x="433" y="35" font-weight="450" font-size="13" fill="#526679" text-anchor="start">每列的三格和</text><text x="433" y="63" font-weight="650" font-size="15" fill="#152c40" text-anchor="start">2      +      2      +      1      =      5</text><text x="433" y="91" font-weight="450" font-size="13.1" fill="#152c40" text-anchor="start">包含中心。下一代中心为 0。</text></svg></div><p>设北、中、南三行为 a、b、c。先求低位 a XOR b XOR c 和高位 (a AND b) OR (b AND c) OR (a AND c)。每列的三格和等于低位加两倍高位，之后只横移这两张平面。</p><p>把中心也算进九格总和 T。按 B3/S23 规则，下一代为 <b>(T = 3) 或者 (中心活且 T = 4)</b>。这样就不用显式减掉中心。边缘移位要从相邻字与相邻向量补位。</p><h3>4,096 × 512 环面棋盘，完整推进 32 代</h3><div class="twrap "><table><thead><tr><th class="lf">实现</th><th class="nr">GCC，Gcell/s</th><th class="nr">Clang，Gcell/s</th></tr></thead><tbody><tr><td class="lf">先移三行，YMM</td><td class="nr">116.94</td><td class="nr">128.07</td></tr><tr><td class="lf">先移三行，ZMM</td><td class="nr">142.57</td><td class="nr">147.52</td></tr><tr><td class="lf">先求列和，YMM</td><td class="nr">157.93</td><td class="nr">165.17</td></tr><tr><td class="lf">先求列和，ZMM</td><td class="nr up">183.56</td><td class="nr up">185.92</td></tr></tbody></table></div><div class="caption">每格 1 bit，单缓冲区 256 KiB，双缓冲。每种编译器、每种实现 96 次计时，计入水平与垂直回绕和换代。Gcell/s 指每秒十亿次完整格子更新。</div><div class="twrap compact"><table><thead><tr><th class="lf">只改一个因素，同轮配对</th><th class="nr">GCC</th><th class="nr">Clang</th></tr></thead><tbody><tr><td class="lf">保持 ZMM，先求列和 / 先移三行</td><td class="nr up">1.273×</td><td class="nr up">1.262×</td></tr><tr><td class="lf">保持列和，ZMM / YMM</td><td class="nr">1.130×</td><td class="nr">1.112×</td></tr><tr><td class="lf">保持列和，16 MiB 棋盘的 ZMM / YMM</td><td class="nr">1.007×</td><td class="nr">1.056×</td></tr></tbody></table></div><div class="box blue"><b>别拿最初的 147.35 直接相除</b><div>早期计数内核已备好每格的八个邻居。这里从整盘位图构造邻域，推进规则并回写。两者每格所做工作不同。本指南没有在 Xeon 上做同源对照。</div></div></div>
       <footer><div class="ql"><span>历史证据　旧包 life-results.csv 和 src/example.cpp。每轮终局对照，另有标量校验。</span></div>
-      <div class="number">18 <small>/ 21</small></div></footer>
+      <div class="number">18 <small>/ 37</small></div></footer>
       </section><section id="p19" class="sheet shrink" aria-labelledby="hd19">
       <header><b><i></i>ZEN 4　向量计算优化指南</b><span>RYZEN 7 8745H　／　单线程实测</span></header>
       <div class="inner"><div class="kicker">工程落地  /  19</div>
@@ -308,7 +313,7 @@ if (zenlife::supported()) {
     zenlife::Rule&lt;zenlife::Zmm, true&gt;::step(a, b, wCells, hCells);
 }</pre><p>计数输出与源同长，允许原地或完全分离，禁止部分重叠。棋盘需要两个分离缓冲区，行宽为 512 格的正整数倍，高度至少 3，每行无填充，低位在前。调用 step 前必须检查 supported()，不支持时由调用方选其他实现。</p><div class="box "><b>验证范围</b><div>新头文件在两套编译器下分别跑过 133,776 个数值检查和 24,590 个边界检查，并以禁用手写 SIMD 的构建再跑一遍。有限小数输入的平方和使用误差阈值。测试记录见 evidence/header-tests.txt。</div></div></div>
       <footer><div class="ql"><span>可直接编译 src/quick.cpp。另见 src/examples.cpp 和 src/boundary.cpp。</span></div>
-      <div class="number">19 <small>/ 21</small></div></footer>
+      <div class="number">19 <small>/ 37</small></div></footer>
       </section><section id="p20" class="sheet shrink" aria-labelledby="hd20">
       <header><b><i></i>ZEN 4　向量计算优化指南</b><span>RYZEN 7 8745H　／　单线程实测</span></header>
       <div class="inner"><div class="kicker">复现  /  20</div>
@@ -318,7 +323,7 @@ python lab.py analyze
 python lab.py audit
 python lab.py demo --cpu 4</pre><p>前三条用 Python 3.10+ 标准库即可，分别核对文件、重建统计和检查机器码。demo 要求兼容 Zen 4 的 Windows x64 与 MinGW-w64 g++，CPU 编号按本机可用逻辑核选择。重新测量的结果进入独立的 runs 子目录。</p><h3>按问题挑一个计划复跑</h3><div class="twrap compact"><table><thead><tr><th class="lf">命令，默认只重跑首个进程</th><th class="lf">能看到的对照</th></tr></thead><tbody><tr><td class="lf"><code>python lab.py run confirm</code></td><td class="lf">重复一字节、固定热区、YMM、空操作</td></tr><tr><td class="lf"><code>python lab.py run equal</code></td><td class="lf">等值地址与一位机器码差异</td></tr><tr><td class="lf"><code>python lab.py run steadyfp --all</code></td><td class="lf">Clang 限制外层展开与汇编重放</td></tr><tr><td class="lf"><code>python lab.py run rotation</code></td><td class="lf">同一组字节的起点移位</td></tr><tr><td class="lf"><code>python lab.py test</code></td><td class="lf">示例和内存边界，两套编译器</td></tr></tbody></table></div><div class="caption">steadyfp 需要 Clang。更多选项和自动向量化实验的工具链要求见实验包 README.md。</div><div class="box "><b>验收时看最慢的真实输入</b><div>同一程序与自己配对，先量环境波动。小于噪声的优势，优先保留简单写法。若某个版本只在预选慢地址上赢，再换一批普通分配，核对端到端耗时及尾部延迟。</div></div></div>
       <footer><div class="ql"><span>离线 HTML 可按页脚实验名定位数据。完整参数见 inventory.csv 与 plans/*.txt。</span></div>
-      <div class="number">20 <small>/ 21</small></div></footer>
+      <div class="number">20 <small>/ 37</small></div></footer>
       </section><section id="p21" class="sheet shrink" aria-labelledby="hd21">
       <header><b><i></i>ZEN 4　向量计算优化指南</b><span>RYZEN 7 8745H　／　单线程实测</span></header>
       <div class="inner"><div class="kicker">复现  /  21</div>
@@ -326,8 +331,869 @@ python lab.py demo --cpu 4</pre><p>前三条用 Python 3.10+ 标准库即可，�
       <div class="kpi"><div><strong>45</strong><span>本轮实验计划</span></div><div><strong>290</strong><span>进程启动次数</span></div><div><strong>262,876</strong><span>四次计时组成的配对区组</span></div></div><div class="caption">本轮 1,051,504 条计时，按编译器分开后为 3,996 个对照。初版计数、双缓冲区、生命游戏及最初的 112 轮属于另一个历史数据集，未加进上述总数。</div><h3>采样和单位</h3><p>每个进程只绑一个逻辑 CPU，分配并初始化私有内存。先全局预热，再将各对照打乱。一次区组执行 ABBA 或 BAAB，连续两轮互为反序。每次计时做足最小遍历量或至少一遍，末尾包含屏障。高精度计时用 QueryPerformanceCounter。部分复验每次计时前另预跑 1–2 遍。</p><pre aria-label="">每组倍率 = √[(tA₁ × tA₂) / (tB₁ × tB₂)]
 有效 GB/s = 有效字节数 × 遍历次数 / 测量秒数 / 10⁹</pre><p>主结果取各组倍率的中位数。两列速度各自先取中位数，直接相除未必等于配对倍率。重采样时以进程为单位，有放回地抽取原进程数，保留其全部区组，重复 10,000 次。区间只描述此机器已测条件的波动。</p><h3>哪些结论不能从这里推出</h3><p>纯读循环是显式汇编，返回遍历长度，不对数据做归约。真实整数及平方和内核另作数值对照。重复访问不计入有效字节。寄存器基准统计逻辑工作量。软件计时无法给出内存总线流量、队列占用或真实发射次序。</p><p>没有锁定频率、关闭后台程序或切换硬件预取器，未采到可定位这些路径的 AMD 硬件事件。部分条件是观察后挑选的。不能把同一台机器上的进程当成不同的芯片，也不能直接推广到所有 Zen 4、其他 Zen 世代或多线程带宽。</p><div class="box blue"><b>别把一次结果当成硬件常数</b><div>同一 ZMM 顺读与自己对照时，64 MiB 的配对中位数为 0.987×，中间 50% 约为 0.939–1.048×。选方案时还要看多次进程的方向和真实使用条件。</div></div><h3>查阅原始资料</h3><div class="caption"><a href="https://www.amd.com/content/dam/amd/en/documents/processor-tech-docs/software-optimization-guides/57647.zip">AMD Zen 4 软件优化指南 57647，官方压缩包</a>　<a href="https://www.numberworld.org/blogs/2024_8_7_zen5_avx512_teardown/57647_zen4_sog.pdf#page=1">可定位页码的 PDF 副本</a>。本报告采用 2023 年 4 月 Rev. 1.00 的第 18、34、39、41–42 页。工具链选项和指令语义在对应正文处直接链接。</div><div class="caption">本轮可追溯到 raw、plans、results 与 evidence。上轮原始记录、生成器和统计见 previous/Zen4-lab.zip。所列机制推断与厂商公开事实分列。</div></div>
       <footer><div class="ql"><span>Zen 4 向量计算优化指南　·　Ryzen 7 8745H 工程研究报告　·　2026 年 12 月</span></div>
-      <div class="number">21 <small>/ 21</small></div></footer>
-      </section><article id="data" class="no-print" aria-label="实验数据检索">
+      <div class="number">21 <small>/ 37</small></div></footer>
+      </section><section id="p22" class="sheet newer" aria-labelledby="hd22"><header><b><i></i>ZEN 4　向量计算优化指南</b><span>RYZEN 7 8745H　／　单线程实测</span></header>
+ <div class="inner"><div class="kicker">进阶实测　/　22</div><h2 id="hd22">筛选一批整数，先选对比较对象</h2><p class="deck">假设你拿到一列无符号整数，要按原顺序留下小于阈值的数。筛完还得保证结果之后的数据原样不动。这样的操作叫稳定筛选，常见于筛选编号、像素和日志记录。</p>
+<h3>同一份优化，为什么会有三个倍率？</h3>
+<p>Windows 单线程，256 KiB 的 32 位整数，每 4096 个数随机打乱，恰好留一半。下表的分子始终是同一份 512 位 C++ 筛选算法，先压紧到寄存器，再精确写出。每行单独配对，倍率按耗时计算。</p>
+<div class="twrap"><table class="compact">
+<thead>
+<tr>
+  <th>用哪种写法作基准</th>
+  <th style="text-align:right">GCC 15.2</th>
+  <th style="text-align:right">Clang 22.1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>普通循环，条件成立再写</td>
+  <td style="text-align:right">31.20×</td>
+  <td style="text-align:right">14.71×</td>
+</tr>
+<tr>
+  <td>AVX-512 直接压缩到内存</td>
+  <td style="text-align:right">16.22×</td>
+  <td style="text-align:right">18.31×</td>
+</tr>
+<tr>
+  <td>AVX2 查表，每批掩码写</td>
+  <td style="text-align:right">7.06×</td>
+  <td style="text-align:right">7.86×</td>
+</tr>
+<tr>
+  <td>AVX2 查表，预留尾段</td>
+  <td style="text-align:right"><strong>1.31×</strong></td>
+  <td style="text-align:right"><strong>1.56×</strong></td>
+</tr>
+<tr>
+  <td>256 位 AVX-512，先压紧再写</td>
+  <td style="text-align:right">1.43×</td>
+  <td style="text-align:right">1.51×</td>
+</tr>
+</tbody>
+</table></div><div class="ntchart"><b>同一个分子，换一组基准　／　Clang · Windows</b><div><span>直接压缩到内存</span><i><em style="width:100.0%;background:#007567"></em></i><strong>18.31×</strong></div><div><span>逐批掩码写</span><i><em style="width:42.92736209721464%;background:#007567"></em></i><strong>7.86×</strong></div><div><span>预留尾段</span><i><em style="width:8.5199344620426%;background:#007567"></em></i><strong>1.56×</strong></div></div>
+<p>如果已经有高效的 AVX2 实现，第四行最有参考价值。输入扩大到 64 MiB，第四行只剩 <strong>1.05× 和 1.09×</strong>。处理器花更多时间等数据，两套算法的算术差距就难以体现了。</p>
+<h3>先跑哪个版本</h3>
+<p>支持 AVX-512 时试 <code>zen4_select::less_than</code>。已有 AVX2 代码时试 <code>zen4_avx2::less_than</code>。两个函数都返回有效元素数，可原地筛选，也可使用不重叠的独立数组。输出按输入长度分配。先检查处理器和操作系统支持的指令，再调用相应版本。</p>
+<p>这里和下文都来自同一台 Ryzen 7 8745H。Windows 计时和 WSL2 线程计数是两种观察方式，不能当成两台独立机器。部分对照用固定输入反复扫描，不代表首次读取文件的速度。</p>
+</div>
+ <footer><div class="ql"><a href="https://github.com/JDK8u341/zen4-vector-lab/tree/v1.1.0/experiments/traits">实验索引</a>　realgcc-detail-win.csv · realclang-detail-win.csv · fairgcc-detail-win.csv · fairclang-detail-win.csv</div><div class="number">22 <small>/ 37</small></div></footer></section><section id="p23" class="sheet newer" aria-labelledby="hd23"><header><b><i></i>ZEN 4　向量计算优化指南</b><span>RYZEN 7 8745H　／　单线程实测</span></header>
+ <div class="inner"><div class="kicker">进阶实测　/　23</div><h2 id="hd23">压紧放在寄存器里，写回只写前缀</h2><p class="deck">用八个位置举例。输入 A B C D E F G H，留下 B、D、E、H。先把四个值挪到最前面，再写连续四项。写回时若还使用原掩码，结果就会留下空洞。</p>
+<h3>两种掩码，各管一步</h3>
+<div class="twrap"><table class="compact">
+<thead>
+<tr>
+  <th>从低位到高位</th>
+  <th>0</th>
+  <th>1</th>
+  <th>2</th>
+  <th>3</th>
+  <th>4</th>
+  <th>5</th>
+  <th>6</th>
+  <th>7</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>选择哪些元素</td>
+  <td>0</td>
+  <td>1</td>
+  <td>0</td>
+  <td>1</td>
+  <td>1</td>
+  <td>0</td>
+  <td>0</td>
+  <td>1</td>
+</tr>
+<tr>
+  <td>压紧后的内容</td>
+  <td>B</td>
+  <td>D</td>
+  <td>E</td>
+  <td>H</td>
+  <td>·</td>
+  <td>·</td>
+  <td>·</td>
+  <td>·</td>
+</tr>
+<tr>
+  <td>允许写入的位置</td>
+  <td>1</td>
+  <td>1</td>
+  <td>1</td>
+  <td>1</td>
+  <td>0</td>
+  <td>0</td>
+  <td>0</td>
+  <td>0</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>PEXT(k,k)</code> 按 k 中每一个 1 的位置提取 k 自己的位，恰好得到连续的低位 1。也可先数出 1 的个数，再用 <code>BZHI</code> 截取全 1 常量。两种办法都需要 BMI2。以下片段一次处理 16 个 32 位数，完整例子还会处理尾段。</p>
+<pre><code class="language-cpp">__mmask16 k = _mm512_cmplt_epu32_mask(x, limit);
+__m512i y = _mm512_mask_compress_epi32(x, k, x);
+__mmask16 prefix = _pext_u32(k, k);
+_mm512_mask_storeu_epi32(out + used, prefix, y);
+used += _mm_popcnt_u32(k);
+</code></pre>
+<h3>从字节到 64 位整数</h3>
+<p>固定为 ZMM，每组 256 个键的秩随机排列，256 KiB 输入，留一半。手写循环用清零式寄存器压缩和精确写回，对照是直接压缩写内存。数据类型改变时每个向量的元素数也变了。</p>
+<div class="twrap"><table class="compact">
+<thead>
+<tr>
+  <th>每元素位数</th>
+  <th style="text-align:right">8</th>
+  <th style="text-align:right">16</th>
+  <th style="text-align:right">32</th>
+  <th style="text-align:right">64</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Windows 压缩写改为两步</td>
+  <td style="text-align:right">29.06×</td>
+  <td style="text-align:right">19.22×</td>
+  <td style="text-align:right">13.33×</td>
+  <td style="text-align:right">10.28×</td>
+</tr>
+<tr>
+  <td>Windows 反向展开改为两步</td>
+  <td style="text-align:right">0.95×</td>
+  <td style="text-align:right">0.96×</td>
+  <td style="text-align:right">0.97×</td>
+  <td style="text-align:right">0.97×</td>
+</tr>
+</tbody>
+</table></div>
+<p>反向的 <code>VPEXPAND</code> 将紧凑输入填到指定位置。保留从内存直接展开的写法就很好。字节和 16 位压缩要求 AVX-512 VBMI2。不能把某个指令形式上的经验套用到相反方向。</p>
+</div>
+ <footer><div class="ql"><a href="https://github.com/JDK8u341/zen4-vector-lab/tree/v1.1.0/experiments/traits">实验索引</a>　zen4_select.hpp · exact-detail-win.csv · wide-detail-win.csv · expand-detail-win.csv</div><div class="number">23 <small>/ 37</small></div></footer></section><section id="p24" class="sheet newer" aria-labelledby="hd24"><header><b><i></i>ZEN 4　向量计算优化指南</b><span>RYZEN 7 8745H　／　单线程实测</span></header>
+ <div class="inner"><div class="kicker">进阶实测　/　24</div><h2 id="hd24">一条压缩写指令内部有多少工作</h2><p class="deck">硬件能把一条机器指令分解成多个操作。我们固定输入和掩码，在循环中重复八次目标指令，用同样的空循环扣除控制开销。下表列的是 WSL2 退休操作事件的差值，每条指令取整。</p>
+<div class="twrap"><table class="compact">
+<thead>
+<tr>
+  <th>512 位寄存器</th>
+  <th style="text-align:right">8 位元素</th>
+  <th style="text-align:right">16 位元素</th>
+  <th style="text-align:right">32 位元素</th>
+  <th style="text-align:right">64 位元素</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>直接压缩写，有元素</td>
+  <td style="text-align:right">480</td>
+  <td style="text-align:right">256</td>
+  <td style="text-align:right">144</td>
+  <td style="text-align:right">88</td>
+</tr>
+<tr>
+  <td>直接压缩写，全空</td>
+  <td style="text-align:right">284</td>
+  <td style="text-align:right">156</td>
+  <td style="text-align:right">92</td>
+  <td style="text-align:right">60</td>
+</tr>
+<tr>
+  <td>压缩到寄存器，隔项选取</td>
+  <td style="text-align:right">2</td>
+  <td style="text-align:right">2</td>
+  <td style="text-align:right">2</td>
+  <td style="text-align:right">2</td>
+</tr>
+</tbody>
+</table></div>
+<p>寄存器行没有计入后续写入、生成掩码或更新输出指针。完整算法的实测收益小于这张表中的操作数之比。<a href="https://www.uops.info/html-instr/VPCOMPRESSB_M512_ZMM.html">uops.info 的字节写入</a>和<a href="https://www.uops.info/html-instr/VPCOMPRESSD_M512_K_ZMM.html">双字掩码写入</a>也分别给出 480 和 144 个执行微操作。两边事件定义和测量方法有别。</p>
+<h3>预测一次新的测量</h3>
+<p>设 n 是向量能装下的元素数，e 是非空向量的比例。针对直接压缩写，可用以下经验式估计每向量的事件数。分开列出单条指令与四路展开筛选循环，避免把循环开销算进指令。</p>
+<div class="twrap"><table class="compact">
+<thead>
+<tr>
+  <th>事件</th>
+  <th>单条指令，空循环已扣除</th>
+  <th>四路筛选循环</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>加载派发</td>
+  <td>n + n·e</td>
+  <td>1 + n + n·e</td>
+</tr>
+<tr>
+  <td>存储派发</td>
+  <td>n + 3 + e</td>
+  <td>n + 3 + e</td>
+</tr>
+<tr>
+  <td>退休操作</td>
+  <td>28 + 4n + (3n + 4)·e</td>
+  <td>33.5 + 4n + (3n + 4)·e</td>
+</tr>
+</tbody>
+</table></div>
+<p>先看 YMM 和 ZMM 再预测 XMM。28 个保留条件的三项误差都小于每向量 0.012 次。另测 90 组独立指令，包括浮点压缩写，退休操作的最大误差小于 0.02 次。这里得到的是本机计数规律，不等于确定了内部执行步骤。</p>
+<p><strong>别把派发次数乘以 64 当作内存流量。</strong> 即使不写出任何元素，直接压缩写的内部派发事件也不为零。</p>
+</div>
+ <footer><div class="ql"><a href="https://github.com/JDK8u341/zen4-vector-lab/tree/v1.1.0/experiments/traits">实验索引</a>　predictions.md · compress-model.csv · isolated.csv · sources-wide.csv</div><div class="number">24 <small>/ 37</small></div></footer></section><section id="p25" class="sheet newer" aria-labelledby="hd25"><header><b><i></i>ZEN 4　向量计算优化指南</b><span>RYZEN 7 8745H　／　单线程实测</span></header>
+ <div class="inner"><div class="kicker">进阶实测　/　25</div><h2 id="hd25">留下相同比例，结果也会变</h2><p class="deck">每 16 个数留 8 个，与一半的向量全留、另一半全丢，都叫命中一半。前者每个向量都要压紧，后者可以直接复制或跳过。</p>
+<h3>何时值得加分支</h3>
+<p>在直接压缩写之前，先判断掩码全空和全满。全空跳过，全满整块复制，混合掩码沿用原路径。Windows、ZMM、256 KiB 的 32 位数，固定命中一半。</p>
+<div class="twrap"><table class="compact">
+<thead>
+<tr>
+  <th>输入排列</th>
+  <th style="text-align:right">非空向量比例</th>
+  <th style="text-align:right">增加判断后的吞吐倍率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>每向量恰好留下 8 个</td>
+  <td style="text-align:right">100%</td>
+  <td style="text-align:right">1.00×</td>
+</tr>
+<tr>
+  <td>按元素随机打乱</td>
+  <td style="text-align:right">接近 100%</td>
+  <td style="text-align:right">1.02×</td>
+</tr>
+<tr>
+  <td>16 个元素成组，组间打乱</td>
+  <td style="text-align:right">50%</td>
+  <td style="text-align:right">20.59×</td>
+</tr>
+<tr>
+  <td>每 4096 个数内部按秩排序</td>
+  <td style="text-align:right">50%</td>
+  <td style="text-align:right">21.27×</td>
+</tr>
+</tbody>
+</table></div>
+<p>上表以慢的直接压缩写为基线。对已经用寄存器压紧的随机筛选，额外分支可能拖慢程序。相同排列还会影响预测器能否记住重复模式。成组打乱的数据从 256 KiB 扩到 4 MiB，分支预测错误从每向量约 0.002 增到 0.342 次，每周期收益从 20.36× 降到 5.21×。</p>
+<h3>为什么按元素命中率估计会错</h3>
+<p>把命中率降到 1/16。若每向量恰好留一个，e 仍为 1。按元素随机打乱后，这批输入的 e 只有 0.636。用上一页的公式，直接压缩写循环的加载派发从约 33 降到 27.18 次。</p>
+<p>用另外三种排列、每种 15 个阈值检验。若用元素命中率替代 e，最大误差超过 12 次。使用实际非空向量比例，最大误差低于 0.005 次。再固定 45 个掩码，移动有效位的位置，结论仍成立。</p>
+<p><strong>测自己的数据</strong>时，除了留下的总数，也记下全空、全满和部分命中的向量各有多少。重复扫描与第一次扫描分开计时。</p>
+</div>
+ <footer><div class="ql"><a href="https://github.com/JDK8u341/zen4-vector-lab/tree/v1.1.0/experiments/traits">实验索引</a>　filter-detail-win.csv · filter-detail-wsl.csv · empty-model.csv · fixedmask-detail-wsl.csv</div><div class="number">25 <small>/ 37</small></div></footer></section><section id="p26" class="sheet newer" aria-labelledby="hd26"><header><b><i></i>ZEN 4　向量计算优化指南</b><span>RYZEN 7 8745H　／　单线程实测</span></header>
+ <div class="inner"><div class="kicker">进阶实测　/　26</div><h2 id="hd26">AVX2 也能整块写，关键是先看尾部</h2><p class="deck">AVX2 可以用 8 位掩码查一张重排表，再用 <code>VPERMD</code> 把选中的数挪到前面。难点是每批可能只选中两三个，而整块写会改动八个位置。</p>
+<h3>从末尾找八个一定会留下的数</h3>
+<p>假设后面还有至少八个结果没写，前面每次整块写八个，就一定落在最终的有效输出内。下一次仍按实际选中数推进输出指针，多写的临时值会被覆盖。</p>
+<ol>
+<li>从最后一组完整的八个元素开始，向前数，直到找到至少八个结果或到达开头。记下这段的起点。</li>
+<li>从开头处理到该起点之前。每组查表、重排、写满八项。若原地处理，先读完当前组再写，输出不会超前覆盖下一组输入。</li>
+<li>对预留的完整组只写有效前缀，单独处理最后不足八个元素的部分。预留的完整组最多贡献十五项。</li>
+</ol>
+<p><strong>稀疏输入要小心。</strong> 如果整段都选不出八项，反向扫描会读遍完整组。前面还有多少数据、全空组是否常见，会改变这笔成本。</p>
+<h3>同一批 256 KiB 的随机整数，仍然留一半</h3>
+<div class="twrap"><table class="compact">
+<thead>
+<tr>
+  <th>Windows 配对，右侧写法为分子</th>
+  <th style="text-align:right">GCC</th>
+  <th style="text-align:right">Clang</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>逐批 AVX2 掩码写 → 预留尾段</td>
+  <td style="text-align:right">5.44×</td>
+  <td style="text-align:right">4.88×</td>
+</tr>
+<tr>
+  <td>允许覆盖尾部 → 预留尾段</td>
+  <td style="text-align:right">0.99×</td>
+  <td style="text-align:right">1.00×</td>
+</tr>
+<tr>
+  <td>先完整计数再筛选 → ZMM 精确压紧</td>
+  <td style="text-align:right">2.00×</td>
+  <td style="text-align:right">2.33×</td>
+</tr>
+<tr>
+  <td>预留尾段 → ZMM 精确压紧</td>
+  <td style="text-align:right">1.31×</td>
+  <td style="text-align:right">1.56×</td>
+</tr>
+</tbody>
+</table></div><div class="ntchart"><b>精确写回　／　相对逐批掩码写的吞吐</b><div><span>原始 AVX2</span><i><em style="width:18.38235294117647%;background:#007567"></em></i><strong>1×</strong></div><div><span>预留尾段 · GCC</span><i><em style="width:99.99999999999999%;background:#007567"></em></i><strong>5.44×</strong></div><div><span>预留尾段 · Clang</span><i><em style="width:89.70588235294117%;background:#007567"></em></i><strong>4.88×</strong></div></div>
+<p>允许覆盖尾部的对照需要输入等长的可写空间，其返回长度以外的值没有保证。如果调用者仍要使用那部分数据，应选择保持尾部的版本。</p>
+<p>完整实现见 <code>zen4_avx2.hpp</code>。查表索引占 8 KiB，也会和输入、输出争用缓存。对很短的数组，先比较简单循环。</p>
+</div>
+ <footer><div class="ql"><a href="https://github.com/JDK8u341/zen4-vector-lab/tree/v1.1.0/experiments/traits">实验索引</a>　fair.cpp · zen4_avx2.hpp · test_avx2.cpp · fairgcc-detail-win.csv · fairclang-detail-win.csv</div><div class="number">26 <small>/ 37</small></div></footer></section><section id="p27" class="sheet newer" aria-labelledby="hd27"><header><b><i></i>ZEN 4　向量计算优化指南</b><span>RYZEN 7 8745H　／　单线程实测</span></header>
+ <div class="inner"><div class="kicker">进阶实测　/　27</div><h2 id="hd27">只换掩码写法，不换向量宽度</h2><p class="deck">两个版本都一次处理八个 32 位数，都只更新偶数位置。旧版用每个元素的符号位表示是否有效，新版用一个 8 位掩码。两种表示在热循环外准备好。</p>
+<h3>读和写必须分开测</h3>
+<p>8 KiB、起点对齐、四路展开。单位为每条 256 位向量指令分摊的线程周期，含循环控制。</p>
+<div class="twrap"><table class="compact">
+<thead>
+<tr>
+  <th>操作</th>
+  <th style="text-align:right">向量符号位掩码</th>
+  <th style="text-align:right">AVX-512VL 的 k 掩码</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>掩码加载</td>
+  <td style="text-align:right">0.537</td>
+  <td style="text-align:right">0.537</td>
+</tr>
+<tr>
+  <td>掩码写入</td>
+  <td style="text-align:right">12.17</td>
+  <td style="text-align:right">1.01</td>
+</tr>
+<tr>
+  <td>全空掩码写入</td>
+  <td style="text-align:right">12.09</td>
+  <td style="text-align:right">1.01</td>
+</tr>
+<tr>
+  <td>全满掩码写入</td>
+  <td style="text-align:right">12.12</td>
+  <td style="text-align:right">1.01</td>
+</tr>
+</tbody>
+</table></div>
+<p>旧式写入使用 <code>VPMASKMOVD</code>，新版使用 <code>VMOVDQU32 {k}</code>。全满时若本来就知道所有位置有效，普通整块写也值得单独比较。窄化成 XMM，或改用 64 位元素，旧式写的周期成本会下降。相同位宽的浮点掩码写也有类似差异。</p>
+<h3>让代码承担掩码转换的真实成本</h3>
+<p>保留 AVX2 的查表和重排算法，只在最后改用低位连续掩码写。重新打乱数据，六批各固定一个输入偏移，每批试遍 16 个输出起点。Windows 上 96 组布局的中位收益为 <strong>GCC 4.51×、Clang 3.79×</strong>，两家编译器的 96 组都变快。</p>
+<p>若起点已经是上一页的预留尾段版，换成同一套掩码写的中位收益仅约 3%。手写微循环里的 12 倍不能直接套到这个版本。</p>
+<pre><code class="language-cpp">// packed 已经排好顺序，count 在 0 到 8 之间
+__mmask8 low = _bzhi_u32(255u, count);
+_mm256_mask_storeu_epi32(out + used, low, packed);
+</code></pre>
+</div>
+ <footer><div class="ql"><a href="https://github.com/JDK8u341/zen4-vector-lab/tree/v1.1.0/experiments/traits">实验索引</a>　maskmove-detail-wsl.csv · bridge.cpp · bridgegcc-layout-win.csv · bridgeclang-layout-win.csv</div><div class="number">27 <small>/ 37</small></div></footer></section><section id="p28" class="sheet newer" aria-labelledby="hd28"><header><b><i></i>ZEN 4　向量计算优化指南</b><span>RYZEN 7 8745H　／　单线程实测</span></header>
+ <div class="inner"><div class="kicker">进阶实测　/　28</div><h2 id="hd28">输出每次前进多少，比首地址更有用</h2><p class="deck">每轮读取 16 个整数，固定留下 k 个。精确写入会让下一批的起点前进 4k 字节。如果一次写入横跨两条 64 字节缓存行，处理器可能要付出额外代价。</p>
+<h3>一批留八个时，起点错开四字节会怎样？</h3>
+<div class="twrap"><table class="compact">
+<thead>
+<tr>
+  <th>第一批起点</th>
+  <th>接下来四次写入的起点，模 64</th>
+  <th style="text-align:right">跨行比例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>0 B</td>
+  <td>0、32、0、32</td>
+  <td style="text-align:right">0</td>
+</tr>
+<tr>
+  <td>4 B</td>
+  <td>4、36、4、36</td>
+  <td style="text-align:right">1/2</td>
+</tr>
+<tr>
+  <td>32 B</td>
+  <td>32、0、32、0</td>
+  <td style="text-align:right">0</td>
+</tr>
+<tr>
+  <td>36 B</td>
+  <td>36、4、36、4</td>
+  <td style="text-align:right">1/2</td>
+</tr>
+</tbody>
+</table></div><div class="ntchart"><b>GCC　／　每批留 8 项，相对对齐输出的吞吐</b><div><span>偏移 0 B，同码对照</span><i><em style="width:100.0%;background:#007567"></em></i><strong>100.8%</strong></div><div><span>偏移 4 B</span><i><em style="width:84.62301587301587%;background:#b6451a"></em></i><strong>85.3%</strong></div><div><span>偏移 32 B</span><i><em style="width:96.62698412698413%;background:#007567"></em></i><strong>97.4%</strong></div><div><span>偏移 36 B</span><i><em style="width:85.81349206349206%;background:#b6451a"></em></i><strong>86.5%</strong></div></div>
+<p>第二行的第一次写入覆盖字节 4 到 35，第二次覆盖 36 到 67。只有第二次跨行。16 个输出起点中，0 和 32 都能完全避开跨行。</p>
+<h3>固定一份输入，只移动输出指针</h3>
+<p>下面取跨行比例高于对齐基线的那些起点，先分别计算相对对齐输出的吞吐，再取中位数。Windows、256 KiB、ZMM 精确前缀、每个条件 24 组配对。</p>
+<div class="twrap"><table class="compact">
+<thead>
+<tr>
+  <th>每批固定留几项</th>
+  <th style="text-align:right">2</th>
+  <th style="text-align:right">4</th>
+  <th style="text-align:right">8</th>
+  <th style="text-align:right">12</th>
+  <th style="text-align:right">16</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>GCC 相对吞吐</td>
+  <td style="text-align:right">97.1%</td>
+  <td style="text-align:right">93.5%</td>
+  <td style="text-align:right">86.0%</td>
+  <td style="text-align:right">91.8%</td>
+  <td style="text-align:right">83.0%</td>
+</tr>
+<tr>
+  <td>Clang 相对吞吐</td>
+  <td style="text-align:right">97.2%</td>
+  <td style="text-align:right">94.3%</td>
+  <td style="text-align:right">87.6%</td>
+  <td style="text-align:right">89.0%</td>
+  <td style="text-align:right">82.6%</td>
+</tr>
+</tbody>
+</table></div>
+<p>对于固定 k，设起点为第 j 个整数，第 i 次写入跨行的条件是 <code>(j + i*k) % 16 + k &gt; 16</code>。这只是地址计算。实验没有直接计数拆分写入，无法把全部差距归给它。</p>
+<p><strong>随机命中时重新测。</strong> 每批留下的项数会变，周期也跟着变。换六组种子和输入起点，再扫 16 个输出起点，优化 ZMM 对预留尾段 AVX2 的 Windows 中位倍率降至 GCC 1.13×、Clang 1.41×。GCC 在 96 个组合中有两组没有赢。</p>
+</div>
+ <footer><div class="ql"><a href="https://github.com/JDK8u341/zen4-vector-lab/tree/v1.1.0/experiments/traits">实验索引</a>　phasegrid.py · grid-gcc-win.csv · grid-clang-win.csv · bridgegcc-layout-win.csv</div><div class="number">28 <small>/ 37</small></div></footer></section><section id="p29" class="sheet newer" aria-labelledby="hd29"><header><b><i></i>ZEN 4　向量计算优化指南</b><span>RYZEN 7 8745H　／　单线程实测</span></header>
+ <div class="inner"><div class="kicker">进阶实测　/　29</div><h2 id="hd29">寄存器里的另一个比特</h2><p class="deck">把压缩结果写到同一个临时寄存器，上一轮的值明明用不到，下一轮仍可能等它。下面两个版本只改变一条复制指令的目的寄存器。真正要筛选的值在 zmm0 中。</p>
+<pre><code class="language-asm">; A 复制到 zmm5，B 把目标换成 zmm4
+vmovdqa32 zmm5, zmm31
+vpcompressd zmm4{k1}{z}, zmm0
+</code></pre>
+<p>第二条指令会填满有效前缀并清零其余位置。第一条的结果在两版中都不会影响最终输出。反汇编核对了两个函数从入口到返回的 142 字节，偏移 87 处从 EF 变成 E7，只有一个比特不同。</p>
+<h3>三个方向相反的对照</h3>
+<div class="twrap"><table class="compact">
+<thead>
+<tr>
+  <th>单次展开，命中一半</th>
+  <th style="text-align:right">Windows 吞吐变化</th>
+  <th style="text-align:right">uProf 每周期变化</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>独立复制，写 zmm5 改为写 zmm4</td>
+  <td style="text-align:right">+32.3%</td>
+  <td style="text-align:right">+27.0%</td>
+</tr>
+<tr>
+  <td>读取旧 zmm4 做加法，结果改写 zmm4</td>
+  <td style="text-align:right">−28.6%</td>
+  <td style="text-align:right">−26.8%</td>
+</tr>
+<tr>
+  <td>直接把压缩结果写回刚加载的源寄存器</td>
+  <td style="text-align:right">+31.6%</td>
+  <td style="text-align:right">+31.1%</td>
+</tr>
+</tbody>
+</table></div>
+<p>每个 uProf 主对照都有八个完整配对通过指令数核验。四路展开时，轮换四个不同的目的寄存器也能改善吞吐。结果符合旧目的寄存器形成额外依赖的解释，无法仅凭计时确定芯片内部实现。</p>
+<h3>用 C++ 让编译器有机会复用源寄存器</h3>
+<p>当后续只写有效前缀，可以把 <code>_mm512_maskz_compress_epi32(k,x)</code> 换成 <code>_mm512_mask_compress_epi32(x,k,x)</code>。前者将高位清零，后者保留输入高位。若后续还会读取那些高位，两式并不等价。</p>
+<p>GCC 11 增加了一次独立复制，每周期快约 28%。Windows GCC 15 复用了源寄存器，实际吞吐高 18.8%。Clang 22 两种写法本来就复用源寄存器，只差 0.6%。先查看生成代码，再决定是否改写。</p>
+</div>
+ <footer><div class="ql"><a href="https://github.com/JDK8u341/zen4-vector-lab/tree/v1.1.0/experiments/traits">实验索引</a>　breaks-bits-win.csv · stable-breaks.csv · schedule-effect-wsl.csv · mergegcc-win.csv · asm/</div><div class="number">29 <small>/ 37</small></div></footer></section><section id="p30" class="sheet newer" aria-labelledby="hd30"><header><b><i></i>ZEN 4　向量计算优化指南</b><span>RYZEN 7 8745H　／　单线程实测</span></header>
+ <div class="inner"><div class="kicker">进阶实测　/　30</div><h2 id="hd30">怎样分辨依赖和吞吐</h2><p class="deck">热循环里只放寄存器运算，源和掩码在进入循环前准备好。对照组循环写同一个目标，实验组轮换八个目标。表中是每条向量指令分摊的线程周期，数值越小越快。</p>
+<div class="twrap"><table class="compact">
+<thead>
+<tr>
+  <th>指令和条件</th>
+  <th style="text-align:right">一个目标</th>
+  <th style="text-align:right">八个目标</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>VPCOMPRESSD，XMM，清零</td>
+  <td style="text-align:right">2.00</td>
+  <td style="text-align:right">0.83</td>
+</tr>
+<tr>
+  <td>VPCOMPRESSD，YMM，清零</td>
+  <td style="text-align:right">4.01</td>
+  <td style="text-align:right">0.83</td>
+</tr>
+<tr>
+  <td>VPCOMPRESSD，ZMM，清零</td>
+  <td style="text-align:right">5.04</td>
+  <td style="text-align:right">1.61</td>
+</tr>
+<tr>
+  <td>VPCOMPRESSD，ZMM，不带显式掩码</td>
+  <td style="text-align:right">5.04</td>
+  <td style="text-align:right">1.55</td>
+</tr>
+<tr>
+  <td>VPEXPANDD，ZMM，清零</td>
+  <td style="text-align:right">5.05</td>
+  <td style="text-align:right">1.56</td>
+</tr>
+<tr>
+  <td>VPADDD，ZMM，清零</td>
+  <td style="text-align:right">0.50</td>
+  <td style="text-align:right">0.50</td>
+</tr>
+</tbody>
+</table></div><div class="ntchart"><b>ZMM 压缩　／　每条指令分摊的周期，越短越快</b><div><span>反复写同一个目标</span><i><em style="width:100.0%;background:#007567"></em></i><strong>5.04 周期</strong></div><div><span>轮换八个目标</span><i><em style="width:31.944444444444443%;background:#007567"></em></i><strong>1.61 周期</strong></div></div>
+<h3>清零模式为什么重要？</h3>
+<p>合并掩码会保留未写入的位置，因此读取旧值有明确用途。清零模式会清掉这些位置，便于检验程序语义之外是否还有额外等待。压缩与展开在全空、全满、交替掩码和无显式掩码下都表现出明显的目标复用代价。普通加法、洗牌、乘法等对照在清零时没有同等差距。</p>
+<p>这里测到的周期包含循环开销和调度影响。不能直接把第一列写成指令手册中的延迟，也不能把两列相除当作完整应用的加速比。</p>
+<h3>回到实际循环</h3>
+<p>在真实筛选里，独立改变源和目的寄存器是否相同、掩码寄存器是否复用、KMOV 宽度、POPCNT 与 PEXT 的顺序、输出指针更新方式，再分别展开 1、2、4 次，共 96 份代码。</p>
+<p>其中影响最大的是让刚加载的源寄存器兼作压缩目的地。对另外四项取配对中位数，三种展开的每周期收益分别约 <strong>29%、27%、25%</strong>。其余因素在这组测试中的中位变化都不到 2%。</p>
+</div>
+ <footer><div class="ql"><a href="https://github.com/JDK8u341/zen4-vector-lab/tree/v1.1.0/experiments/traits">实验索引</a>　dest-detail-wsl.csv · schedule.py · schedule-effect-wsl.csv · breaks-detail-wsl.csv</div><div class="number">30 <small>/ 37</small></div></footer></section><section id="p31" class="sheet newer" aria-labelledby="hd31"><header><b><i></i>ZEN 4　向量计算优化指南</b><span>RYZEN 7 8745H　／　单线程实测</span></header>
+ <div class="inner"><div class="kicker">进阶实测　/　31</div><h2 id="hd31">哪些指令适合放在一起跑？</h2><p class="deck">两批互不依赖的计算可以分段做，也可以交错做。即使指令总数相同，第二种安排有时能让处理器同时完成更多工作。</p>
+<h3>把两批计算混合起来</h3>
+<p>每种运算各有十条独立计算链。A 的第一段只做 X，第二段只做 Y。B 的两段都交替做 X、Y。每个寄存器经历的运算顺序不变。下表给出 B 相对于 A 的每周期吞吐。</p>
+<div class="twrap"><table class="compact">
+<thead>
+<tr>
+  <th>运算 X</th>
+  <th>运算 Y</th>
+  <th style="text-align:right">256 位</th>
+  <th style="text-align:right">512 位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>逐字节数 1，VPOPCNTB</td>
+  <td>各元素左移，VPSLLVD</td>
+  <td style="text-align:right">1.98×</td>
+  <td style="text-align:right">1.85×</td>
+</tr>
+<tr>
+  <td>逐字节数 1，VPOPCNTB</td>
+  <td>固定循环左移，VPROLD</td>
+  <td style="text-align:right">1.00×</td>
+  <td style="text-align:right">1.00×</td>
+</tr>
+<tr>
+  <td>整数乘法，VPMULLD</td>
+  <td>各元素左移，VPSLLVD</td>
+  <td style="text-align:right">1.98×</td>
+  <td style="text-align:right">1.82×</td>
+</tr>
+<tr>
+  <td>整数乘法，VPMULLD</td>
+  <td>逐字节数 1，VPOPCNTB</td>
+  <td style="text-align:right">约 1×</td>
+  <td style="text-align:right">约 1×</td>
+</tr>
+</tbody>
+</table></div><div class="ntchart"><b>交错执行相对分段执行　／　256 位</b><div><span>数 1 ＋ 逐元素左移</span><i><em style="width:100.0%;background:#007567"></em></i><strong>1.98×</strong></div><div><span>数 1 ＋ 循环左移</span><i><em style="width:50.505050505050505%;background:#007567"></em></i><strong>1×</strong></div><div><span>乘法 ＋ 逐元素左移</span><i><em style="width:100.0%;background:#007567"></em></i><strong>1.98×</strong></div><div><span>乘法 ＋ 数 1</span><i><em style="width:50.505050505050505%;background:#007567"></em></i><strong>1×</strong></div></div>
+<p>每一行只比较这一对运算的两种排法。循环左移和普通左移的数学结果不同，不能为了速度随意互换。</p>
+<h3>从 18 类指令里找搭档</h3>
+<p>含同类对照在内，每种宽度测了 171 对。结果表的 <code>rate</code> 表示交错相对分段的倍率。对角线上偶尔也有提升，因为交错后相邻两次更新同一目标之间隔着更多独立指令。观察到的变化可能同时受资源竞争和依赖长度影响，不宜据此给每个执行端口编号。</p>
+<p>实用的尝试是把两个本来就需要的独立统计量放进同一个循环，再看编译器是否产生了额外的寄存器溢出、重排或加载。如果第二项依赖第一项的输出，这个实验没有证明两者仍能重叠执行。</p>
+<p><strong>下一步要验证等价运算。</strong> 我们把 44 种移位和相关指令分别与四类运算搭配。由此得到一个可以直接用在整数打包里的选择。</p>
+</div>
+ <footer><div class="ql"><a href="https://github.com/JDK8u341/zen4-vector-lab/tree/v1.1.0/experiments/traits">实验索引</a>　blend-detail-wsl.csv · forms-wsl.csv · blend.py · forms.py</div><div class="number">31 <small>/ 37</small></div></footer></section><section id="p32" class="sheet newer" aria-labelledby="hd32"><header><b><i></i>ZEN 4　向量计算优化指南</b><span>RYZEN 7 8745H　／　单线程实测</span></header>
+ <div class="inner"><div class="kicker">进阶实测　/　32</div><h2 id="hd32">移位量相同，写法要看前一道工序</h2><p class="deck">把每四个 6 位特征打包成一个 32 位值，四列分别左移 1、7、13、19 位再合并。每列所有元素的移位量相同，而且在运行时已知。一个特征可以取自原数中 1 的个数，也可以是原数的高 6 位。</p>
+<h3>每列都能用下面两种等价写法</h3>
+<pre><code class="language-cpp">// s 为这一列的移位量，0 到 26
+auto shared = _mm512_sll_epi32(x, _mm_cvtsi32_si128(s));
+auto lanes  = _mm512_sllv_epi32(x, _mm512_set1_epi32(s));
+</code></pre>
+<p>第一行用一个共享计数。第二行将它广播到每个位置，再使用逐元素移位。即使广播开销计入计时，最佳选择仍会随前一道工序反转。</p>
+<div class="twrap"><table class="compact">
+<thead>
+<tr>
+  <th>12 KiB 输入，ZMM</th>
+  <th style="text-align:right">先数 1，广播 / 共享</th>
+  <th style="text-align:right">先取高位，广播 / 共享</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>手写循环，WSL2 每周期</td>
+  <td style="text-align:right">1.40×</td>
+  <td style="text-align:right">0.69×</td>
+</tr>
+<tr>
+  <td>手写循环，uProf 每周期</td>
+  <td style="text-align:right">1.33×</td>
+  <td style="text-align:right">0.73×</td>
+</tr>
+<tr>
+  <td>C++，Windows GCC 15</td>
+  <td style="text-align:right">1.32×</td>
+  <td style="text-align:right">0.71×</td>
+</tr>
+<tr>
+  <td>C++，Windows Clang 22</td>
+  <td style="text-align:right">1.39×</td>
+  <td style="text-align:right">0.71×</td>
+</tr>
+</tbody>
+</table></div>
+<p>第二列数据小于 1 时，应当选择共享计数。比如 0.71× 对应反过来快约 41%。两个 uProf 主对照各有 7/8 组通过核验。同代码对照为 1.002×。</p>
+<h3>常量可能再改写一次问题</h3>
+<p><code>VPSLLD</code> 的立即数形式与逐元素形式都能和 <code>VPOPCNTD</code> 有效交错，使用 XMM 共享计数时则几乎没有交错收益。改和 <code>VPSLLVD</code> 搭配，排序正好相反。</p>
+<p>如果移位量编译期可见，先看汇编。高 6 位打包中，GCC 15 保留两次移位，固定版相对共享版为 0.74×。Clang 22 把一部分移位改成掩码和逻辑合并，固定版为 1.04×。</p>
+</div>
+ <footer><div class="ql"><a href="https://github.com/JDK8u341/zen4-vector-lab/tree/v1.1.0/experiments/traits">实验索引</a>　zen4_fields.hpp · cppgcc-win.csv · cppclang-win.csv · pack-detail-wsl.csv · stable-pack.csv</div><div class="number">32 <small>/ 37</small></div></footer></section><section id="p33" class="sheet newer" aria-labelledby="hd33"><header><b><i></i>ZEN 4　向量计算优化指南</b><span>RYZEN 7 8745H　／　单线程实测</span></header>
+ <div class="inner"><div class="kicker">进阶实测　/　33</div><h2 id="hd33">当数据放不下，计算优化还管用吗？</h2><p class="deck">打包四列数据时，每读 4 字节就写 1 字节。24 KiB 输入加 6 KiB 输出共 30 KiB。输入扩大到 28 KiB，读写范围合计 35 KiB，超过这颗处理器报告的 32 KiB 一级数据缓存。</p>
+<h3>逐 KiB 放大，跨过容量边界</h3>
+<p>每种容量移动输出数组，扫过同一页内的 64 个缓存行位置。下表是 GCC 11、WSL2 的中位趋势，给出先数 1 时广播相对共享移位的每周期倍率。</p>
+<div class="twrap"><table class="compact">
+<thead>
+<tr>
+  <th>输入 KiB</th>
+  <th style="text-align:right">24</th>
+  <th style="text-align:right">25</th>
+  <th style="text-align:right">26</th>
+  <th style="text-align:right">27</th>
+  <th style="text-align:right">28</th>
+  <th style="text-align:right">29</th>
+  <th style="text-align:right">30</th>
+  <th style="text-align:right">31</th>
+  <th style="text-align:right">32</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>吞吐倍率</td>
+  <td style="text-align:right">1.43</td>
+  <td style="text-align:right">1.43</td>
+  <td style="text-align:right">1.42</td>
+  <td style="text-align:right">1.41</td>
+  <td style="text-align:right">1.37</td>
+  <td style="text-align:right">1.26</td>
+  <td style="text-align:right">1.04</td>
+  <td style="text-align:right">1.00</td>
+  <td style="text-align:right">1.00</td>
+</tr>
+</tbody>
+</table></div><div class="ntchart"><b>利用广播计数提高的每周期吞吐　／　GCC</b><div><span>25 KiB</span><i><em style="width:100.0%;background:#007567"></em></i><strong>43%</strong></div><div><span>28 KiB</span><i><em style="width:86.04651162790698%;background:#007567"></em></i><strong>37%</strong></div><div><span>29 KiB</span><i><em style="width:60.46511627906977%;background:#007567"></em></i><strong>26%</strong></div><div><span>30 KiB</span><i><em style="width:9.30232558139535%;background:#007567"></em></i><strong>4%</strong></div></div>
+<h3>容量相同，落到哪一组也会影响换入</h3>
+<p>本机报告的一级数据缓存有 64 组，每组 8 路，每行 64 字节。用每行编号模 64 预测组号，统计同时容纳输入和输出需要超过 8 行的组数。这个简化模型没有考虑栈、其他数据和替换顺序。</p>
+<p>25 KiB 输入、先数 1 的共享版，没有组超出 8 行时，每 64 字节输入约有 0.026 次填充。16 组超出时约 0.361 次，增加十余倍。此时两种布局的广播移位收益却仍有约 44% 和 42%。</p>
+<p><strong>不要把容量画成一道硬门槛。</strong> 数据开始换入后，计算仍可能主导速度。到 31 KiB 附近，两种写法的差距才基本消失。再放大到 256 KiB，手写循环的每周期倍率也接近 1。</p>
+<p>如果程序天然分块，值得把输入、输出和临时数组一起计入预算。为了缩小工作集而额外复制整份数据时，要把复制所需时间算进完整程序。</p>
+</div>
+ <footer><div class="ql"><a href="https://github.com/JDK8u341/zen4-vector-lab/tree/v1.1.0/experiments/traits">实验索引</a>　capacity-detail-wsl.csv · capacity-detail-win.csv · env-win.txt · env-wsl.txt</div><div class="number">33 <small>/ 37</small></div></footer></section><section id="p34" class="sheet newer" aria-labelledby="hd34"><header><b><i></i>ZEN 4　向量计算优化指南</b><span>RYZEN 7 8745H　／　单线程实测</span></header>
+ <div class="inner"><div class="kicker">进阶实测　/　34</div><h2 id="hd34">重新检验八条缓存行的规律</h2><p class="deck">回到原来的双路读取。一条流在当前位置读，另一条在前方读一个字节。改动只让其中一次前方读取多等一个地址依赖。两版访问地址相同，都会得到相同的值。</p>
+<h3>旧反例没有原样重现</h3>
+<p>对旧的 480 个位置组合，每种重新做 48 组配对。主读取宽度为 1、16 或 32 字节且不跨行。延用旧判据，相距 8 行时预期每周期收益超过 15%，相距 7 或 9 行时预期达不到。</p>
+<div class="twrap"><table class="compact">
+<thead>
+<tr>
+  <th>相距行数</th>
+  <th style="text-align:right">原来判错的组合</th>
+  <th style="text-align:right">旧倍率中位数</th>
+  <th style="text-align:right">本轮倍率中位数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>8</td>
+  <td style="text-align:right">3</td>
+  <td style="text-align:right">1.115×</td>
+  <td style="text-align:right">1.243×</td>
+</tr>
+<tr>
+  <td>9</td>
+  <td style="text-align:right">10</td>
+  <td style="text-align:right">1.175×</td>
+  <td style="text-align:right">1.012×</td>
+</tr>
+</tbody>
+</table></div>
+<p>本次 480 个条件都符合判据。旧数据仍保留，环境变化和取样波动尚未完全分开。复测没有重现反例，不能由此保证换机或换循环仍然成立。</p>
+<h3>互换两条读取的先后顺序</h3>
+<p>主读取换成完整 ZMM，每次前进一行，扫描不同展开次数以及改变依赖的位置。下表对展开 4、5、6、7、8、9、10、12、16 次的所有 77 个位置组合取中位数，单位为每周期吞吐倍率。</p>
+<div class="twrap"><table class="compact">
+<thead>
+<tr>
+  <th>前方字节与主读取的行距</th>
+  <th style="text-align:right">7</th>
+  <th style="text-align:right">8</th>
+  <th style="text-align:right">9</th>
+  <th style="text-align:right">10</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>先读前方字节</td>
+  <td style="text-align:right">0.995</td>
+  <td style="text-align:right"><strong>1.315</strong></td>
+  <td style="text-align:right">1.001</td>
+  <td style="text-align:right">0.999</td>
+</tr>
+<tr>
+  <td>先读当前位置</td>
+  <td style="text-align:right">0.999</td>
+  <td style="text-align:right">0.998</td>
+  <td style="text-align:right"><strong>1.323</strong></td>
+  <td style="text-align:right">1.001</td>
+</tr>
+</tbody>
+</table></div>
+<p>按访问顺序看，前方第 8 行、当前第 0 行、前方第 9 行、当前第 1 行……去掉开头的一次，就变成先读第 0 行再读第 9 行。这个相位关系解释了为什么要一起检查 8 和 9。它没有解释硬件为什么对这段距离敏感。短展开和跨步扫描另列在数据表中。</p>
+</div>
+ <footer><div class="ql"><a href="https://github.com/JDK8u341/zen4-vector-lab/tree/v1.1.0/experiments/traits">实验索引</a>　replication.csv · cadence-detail-wsl.csv · step-detail-wsl.csv · cadence-bits-wsl.csv</div><div class="number">34 <small>/ 37</small></div></footer></section><section id="p35" class="sheet newer" aria-labelledby="hd35"><header><b><i></i>ZEN 4　向量计算优化指南</b><span>RYZEN 7 8745H　／　单线程实测</span></header>
+ <div class="inner"><div class="kicker">进阶实测　/　35</div><h2 id="hd35">同一个比特，换个工作集就反转</h2><p class="deck">每轮前进 192 字节，先读前方 512 字节处的一个字节，再读当前位置的一整行。两条流分别访问三行中的两行，留下一行空隙。只改变每四轮中一次前方读取的地址依赖。</p>
+<h3>同一处理器，三种测法</h3>
+<div class="twrap"><table class="compact">
+<thead>
+<tr>
+  <th>扫描范围</th>
+  <th style="text-align:right">Windows 耗时倍率</th>
+  <th style="text-align:right">WSL2 每周期</th>
+  <th style="text-align:right">uProf 每周期</th>
+  <th style="text-align:right">通过核验的配对</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>5,040 KiB</td>
+  <td style="text-align:right">0.905</td>
+  <td style="text-align:right">0.876</td>
+  <td style="text-align:right">0.929</td>
+  <td style="text-align:right">11 / 16</td>
+</tr>
+<tr>
+  <td>12 MiB</td>
+  <td style="text-align:right">0.873</td>
+  <td style="text-align:right">1.179</td>
+  <td style="text-align:right">1.124</td>
+  <td style="text-align:right">15 / 16</td>
+</tr>
+<tr>
+  <td>63 MiB</td>
+  <td style="text-align:right">1.684</td>
+  <td style="text-align:right">1.600</td>
+  <td style="text-align:right">1.879</td>
+  <td style="text-align:right">9 / 16</td>
+</tr>
+<tr>
+  <td>63 MiB，改成相距 9 行</td>
+  <td style="text-align:right">约 1</td>
+  <td style="text-align:right">0.979</td>
+  <td style="text-align:right">0.999</td>
+  <td style="text-align:right">10 / 16</td>
+</tr>
+</tbody>
+</table></div>
+<p>12 MiB 的方向不稳定。第一轮 uProf 的严格配对只有 4 组，通过时段重算与整段统计的方向也不一致。不要用这个点确定缓存层级的分界。</p>
+<h3>更多预取为什么有时更慢？</h3>
+<p>按每个 192 字节步长归一化。第二轮 uProf 通过核验的独立计时段中，5,040 KiB 时来自本地 CCX 的 L2 填充约从 2.35 次增至 2.76 次。L2 Burst 在 L3 命中的事件从接近零增至约 1.45 次。</p>
+<p>63 MiB 时，内存来源的 L2 填充约从 2.23 次增至 2.89 次。这次增加的是 L2 Burst 在 L3 未命中的事件，每步约 1.24 次。多搬数据可能占用资源，也可能帮助提前等待较慢的访问。事件共变无法证明某一种预取器是唯一原因。</p>
+<p>从步长 1、2、3 行继续增到 4、5、8 行，原本明显的事件变化大幅收窄。行距和步长需要一起记录。扫描范围包含跳过的空隙，不能直接当作有效字节吞吐。</p>
+</div>
+ <footer><div class="ql"><a href="https://github.com/JDK8u341/zen4-vector-lab/tree/v1.1.0/experiments/traits">实验索引</a>　fetch-detail-win.csv · fetch-detail-wsl.csv · stable-stride2.csv · sources-stride2.csv</div><div class="number">35 <small>/ 37</small></div></footer></section><section id="p36" class="sheet newer" aria-labelledby="hd36"><header><b><i></i>ZEN 4　向量计算优化指南</b><span>RYZEN 7 8745H　／　单线程实测</span></header>
+ <div class="inner"><div class="kicker">进阶实测　/　36</div><h2 id="hd36">换成有输出的求和，再决定要不要用</h2><p class="deck">构造 192 字节记录，每条取第一行的八个 64 位整数，另加第三行的一个字节。按无符号 64 位加法求和，溢出回绕。预先处理开头几条记录的字节，在末尾补完剩余整行，保证每个需要的字段正好读一次。</p>
+<h3>把“改进慢版本”和“超过正常版本”分开</h3>
+<p>提前两条记录读取第三行字节，恰好与当前记录开头相距 512 字节。下表使用相同的求和任务，63 MiB 输入，每行重新配对。</p>
+<div class="twrap"><table class="compact">
+<thead>
+<tr>
+  <th>A → B</th>
+  <th style="text-align:right">Windows 倍率</th>
+  <th style="text-align:right">WSL2 每周期倍率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>已提前两条，改变一个基址比特</td>
+  <td style="text-align:right">1.260</td>
+  <td style="text-align:right">1.272</td>
+</tr>
+<tr>
+  <td>顺序读 → 提前两条，不加等待</td>
+  <td style="text-align:right">0.659</td>
+  <td style="text-align:right">0.624</td>
+</tr>
+<tr>
+  <td>顺序读 → 提前两条并改变依赖</td>
+  <td style="text-align:right">0.819</td>
+  <td style="text-align:right">0.895</td>
+</tr>
+</tbody>
+</table></div><div class="ntchart"><b>63 MiB 记录求和　／　固定顺序读取为 1</b><div><span>顺序读取</span><i><em style="width:100.0%;background:#007567"></em></i><strong>1×</strong></div><div><span>提前两条</span><i><em style="width:65.9%;background:#b6451a"></em></i><strong>0.659×</strong></div><div><span>提前两条并改依赖</span><i><em style="width:81.89999999999999%;background:#b6451a"></em></i><strong>0.819×</strong></div></div>
+<p>第一行改善了一个较慢的访问顺序，第三行才回答该不该替换原来的循环。63 MiB 下直接按记录读取更快。把第三行也改成八个 64 位数，单比特收益进一步缩小，Windows 约 0.96×，WSL2 每周期约 1.02×。</p>
+<h3>换容量，再看软件预取</h3>
+<p>5,040 KiB、第三行只取一个字节时，提前四条并直接读取相对顺序版，Windows 快约 16.5%，WSL2 每周期快约 18.9%。这次提前读取可以赢。</p>
+<p>在 63 MiB 的同一字节任务中，试用 <code>PREFETCHT0</code> 提前 4、8、16、32、64 条记录。Windows 下五个版本都没有超过正常顺序版。预取距离应由真实工作集和每条记录的计算量决定。</p>
+<p><strong>落地时先算对。</strong> 这里手写了 40 个记录内核，分别用全零、全一和变化的数据核对标量求和。吞吐的分子只计算用到的 65 或 128 字节，跨度始终是 192 字节。</p>
+</div>
+ <footer><div class="ql"><a href="https://github.com/JDK8u341/zen4-vector-lab/tree/v1.1.0/experiments/traits">实验索引</a>　record.py · record-detail-win.csv · record-detail-wsl.csv · record-bits-win.csv</div><div class="number">36 <small>/ 37</small></div></footer></section><section id="p37" class="sheet newer" aria-labelledby="hd37"><header><b><i></i>ZEN 4　向量计算优化指南</b><span>RYZEN 7 8745H　／　单线程实测</span></header>
+ <div class="inner"><div class="kicker">进阶实测　/　37</div><h2 id="hd37">读懂这轮测量的误差</h2><p class="deck">新增实验使用同一台 Ryzen 7 8745H，家族 19h、型号 75h。Windows 11 与 WSL2 均报告虚拟化环境。每次只运行一条被测线程，固定到指定逻辑处理器。六次轮换不能代表六颗独立芯片。</p>
+<h3>一轮比较包含四段</h3>
+<p>每段先预热。A、B、B、A 或 B、A、A、B 轮换起始侧。同一侧两次读数用几何平均，计算 B 相对 A 的吞吐，各组再取中位数。每周期倍率用 A 的周期除以 B 的周期。计数事件通常先按每侧两段取算术平均，再按实际工作量换算。</p>
+<p>计时程序共保存 360,096 组配对、1,440,384 段读数，包含同代码对照和空循环校准。另有 58 次 uProf 会话、396 组配对。不同实验的倍率不能混在一起平均。</p>
+<h3>计时本身也会花时间</h3>
+<p>固定随机筛选、256 KiB 输入、命中一半。只增加每段重复处理的总字节数。比较 ZMM 直接压缩写和清零式寄存器压紧后精确写回。</p>
+<div class="twrap"><table class="compact">
+<thead>
+<tr>
+  <th>每段处理</th>
+  <th style="text-align:right">WSL2 含开关计数器的计时</th>
+  <th style="text-align:right">WSL2 关闭计数器</th>
+  <th style="text-align:right">Windows 计时</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>1 MiB</td>
+  <td style="text-align:right">2.71×</td>
+  <td style="text-align:right">13.25×</td>
+  <td style="text-align:right">14.09×</td>
+</tr>
+<tr>
+  <td>16 MiB</td>
+  <td style="text-align:right">9.51×</td>
+  <td style="text-align:right">13.50×</td>
+  <td style="text-align:right">15.16×</td>
+</tr>
+<tr>
+  <td>128 MiB</td>
+  <td style="text-align:right">12.29×</td>
+  <td style="text-align:right">13.09×</td>
+  <td style="text-align:right">13.88×</td>
+</tr>
+</tbody>
+</table></div>
+<p>WSL2 的硬件事件只覆盖当前线程的用户态。短段墙钟还包括启停事件和读取计数器的成本。Windows 原生计时、线程周期和 uProf 核心计数因此分列。</p>
+<h3>核心计数器怎样核对</h3>
+<p>用低吞吐标记对齐 uProf 窗口，首尾各裁去 17 毫秒。根据程序进度独立估算退休指令数，四段都在 ±3% 内才进入严格配对。时段复核另要求每段至少两个合格窗口。全量、严格配对和时段结果并存，保留方向相反的样本。</p>
+</div>
+ <footer><div class="ql"><a href="https://github.com/JDK8u341/zen4-vector-lab/tree/v1.1.0/experiments/traits">实验索引</a>　inventory.csv · sensitivity.csv · duration-*.csv · stable-*.csv · windows.py</div><div class="number">37 <small>/ 37</small></div></footer></section><article id="traits" class="no-print">
+<style>
+#traits{max-width:210mm;margin:24px auto;background:white;padding:clamp(15px,4vw,38px);scroll-margin-top:50px}
+#traits h3{margin:30px 0 12px}#traits select{background:white;border:1px solid #99b6bd;color:#19384a;padding:7px;font:inherit;max-width:100%;margin:3px 4px 5px 0}
+#traits output{display:block;background:#ecf6f3;border-left:3px solid #007567;font-weight:600;padding:12px;line-height:1.6;margin:8px 0}
+#traits .map{overflow:auto;max-width:100%;max-height:64vh}
+#traits table{border-spacing:2px;border-collapse:separate;width:max-content;min-width:100%}
+#traits th{position:sticky;top:0;z-index:1;padding:4px;font-size:11px;white-space:nowrap}
+#traits tr th:first-child{left:0;z-index:2;text-align:right}
+#traits tr:first-child th:first-child{z-index:3}
+#traits td{padding:0;border:none;text-align:center}
+#traits button{border:0;cursor:pointer;min-width:31px;width:100%;height:30px;font:bold 11px Consolas,monospace;padding:0}
+#traits button:hover,#traits button:focus{outline:2px solid #152c40;outline-offset:-2px}
+#nx-mix tr:first-child th:not(:first-child){writing-mode:vertical-rl;transform:rotate(180deg)}
+</style>
+<div class="kicker">交互实验　／　Ryzen 7 8745H</div><h2>换个条件，再看一次</h2>
+<p>所有数据都在本文件中。Windows 显示实际吞吐，WSL2 显示每周期吞吐。倍率大于 1 表示新写法更快。</p>
+<h3>筛选和输出对齐</h3>
+<select id="nx-env" aria-label="编译器与平台"><option value="gccwin">Windows · GCC 15</option><option value="clangwin">Windows · Clang 22</option><option value="gccwsl">WSL2 · GCC 11</option><option value="clangwsl">WSL2 · Clang 14</option></select>
+<select id="nx-size" aria-label="输入容量"><option value="16">16 KiB</option><option selected value="256">256 KiB</option><option value="4096">4 MiB</option><option value="65536">64 MiB</option></select>
+<output id="nx-fair"></output>
+<p>上方是随机留一半。下方独立固定 256 KiB，每行代表每批留下的元素数，每列是输出偏移字节。与偏移 0 比，橙色表示变慢，绿色表示变快。点选格子查看详情。</p>
+<output id="nx-cell"></output><div class="map" id="nx-grid"></div>
+<h3>命中率与排列</h3>
+<p>Windows，256 KiB，ZMM。和直接压缩写相比，先判断全空或全满是否有用？</p>
+<select id="nx-shape" aria-label="命中排列"><option value="r">元素打乱</option><option value="u">均匀分布</option><option value="b">整组打乱</option><option value="g">块内排序</option></select><select id="nx-rank" aria-label="命中率"></select>
+<output id="nx-hits"></output>
+<h3>指令组合的交错收益</h3>
+<p>WSL2，等量的独立寄存器运算。格内为交错相对分段的每周期吞吐变化百分比，颜色越深收益越大。可横向滚动并点选，不同组合之间的运算内容有别。</p>
+<select id="nx-width" aria-label="向量宽度"><option value="y">256 位 YMM</option><option value="z">512 位 ZMM</option></select><output id="nx-pair"></output><div class="map" id="nx-mix"></div>
+<p><a href="#p22">回到第 22 页</a>　·　<a href="#data">查看原版实验明细</a>　·　<a href="https://github.com/JDK8u341/zen4-vector-lab/blob/v1.1.0/experiments/traits/README.md">复算本轮数据</a></p>
+<script>
+(()=>{
+const data={"labels":{"add":"vpaddq","mul":"vpmulld","mad":"vpmaddubsw","dot":"vpdpbusd","sad":"vpsadbw","max":"vpmaxub","xor":"vpxord","tern":"vpternlogd","pop":"vpopcntb","popq":"vpopcntq","clz":"vplzcntd","shuf":"vpshufb","perm":"vpermb","lane":"vshufi32x4","sll":"vpsllvd","rot":"vprold","fma":"vfmadd231ps","fadd":"vaddps"},"mix":{"y_add_add":0.9999,"y_add_clz":1.4791,"y_add_dot":1.4657,"y_add_fadd":1.4828,"y_add_fma":1.5117,"y_add_lane":1.1819,"y_add_mad":1.4863,"y_add_max":1.0014,"y_add_mul":1.481,"y_add_perm":1.14,"y_add_pop":1.48,"y_add_popq":1.4778,"y_add_rot":1.4812,"y_add_sad":1.4709,"y_add_shuf":1.2054,"y_add_sll":1.4947,"y_add_tern":1.0042,"y_add_xor":0.9992,"y_clz_clz":0.9999,"y_clz_fadd":1.9469,"y_clz_fma":1.0253,"y_clz_lane":1.4157,"y_clz_perm":1.3877,"y_clz_rot":0.9999,"y_clz_shuf":1.4795,"y_clz_sll":1.9804,"y_dot_clz":1.0245,"y_dot_dot":1.0503,"y_dot_fadd":1.9085,"y_dot_fma":1.0497,"y_dot_lane":1.3873,"y_dot_max":1.539,"y_dot_perm":1.3828,"y_dot_pop":1.0243,"y_dot_popq":1.0249,"y_dot_rot":1.0253,"y_dot_sad":1.0252,"y_dot_shuf":1.3838,"y_dot_sll":2.0152,"y_dot_tern":1.5485,"y_dot_xor":1.5353,"y_fadd_fadd":1.0001,"y_fma_fadd":1.9085,"y_fma_fma":1.0495,"y_lane_fadd":1.4422,"y_lane_fma":1.3875,"y_lane_lane":1.0001,"y_lane_rot":1.4113,"y_lane_sll":1.4938,"y_mad_clz":1.0,"y_mad_dot":1.0255,"y_mad_fadd":1.9694,"y_mad_fma":1.0255,"y_mad_lane":1.3995,"y_mad_mad":1.0006,"y_mad_max":1.4958,"y_mad_perm":1.3969,"y_mad_pop":1.0004,"y_mad_popq":1.0002,"y_mad_rot":1.0004,"y_mad_sad":0.9995,"y_mad_shuf":1.4561,"y_mad_sll":1.9826,"y_mad_tern":1.4837,"y_mad_xor":1.4981,"y_max_clz":1.4759,"y_max_fadd":1.4857,"y_max_fma":1.4967,"y_max_lane":1.1847,"y_max_max":1.0,"y_max_perm":1.14,"y_max_pop":1.4809,"y_max_popq":1.4812,"y_max_rot":1.4789,"y_max_shuf":1.2046,"y_max_sll":1.497,"y_max_tern":1.0024,"y_max_xor":1.0007,"y_mul_clz":1.0004,"y_mul_dot":1.025,"y_mul_fadd":1.9813,"y_mul_fma":1.0248,"y_mul_lane":1.3998,"y_mul_mad":0.9999,"y_mul_max":1.4944,"y_mul_mul":1.0009,"y_mul_perm":1.379,"y_mul_pop":1.0002,"y_mul_popq":1.0003,"y_mul_rot":1.0003,"y_mul_sad":0.9999,"y_mul_shuf":1.456,"y_mul_sll":1.9835,"y_mul_tern":1.4806,"y_mul_xor":1.4802,"y_perm_fadd":1.437,"y_perm_fma":1.3828,"y_perm_lane":1.0003,"y_perm_perm":0.9999,"y_perm_rot":1.3975,"y_perm_sll":1.4316,"y_pop_clz":1.0003,"y_pop_fadd":1.9552,"y_pop_fma":1.0248,"y_pop_lane":1.4135,"y_pop_perm":1.3876,"y_pop_pop":1.0005,"y_pop_popq":1.0008,"y_pop_rot":1.0002,"y_pop_shuf":1.4994,"y_pop_sll":1.9808,"y_popq_clz":0.9995,"y_popq_fadd":1.9601,"y_popq_fma":1.0256,"y_popq_lane":1.4171,"y_popq_perm":1.3984,"y_popq_popq":0.9997,"y_popq_rot":0.9995,"y_popq_shuf":1.4918,"y_popq_sll":1.9829,"y_rot_fadd":1.8781,"y_rot_fma":1.0256,"y_rot_rot":0.9999,"y_sad_clz":0.9999,"y_sad_fadd":1.9466,"y_sad_fma":1.0249,"y_sad_lane":1.4051,"y_sad_max":1.4909,"y_sad_perm":1.3976,"y_sad_pop":1.0005,"y_sad_popq":1.0001,"y_sad_rot":0.9998,"y_sad_sad":0.9996,"y_sad_shuf":1.4534,"y_sad_sll":1.9608,"y_sad_tern":1.5006,"y_sad_xor":1.4939,"y_shuf_fadd":1.4469,"y_shuf_fma":1.3798,"y_shuf_lane":1.0,"y_shuf_perm":1.0001,"y_shuf_rot":1.4996,"y_shuf_shuf":1.0,"y_shuf_sll":1.481,"y_sll_fadd":1.0003,"y_sll_fma":1.99,"y_sll_rot":1.9513,"y_sll_sll":1.0,"y_tern_clz":1.4949,"y_tern_fadd":1.4968,"y_tern_fma":1.548,"y_tern_lane":1.4952,"y_tern_perm":1.2687,"y_tern_pop":1.4993,"y_tern_popq":1.4936,"y_tern_rot":1.4941,"y_tern_shuf":1.4959,"y_tern_sll":1.4971,"y_tern_tern":1.0029,"y_xor_clz":1.4794,"y_xor_fadd":1.4897,"y_xor_fma":1.4871,"y_xor_lane":1.1875,"y_xor_perm":1.1472,"y_xor_pop":1.4796,"y_xor_popq":1.474,"y_xor_rot":1.4802,"y_xor_shuf":1.2065,"y_xor_sll":1.4909,"y_xor_tern":1.0012,"y_xor_xor":0.999,"z_add_add":1.0901,"z_add_clz":1.3761,"z_add_dot":1.3672,"z_add_fadd":1.3816,"z_add_fma":1.3663,"z_add_lane":1.2284,"z_add_mad":1.3797,"z_add_max":1.0895,"z_add_mul":1.3756,"z_add_perm":1.223,"z_add_pop":1.3717,"z_add_popq":1.3754,"z_add_rot":1.3711,"z_add_sad":1.3744,"z_add_shuf":1.2452,"z_add_sll":1.3836,"z_add_tern":1.0555,"z_add_xor":1.0877,"z_clz_clz":1.0005,"z_clz_fadd":1.8199,"z_clz_fma":1.0,"z_clz_lane":1.4955,"z_clz_perm":1.4856,"z_clz_rot":1.0011,"z_clz_shuf":1.4978,"z_clz_sll":1.852,"z_dot_clz":0.9988,"z_dot_dot":0.9991,"z_dot_fadd":1.7815,"z_dot_fma":1.0,"z_dot_lane":1.4888,"z_dot_max":1.3727,"z_dot_perm":1.4595,"z_dot_pop":1.0003,"z_dot_popq":1.0012,"z_dot_rot":1.0003,"z_dot_sad":0.9993,"z_dot_shuf":1.4993,"z_dot_sll":1.8159,"z_dot_tern":1.2272,"z_dot_xor":1.3732,"z_fadd_fadd":1.001,"z_fma_fadd":1.7846,"z_fma_fma":0.9999,"z_lane_fadd":1.4998,"z_lane_fma":1.4834,"z_lane_lane":1.0015,"z_lane_rot":1.4997,"z_lane_sll":1.4952,"z_mad_clz":1.0007,"z_mad_dot":0.9994,"z_mad_fadd":1.7925,"z_mad_fma":0.9998,"z_mad_lane":1.4894,"z_mad_mad":0.9996,"z_mad_max":1.3856,"z_mad_perm":1.4457,"z_mad_pop":0.9991,"z_mad_popq":1.0003,"z_mad_rot":0.9999,"z_mad_sad":0.9999,"z_mad_shuf":1.4638,"z_mad_sll":1.8202,"z_mad_tern":1.314,"z_mad_xor":1.3823,"z_max_clz":1.3737,"z_max_fadd":1.3787,"z_max_fma":1.365,"z_max_lane":1.2263,"z_max_max":1.0898,"z_max_perm":1.2175,"z_max_pop":1.3601,"z_max_popq":1.3723,"z_max_rot":1.3753,"z_max_shuf":1.2405,"z_max_sll":1.3746,"z_max_tern":1.054,"z_max_xor":1.0881,"z_mul_clz":1.0013,"z_mul_dot":1.0014,"z_mul_fadd":1.7898,"z_mul_fma":1.0005,"z_mul_lane":1.4846,"z_mul_mad":1.0,"z_mul_max":1.3906,"z_mul_mul":0.9999,"z_mul_perm":1.4562,"z_mul_pop":1.0,"z_mul_popq":1.0003,"z_mul_rot":0.9997,"z_mul_sad":0.9994,"z_mul_shuf":1.4717,"z_mul_sll":1.8152,"z_mul_tern":1.3129,"z_mul_xor":1.3825,"z_perm_fadd":1.4547,"z_perm_fma":1.4532,"z_perm_lane":1.0003,"z_perm_perm":1.001,"z_perm_rot":1.4774,"z_perm_sll":1.481,"z_pop_clz":1.0001,"z_pop_fadd":1.8192,"z_pop_fma":0.999,"z_pop_lane":1.4956,"z_pop_perm":1.4893,"z_pop_pop":0.9999,"z_pop_popq":1.0005,"z_pop_rot":0.9992,"z_pop_shuf":1.5004,"z_pop_sll":1.8477,"z_popq_clz":0.9994,"z_popq_fadd":1.8153,"z_popq_fma":1.0,"z_popq_lane":1.4962,"z_popq_perm":1.4859,"z_popq_popq":1.0001,"z_popq_rot":1.0003,"z_popq_shuf":1.494,"z_popq_sll":1.8465,"z_rot_fadd":1.8173,"z_rot_fma":1.0001,"z_rot_rot":0.9988,"z_sad_clz":1.0005,"z_sad_fadd":1.7889,"z_sad_fma":1.002,"z_sad_lane":1.481,"z_sad_max":1.3818,"z_sad_perm":1.4547,"z_sad_pop":1.0004,"z_sad_popq":0.9997,"z_sad_rot":0.9985,"z_sad_sad":0.9985,"z_sad_shuf":1.4672,"z_sad_sll":1.8133,"z_sad_tern":1.3166,"z_sad_xor":1.3788,"z_shuf_fadd":1.481,"z_shuf_fma":1.4915,"z_shuf_lane":1.0003,"z_shuf_perm":1.0011,"z_shuf_rot":1.4974,"z_shuf_shuf":0.9998,"z_shuf_sll":1.4959,"z_sll_fadd":1.0001,"z_sll_fma":1.8195,"z_sll_rot":1.8506,"z_sll_sll":0.9993,"z_tern_clz":1.2935,"z_tern_fadd":1.3108,"z_tern_fma":1.2308,"z_tern_lane":1.2997,"z_tern_perm":1.2795,"z_tern_pop":1.293,"z_tern_popq":1.2959,"z_tern_rot":1.3012,"z_tern_shuf":1.298,"z_tern_sll":1.2951,"z_tern_tern":0.9832,"z_xor_clz":1.3752,"z_xor_fadd":1.3762,"z_xor_fma":1.3652,"z_xor_lane":1.2278,"z_xor_perm":1.219,"z_xor_pop":1.3742,"z_xor_popq":1.3704,"z_xor_rot":1.38,"z_xor_shuf":1.2325,"z_xor_sll":1.377,"z_xor_tern":1.0544,"z_xor_xor":1.0878},"grid":{"gccwin":{"01_00":[0.9985,0.0],"01_01":[1.0066,0.0],"01_02":[0.9994,0.0],"01_03":[1.0085,0.0],"01_04":[0.9986,0.0],"01_05":[1.0298,0.0],"01_06":[1.0216,0.0],"01_07":[1.0182,0.0],"01_08":[0.9906,0.0],"01_09":[1.0176,0.0],"01_10":[1.0401,0.0],"01_11":[1.0273,0.0],"01_12":[0.9876,0.0],"01_13":[1.0168,0.0],"01_14":[1.0266,0.0],"01_15":[1.0251,0.0],"02_00":[0.9977,0.0],"02_01":[0.964,0.125],"02_02":[0.994,0.0],"02_03":[0.9706,0.125],"02_04":[1.0076,0.0],"02_05":[0.965,0.125],"02_06":[1.0105,0.0],"02_07":[0.9724,0.125],"02_08":[1.0119,0.0],"02_09":[0.9785,0.125],"02_10":[1.0009,0.0],"02_11":[0.9658,0.125],"02_12":[1.0029,0.0],"02_13":[0.9914,0.125],"02_14":[0.9994,0.0],"02_15":[0.9898,0.125],"03_00":[1.0024,0.125],"03_01":[1.0145,0.125],"03_02":[1.0097,0.125],"03_03":[1.0041,0.125],"03_04":[1.0089,0.125],"03_05":[1.0111,0.125],"03_06":[1.0076,0.125],"03_07":[1.0044,0.125],"03_08":[1.0012,0.125],"03_09":[0.9956,0.125],"03_10":[1.0537,0.125],"03_11":[1.014,0.125],"03_12":[1.0023,0.125],"03_13":[1.0127,0.125],"03_14":[1.0052,0.125],"03_15":[1.0061,0.125],"04_00":[1.0004,0.0],"04_01":[0.924,0.25],"04_02":[0.9354,0.25],"04_03":[0.9294,0.25],"04_04":[1.0156,0.0],"04_05":[0.9427,0.25],"04_06":[0.9287,0.25],"04_07":[0.9267,0.25],"04_08":[0.9937,0.0],"04_09":[0.9233,0.25],"04_10":[0.9338,0.25],"04_11":[0.9431,0.25],"04_12":[1.0041,0.0],"04_13":[0.9355,0.25],"04_14":[0.9503,0.25],"04_15":[0.9356,0.25],"05_00":[1.0074,0.25],"05_01":[0.9995,0.25],"05_02":[0.9845,0.25],"05_03":[1.007,0.25],"05_04":[0.9949,0.25],"05_05":[1.0018,0.25],"05_06":[1.0075,0.25],"05_07":[1.0158,0.25],"05_08":[1.0051,0.25],"05_09":[0.9883,0.25],"05_10":[0.9889,0.25],"05_11":[1.0031,0.25],"05_12":[0.9944,0.25],"05_13":[1.0026,0.25],"05_14":[0.9951,0.25],"05_15":[1.0044,0.25],"06_00":[1.0052,0.25],"06_01":[0.9767,0.375],"06_02":[1.0117,0.25],"06_03":[0.9567,0.375],"06_04":[1.0032,0.25],"06_05":[0.9694,0.375],"06_06":[1.0095,0.25],"06_07":[0.9428,0.375],"06_08":[1.0018,0.25],"06_09":[0.966,0.375],"06_10":[0.9876,0.25],"06_11":[0.9663,0.375],"06_12":[0.9997,0.25],"06_13":[0.955,0.375],"06_14":[0.9759,0.25],"06_15":[0.9743,0.375],"07_00":[0.9914,0.375],"07_01":[0.9998,0.375],"07_02":[0.996,0.375],"07_03":[0.9996,0.375],"07_04":[1.0031,0.375],"07_05":[1.0177,0.375],"07_06":[1.0103,0.375],"07_07":[0.9975,0.375],"07_08":[0.9933,0.375],"07_09":[1.0134,0.375],"07_10":[0.9933,0.375],"07_11":[0.9884,0.375],"07_12":[1.0234,0.375],"07_13":[1.0086,0.375],"07_14":[1.0053,0.375],"07_15":[0.9869,0.375],"08_00":[1.0077,0.0],"08_01":[0.8525,0.5],"08_02":[0.8743,0.5],"08_03":[0.8617,0.5],"08_04":[0.8704,0.5],"08_05":[0.8598,0.5],"08_06":[0.8553,0.5],"08_07":[0.8597,0.5],"08_08":[0.9743,0.0],"08_09":[0.865,0.5],"08_10":[0.8534,0.5],"08_11":[0.8249,0.5],"08_12":[0.8683,0.5],"08_13":[0.8648,0.5],"08_14":[0.8516,0.5],"08_15":[0.8292,0.5],"09_00":[0.9993,0.5],"09_01":[1.0173,0.5],"09_02":[1.0088,0.5],"09_03":[1.0004,0.5],"09_04":[0.9808,0.5],"09_05":[0.9885,0.5],"09_06":[0.9886,0.5],"09_07":[0.984,0.5],"09_08":[0.986,0.5],"09_09":[0.9899,0.5],"09_10":[1.0157,0.5],"09_11":[0.9924,0.5],"09_12":[0.9824,0.5],"09_13":[0.9714,0.5],"09_14":[0.9801,0.5],"09_15":[0.9755,0.5],"10_00":[0.9919,0.5],"10_01":[0.965,0.625],"10_02":[1.0084,0.5],"10_03":[0.9533,0.625],"10_04":[0.9905,0.5],"10_05":[0.9895,0.625],"10_06":[0.9807,0.5],"10_07":[0.9351,0.625],"10_08":[0.9875,0.5],"10_09":[0.9883,0.625],"10_10":[1.0117,0.5],"10_11":[0.9777,0.625],"10_12":[1.0054,0.5],"10_13":[0.9514,0.625],"10_14":[0.9701,0.5],"10_15":[0.9539,0.625],"11_00":[1.0017,0.625],"11_01":[0.9749,0.625],"11_02":[1.007,0.625],"11_03":[0.9854,0.625],"11_04":[1.0018,0.625],"11_05":[1.0011,0.625],"11_06":[0.9802,0.625],"11_07":[0.992,0.625],"11_08":[1.0143,0.625],"11_09":[1.0266,0.625],"11_10":[1.0403,0.625],"11_11":[0.984,0.625],"11_12":[1.0063,0.625],"11_13":[0.9928,0.625],"11_14":[1.0133,0.625],"11_15":[1.0007,0.625],"12_00":[1.0112,0.5],"12_01":[0.9222,0.75],"12_02":[0.9426,0.75],"12_03":[0.9179,0.75],"12_04":[1.0029,0.5],"12_05":[0.9156,0.75],"12_06":[0.9333,0.75],"12_07":[0.9281,0.75],"12_08":[0.9903,0.5],"12_09":[0.8973,0.75],"12_10":[0.9171,0.75],"12_11":[0.9116,0.75],"12_12":[0.9769,0.5],"12_13":[0.9201,0.75],"12_14":[0.9081,0.75],"12_15":[0.9118,0.75],"13_00":[1.0065,0.75],"13_01":[0.9802,0.75],"13_02":[1.0056,0.75],"13_03":[1.004,0.75],"13_04":[1.0042,0.75],"13_05":[0.9988,0.75],"13_06":[1.0,0.75],"13_07":[1.004,0.75],"13_08":[0.9932,0.75],"13_09":[0.9841,0.75],"13_10":[0.9941,0.75],"13_11":[0.9938,0.75],"13_12":[0.9955,0.75],"13_13":[0.9972,0.75],"13_14":[1.0162,0.75],"13_15":[0.975,0.75],"14_00":[0.9929,0.75],"14_01":[0.9442,0.875],"14_02":[1.007,0.75],"14_03":[0.9553,0.875],"14_04":[0.9933,0.75],"14_05":[0.9597,0.875],"14_06":[0.9997,0.75],"14_07":[0.9777,0.875],"14_08":[0.9845,0.75],"14_09":[0.9563,0.875],"14_10":[0.9761,0.75],"14_11":[0.9368,0.875],"14_12":[0.9954,0.75],"14_13":[0.9787,0.875],"14_14":[1.0038,0.75],"14_15":[0.9396,0.875],"15_00":[0.9695,0.875],"15_01":[1.0101,0.875],"15_02":[0.9798,0.875],"15_03":[1.0185,0.875],"15_04":[0.9715,0.875],"15_05":[1.0066,0.875],"15_06":[0.987,0.875],"15_07":[0.9928,0.875],"15_08":[0.9934,0.875],"15_09":[0.9982,0.875],"15_10":[0.9979,0.875],"15_11":[0.9775,0.875],"15_12":[0.9872,0.875],"15_13":[1.0297,0.875],"15_14":[0.9781,0.875],"15_15":[0.9867,0.875],"16_00":[1.0156,0.0],"16_01":[0.8301,1.0],"16_02":[0.7821,1.0],"16_03":[0.7812,1.0],"16_04":[0.7929,1.0],"16_05":[0.7759,1.0],"16_06":[0.7858,1.0],"16_07":[0.7909,1.0],"16_08":[0.9515,1.0],"16_09":[0.8414,1.0],"16_10":[0.8689,1.0],"16_11":[0.8269,1.0],"16_12":[0.8306,1.0],"16_13":[0.8549,1.0],"16_14":[0.8517,1.0],"16_15":[0.8806,1.0]},"gccwsl":{"01_00":[0.9931,0.0],"01_01":[1.0012,0.0],"01_02":[1.0054,0.0],"01_03":[1.0138,0.0],"01_04":[1.0081,0.0],"01_05":[1.0071,0.0],"01_06":[1.0173,0.0],"01_07":[1.0166,0.0],"01_08":[1.0276,0.0],"01_09":[1.0128,0.0],"01_10":[1.0173,0.0],"01_11":[1.0157,0.0],"01_12":[1.0167,0.0],"01_13":[1.0146,0.0],"01_14":[1.0155,0.0],"01_15":[1.0101,0.0],"02_00":[1.0003,0.0],"02_01":[0.9676,0.125],"02_02":[1.0051,0.0],"02_03":[0.9668,0.125],"02_04":[1.0082,0.0],"02_05":[0.9834,0.125],"02_06":[1.0007,0.0],"02_07":[0.9797,0.125],"02_08":[1.0053,0.0],"02_09":[0.9835,0.125],"02_10":[1.007,0.0],"02_11":[0.9928,0.125],"02_12":[1.012,0.0],"02_13":[0.9864,0.125],"02_14":[1.0194,0.0],"02_15":[0.9846,0.125],"03_00":[1.0045,0.125],"03_01":[0.9978,0.125],"03_02":[0.9977,0.125],"03_03":[1.0015,0.125],"03_04":[1.0063,0.125],"03_05":[1.004,0.125],"03_06":[1.009,0.125],"03_07":[1.0095,0.125],"03_08":[1.0025,0.125],"03_09":[1.0077,0.125],"03_10":[1.0052,0.125],"03_11":[1.0064,0.125],"03_12":[0.9984,0.125],"03_13":[1.019,0.125],"03_14":[1.0022,0.125],"03_15":[1.008,0.125],"04_00":[0.997,0.0],"04_01":[0.9342,0.25],"04_02":[0.9407,0.25],"04_03":[0.9388,0.25],"04_04":[1.0116,0.0],"04_05":[0.9506,0.25],"04_06":[0.9448,0.25],"04_07":[0.9522,0.25],"04_08":[1.008,0.0],"04_09":[0.9616,0.25],"04_10":[0.9537,0.25],"04_11":[0.9498,0.25],"04_12":[1.0125,0.0],"04_13":[0.9598,0.25],"04_14":[0.9524,0.25],"04_15":[0.9573,0.25],"05_00":[0.9989,0.25],"05_01":[1.0026,0.25],"05_02":[1.0053,0.25],"05_03":[1.0007,0.25],"05_04":[0.996,0.25],"05_05":[1.0,0.25],"05_06":[0.9968,0.25],"05_07":[1.0087,0.25],"05_08":[0.999,0.25],"05_09":[1.0009,0.25],"05_10":[0.9985,0.25],"05_11":[0.9983,0.25],"05_12":[1.0042,0.25],"05_13":[0.9983,0.25],"05_14":[0.9964,0.25],"05_15":[0.9999,0.25],"06_00":[1.0024,0.25],"06_01":[0.9722,0.375],"06_02":[0.9996,0.25],"06_03":[0.9692,0.375],"06_04":[0.9997,0.25],"06_05":[0.9682,0.375],"06_06":[0.9939,0.25],"06_07":[0.975,0.375],"06_08":[1.0051,0.25],"06_09":[0.9619,0.375],"06_10":[1.0033,0.25],"06_11":[0.9697,0.375],"06_12":[0.999,0.25],"06_13":[0.9686,0.375],"06_14":[0.9984,0.25],"06_15":[0.9745,0.375],"07_00":[0.9992,0.375],"07_01":[1.0032,0.375],"07_02":[1.0038,0.375],"07_03":[1.0031,0.375],"07_04":[1.0027,0.375],"07_05":[1.001,0.375],"07_06":[1.0031,0.375],"07_07":[0.9965,0.375],"07_08":[0.9988,0.375],"07_09":[1.0037,0.375],"07_10":[0.994,0.375],"07_11":[0.9851,0.375],"07_12":[0.999,0.375],"07_13":[1.0078,0.375],"07_14":[1.0007,0.375],"07_15":[0.9999,0.375],"08_00":[0.9976,0.0],"08_01":[0.8731,0.5],"08_02":[0.8674,0.5],"08_03":[0.8783,0.5],"08_04":[0.8841,0.5],"08_05":[0.8775,0.5],"08_06":[0.8838,0.5],"08_07":[0.8839,0.5],"08_08":[0.9747,0.0],"08_09":[0.8673,0.5],"08_10":[0.8681,0.5],"08_11":[0.8408,0.5],"08_12":[0.8602,0.5],"08_13":[0.8632,0.5],"08_14":[0.8664,0.5],"08_15":[0.8613,0.5],"09_00":[1.001,0.5],"09_01":[0.9977,0.5],"09_02":[0.9976,0.5],"09_03":[0.9859,0.5],"09_04":[0.9931,0.5],"09_05":[0.9859,0.5],"09_06":[0.9987,0.5],"09_07":[1.0012,0.5],"09_08":[0.9923,0.5],"09_09":[0.998,0.5],"09_10":[0.9895,0.5],"09_11":[0.9869,0.5],"09_12":[0.9893,0.5],"09_13":[0.9867,0.5],"09_14":[0.9853,0.5],"09_15":[0.9875,0.5],"10_00":[0.9986,0.5],"10_01":[0.9744,0.625],"10_02":[0.997,0.5],"10_03":[0.9647,0.625],"10_04":[0.997,0.5],"10_05":[0.9658,0.625],"10_06":[1.0028,0.5],"10_07":[0.9694,0.625],"10_08":[0.9849,0.5],"10_09":[0.962,0.625],"10_10":[0.9927,0.5],"10_11":[0.9738,0.625],"10_12":[0.995,0.5],"10_13":[0.9759,0.625],"10_14":[0.9945,0.5],"10_15":[0.9727,0.625],"11_00":[1.001,0.625],"11_01":[1.001,0.625],"11_02":[1.0006,0.625],"11_03":[0.9948,0.625],"11_04":[1.0041,0.625],"11_05":[0.9843,0.625],"11_06":[0.9963,0.625],"11_07":[0.9974,0.625],"11_08":[0.988,0.625],"11_09":[0.9916,0.625],"11_10":[0.9926,0.625],"11_11":[0.9849,0.625],"11_12":[0.9912,0.625],"11_13":[0.9918,0.625],"11_14":[0.9913,0.625],"11_15":[0.9847,0.625],"12_00":[1.0019,0.5],"12_01":[0.9482,0.75],"12_02":[0.9406,0.75],"12_03":[0.9456,0.75],"12_04":[0.9952,0.5],"12_05":[0.9468,0.75],"12_06":[0.9517,0.75],"12_07":[0.9504,0.75],"12_08":[0.9987,0.5],"12_09":[0.9456,0.75],"12_10":[0.9447,0.75],"12_11":[0.9409,0.75],"12_12":[0.9772,0.5],"12_13":[0.9427,0.75],"12_14":[0.9365,0.75],"12_15":[0.9414,0.75],"13_00":[1.0053,0.75],"13_01":[0.9971,0.75],"13_02":[0.9964,0.75],"13_03":[0.996,0.75],"13_04":[1.0051,0.75],"13_05":[0.9855,0.75],"13_06":[1.0029,0.75],"13_07":[1.0028,0.75],"13_08":[0.9967,0.75],"13_09":[0.9899,0.75],"13_10":[0.9992,0.75],"13_11":[0.9922,0.75],"13_12":[0.9925,0.75],"13_13":[0.9959,0.75],"13_14":[0.9941,0.75],"13_15":[0.9955,0.75],"14_00":[1.003,0.75],"14_01":[0.974,0.875],"14_02":[0.9811,0.75],"14_03":[0.9643,0.875],"14_04":[1.0008,0.75],"14_05":[0.976,0.875],"14_06":[0.9978,0.75],"14_07":[0.9655,0.875],"14_08":[0.9943,0.75],"14_09":[0.9627,0.875],"14_10":[1.0008,0.75],"14_11":[0.969,0.875],"14_12":[0.9937,0.75],"14_13":[0.9599,0.875],"14_14":[0.9897,0.75],"14_15":[0.9594,0.875],"15_00":[1.0023,0.875],"15_01":[0.9972,0.875],"15_02":[0.9959,0.875],"15_03":[0.9888,0.875],"15_04":[0.9989,0.875],"15_05":[0.9892,0.875],"15_06":[0.9909,0.875],"15_07":[0.9923,0.875],"15_08":[0.9832,0.875],"15_09":[0.9812,0.875],"15_10":[0.9917,0.875],"15_11":[1.0008,0.875],"15_12":[0.9942,0.875],"15_13":[0.9948,0.875],"15_14":[1.0065,0.875],"15_15":[1.0001,0.875],"16_00":[1.0053,0.0],"16_01":[0.7255,1.0],"16_02":[0.715,1.0],"16_03":[0.7188,1.0],"16_04":[0.7585,1.0],"16_05":[0.6645,1.0],"16_06":[0.7579,1.0],"16_07":[0.7649,1.0],"16_08":[0.8077,1.0],"16_09":[0.6942,1.0],"16_10":[0.7233,1.0],"16_11":[0.7582,1.0],"16_12":[0.7329,1.0],"16_13":[0.7359,1.0],"16_14":[0.7556,1.0],"16_15":[0.7115,1.0]},"clangwin":{"01_00":[0.9986,0.0],"01_01":[1.0082,0.0],"01_02":[1.0049,0.0],"01_03":[1.0055,0.0],"01_04":[1.0023,0.0],"01_05":[1.0002,0.0],"01_06":[1.0039,0.0],"01_07":[1.0075,0.0],"01_08":[1.0071,0.0],"01_09":[1.0044,0.0],"01_10":[1.0127,0.0],"01_11":[0.9923,0.0],"01_12":[1.0103,0.0],"01_13":[1.0069,0.0],"01_14":[1.0064,0.0],"01_15":[1.0087,0.0],"02_00":[1.0007,0.0],"02_01":[0.9646,0.125],"02_02":[1.0114,0.0],"02_03":[0.9711,0.125],"02_04":[1.0036,0.0],"02_05":[0.9721,0.125],"02_06":[1.0018,0.0],"02_07":[0.9675,0.125],"02_08":[0.9977,0.0],"02_09":[0.9774,0.125],"02_10":[1.005,0.0],"02_11":[0.9742,0.125],"02_12":[1.0056,0.0],"02_13":[0.9704,0.125],"02_14":[1.0109,0.0],"02_15":[0.9818,0.125],"03_00":[1.001,0.125],"03_01":[1.0018,0.125],"03_02":[1.002,0.125],"03_03":[0.9979,0.125],"03_04":[1.0037,0.125],"03_05":[1.0057,0.125],"03_06":[1.003,0.125],"03_07":[1.0026,0.125],"03_08":[1.0021,0.125],"03_09":[0.997,0.125],"03_10":[1.0087,0.125],"03_11":[1.0018,0.125],"03_12":[1.0012,0.125],"03_13":[1.0107,0.125],"03_14":[1.0028,0.125],"03_15":[1.0003,0.125],"04_00":[1.0006,0.0],"04_01":[0.9294,0.25],"04_02":[0.9286,0.25],"04_03":[0.9277,0.25],"04_04":[0.9991,0.0],"04_05":[0.9406,0.25],"04_06":[0.9401,0.25],"04_07":[0.9404,0.25],"04_08":[1.0044,0.0],"04_09":[0.9452,0.25],"04_10":[0.9469,0.25],"04_11":[0.9512,0.25],"04_12":[1.0096,0.0],"04_13":[0.9539,0.25],"04_14":[0.9568,0.25],"04_15":[0.9618,0.25],"05_00":[0.9986,0.25],"05_01":[0.9968,0.25],"05_02":[1.0034,0.25],"05_03":[0.9975,0.25],"05_04":[1.004,0.25],"05_05":[0.9996,0.25],"05_06":[1.0001,0.25],"05_07":[1.0054,0.25],"05_08":[1.003,0.25],"05_09":[0.9986,0.25],"05_10":[1.0008,0.25],"05_11":[1.001,0.25],"05_12":[1.0023,0.25],"05_13":[1.0037,0.25],"05_14":[1.0091,0.25],"05_15":[1.0031,0.25],"06_00":[1.0017,0.25],"06_01":[0.9673,0.375],"06_02":[0.9978,0.25],"06_03":[0.9597,0.375],"06_04":[0.9926,0.25],"06_05":[0.9675,0.375],"06_06":[1.0011,0.25],"06_07":[0.9688,0.375],"06_08":[0.9993,0.25],"06_09":[0.9647,0.375],"06_10":[1.002,0.25],"06_11":[0.9708,0.375],"06_12":[0.9947,0.25],"06_13":[0.9683,0.375],"06_14":[1.0047,0.25],"06_15":[0.9633,0.375],"07_00":[1.0013,0.375],"07_01":[1.0005,0.375],"07_02":[1.0006,0.375],"07_03":[0.999,0.375],"07_04":[1.0014,0.375],"07_05":[1.0049,0.375],"07_06":[0.9968,0.375],"07_07":[0.9947,0.375],"07_08":[1.0068,0.375],"07_09":[0.9942,0.375],"07_10":[1.0001,0.375],"07_11":[0.9954,0.375],"07_12":[0.9908,0.375],"07_13":[0.9981,0.375],"07_14":[1.0031,0.375],"07_15":[1.0054,0.375],"08_00":[1.0012,0.0],"08_01":[0.8765,0.5],"08_02":[0.8798,0.5],"08_03":[0.8782,0.5],"08_04":[0.879,0.5],"08_05":[0.8822,0.5],"08_06":[0.8809,0.5],"08_07":[0.8747,0.5],"08_08":[0.9746,0.0],"08_09":[0.8753,0.5],"08_10":[0.8655,0.5],"08_11":[0.8713,0.5],"08_12":[0.8779,0.5],"08_13":[0.8687,0.5],"08_14":[0.8746,0.5],"08_15":[0.8697,0.5],"09_00":[1.0002,0.5],"09_01":[0.9987,0.5],"09_02":[0.9924,0.5],"09_03":[0.9691,0.5],"09_04":[0.9822,0.5],"09_05":[0.9765,0.5],"09_06":[0.9744,0.5],"09_07":[0.9778,0.5],"09_08":[0.9748,0.5],"09_09":[0.9827,0.5],"09_10":[0.9837,0.5],"09_11":[0.9681,0.5],"09_12":[0.9729,0.5],"09_13":[0.9576,0.5],"09_14":[0.9877,0.5],"09_15":[0.9552,0.5],"10_00":[0.9982,0.5],"10_01":[0.952,0.625],"10_02":[1.0096,0.5],"10_03":[0.9623,0.625],"10_04":[1.0066,0.5],"10_05":[0.9294,0.625],"10_06":[0.9673,0.5],"10_07":[0.9294,0.625],"10_08":[0.9832,0.5],"10_09":[0.9313,0.625],"10_10":[0.9872,0.5],"10_11":[0.9424,0.625],"10_12":[0.9896,0.5],"10_13":[0.9253,0.625],"10_14":[0.9687,0.5],"10_15":[0.9117,0.625],"11_00":[0.9962,0.625],"11_01":[1.0041,0.625],"11_02":[1.0006,0.625],"11_03":[0.9975,0.625],"11_04":[0.9955,0.625],"11_05":[1.0012,0.625],"11_06":[0.996,0.625],"11_07":[1.006,0.625],"11_08":[0.9942,0.625],"11_09":[0.9984,0.625],"11_10":[0.9956,0.625],"11_11":[1.0039,0.625],"11_12":[1.0011,0.625],"11_13":[0.9982,0.625],"11_14":[1.0052,0.625],"11_15":[1.0019,0.625],"12_00":[0.9933,0.5],"12_01":[0.9002,0.75],"12_02":[0.8848,0.75],"12_03":[0.8883,0.75],"12_04":[0.9992,0.5],"12_05":[0.898,0.75],"12_06":[0.8879,0.75],"12_07":[0.8859,0.75],"12_08":[0.9984,0.5],"12_09":[0.8914,0.75],"12_10":[0.8858,0.75],"12_11":[0.8959,0.75],"12_12":[0.9818,0.5],"12_13":[0.893,0.75],"12_14":[0.8947,0.75],"12_15":[0.8856,0.75],"13_00":[0.9981,0.75],"13_01":[0.9938,0.75],"13_02":[0.998,0.75],"13_03":[0.9992,0.75],"13_04":[1.0032,0.75],"13_05":[0.9971,0.75],"13_06":[1.0094,0.75],"13_07":[1.0109,0.75],"13_08":[1.0058,0.75],"13_09":[0.9996,0.75],"13_10":[1.0047,0.75],"13_11":[0.9975,0.75],"13_12":[0.9943,0.75],"13_13":[0.9937,0.75],"13_14":[0.9968,0.75],"13_15":[0.9954,0.75],"14_00":[1.005,0.75],"14_01":[0.9446,0.875],"14_02":[0.995,0.75],"14_03":[0.9475,0.875],"14_04":[0.9867,0.75],"14_05":[0.9483,0.875],"14_06":[0.9916,0.75],"14_07":[0.9341,0.875],"14_08":[0.9784,0.75],"14_09":[0.9406,0.875],"14_10":[0.9824,0.75],"14_11":[0.9485,0.875],"14_12":[0.9748,0.75],"14_13":[0.9344,0.875],"14_14":[0.9749,0.75],"14_15":[0.941,0.875],"15_00":[1.0021,0.875],"15_01":[1.0034,0.875],"15_02":[0.9969,0.875],"15_03":[0.9944,0.875],"15_04":[1.0004,0.875],"15_05":[1.0077,0.875],"15_06":[1.0079,0.875],"15_07":[1.0106,0.875],"15_08":[0.9967,0.875],"15_09":[1.0003,0.875],"15_10":[1.0014,0.875],"15_11":[0.9987,0.875],"15_12":[1.0045,0.875],"15_13":[1.0068,0.875],"15_14":[1.005,0.875],"15_15":[1.0001,0.875],"16_00":[1.0003,0.0],"16_01":[0.8107,1.0],"16_02":[0.8169,1.0],"16_03":[0.8256,1.0],"16_04":[0.7773,1.0],"16_05":[0.8175,1.0],"16_06":[0.8198,1.0],"16_07":[0.825,1.0],"16_08":[0.9254,1.0],"16_09":[0.8693,1.0],"16_10":[0.8732,1.0],"16_11":[0.8718,1.0],"16_12":[0.8488,1.0],"16_13":[0.84,1.0],"16_14":[0.861,1.0],"16_15":[0.8145,1.0]},"clangwsl":{"01_00":[1.0017,0.0],"01_01":[1.0083,0.0],"01_02":[1.0078,0.0],"01_03":[1.0116,0.0],"01_04":[1.0149,0.0],"01_05":[1.0102,0.0],"01_06":[1.0025,0.0],"01_07":[1.0081,0.0],"01_08":[1.0259,0.0],"01_09":[1.0077,0.0],"01_10":[1.0153,0.0],"01_11":[1.0249,0.0],"01_12":[1.0147,0.0],"01_13":[1.0152,0.0],"01_14":[1.0171,0.0],"01_15":[1.0183,0.0],"02_00":[1.0018,0.0],"02_01":[0.9679,0.125],"02_02":[1.0088,0.0],"02_03":[0.9689,0.125],"02_04":[1.0081,0.0],"02_05":[0.9735,0.125],"02_06":[1.002,0.0],"02_07":[0.9671,0.125],"02_08":[1.0021,0.0],"02_09":[0.9747,0.125],"02_10":[1.0063,0.0],"02_11":[0.9798,0.125],"02_12":[1.0126,0.0],"02_13":[0.9808,0.125],"02_14":[1.0114,0.0],"02_15":[0.98,0.125],"03_00":[0.9949,0.125],"03_01":[1.0057,0.125],"03_02":[1.0003,0.125],"03_03":[1.0042,0.125],"03_04":[1.0028,0.125],"03_05":[1.0015,0.125],"03_06":[0.9988,0.125],"03_07":[1.008,0.125],"03_08":[1.0046,0.125],"03_09":[1.0053,0.125],"03_10":[0.9961,0.125],"03_11":[1.0137,0.125],"03_12":[1.0063,0.125],"03_13":[0.9997,0.125],"03_14":[1.0059,0.125],"03_15":[1.0079,0.125],"04_00":[0.9979,0.0],"04_01":[0.9289,0.25],"04_02":[0.9276,0.25],"04_03":[0.9173,0.25],"04_04":[0.9978,0.0],"04_05":[0.9278,0.25],"04_06":[0.9284,0.25],"04_07":[0.9417,0.25],"04_08":[1.0054,0.0],"04_09":[0.9321,0.25],"04_10":[0.9372,0.25],"04_11":[0.9393,0.25],"04_12":[1.0066,0.0],"04_13":[0.9355,0.25],"04_14":[0.9465,0.25],"04_15":[0.9467,0.25],"05_00":[1.0004,0.25],"05_01":[1.0069,0.25],"05_02":[1.0066,0.25],"05_03":[0.9985,0.25],"05_04":[1.0065,0.25],"05_05":[1.0003,0.25],"05_06":[1.0,0.25],"05_07":[1.0001,0.25],"05_08":[1.0009,0.25],"05_09":[1.0024,0.25],"05_10":[1.0042,0.25],"05_11":[1.0014,0.25],"05_12":[0.9935,0.25],"05_13":[1.0013,0.25],"05_14":[0.9976,0.25],"05_15":[0.9928,0.25],"06_00":[0.999,0.25],"06_01":[0.9641,0.375],"06_02":[0.9979,0.25],"06_03":[0.9692,0.375],"06_04":[0.9967,0.25],"06_05":[0.956,0.375],"06_06":[0.9978,0.25],"06_07":[0.9643,0.375],"06_08":[0.9957,0.25],"06_09":[0.9594,0.375],"06_10":[0.9985,0.25],"06_11":[0.9553,0.375],"06_12":[0.9964,0.25],"06_13":[0.9592,0.375],"06_14":[1.0081,0.25],"06_15":[0.9588,0.375],"07_00":[0.9979,0.375],"07_01":[1.0,0.375],"07_02":[0.9972,0.375],"07_03":[1.0006,0.375],"07_04":[0.9965,0.375],"07_05":[0.999,0.375],"07_06":[0.9945,0.375],"07_07":[0.999,0.375],"07_08":[1.0056,0.375],"07_09":[0.997,0.375],"07_10":[1.0105,0.375],"07_11":[1.0037,0.375],"07_12":[1.0015,0.375],"07_13":[0.9998,0.375],"07_14":[0.9995,0.375],"07_15":[1.0036,0.375],"08_00":[1.001,0.0],"08_01":[0.8484,0.5],"08_02":[0.8452,0.5],"08_03":[0.8377,0.5],"08_04":[0.8471,0.5],"08_05":[0.845,0.5],"08_06":[0.8524,0.5],"08_07":[0.8566,0.5],"08_08":[0.9553,0.0],"08_09":[0.831,0.5],"08_10":[0.8209,0.5],"08_11":[0.8259,0.5],"08_12":[0.8216,0.5],"08_13":[0.8291,0.5],"08_14":[0.8464,0.5],"08_15":[0.8215,0.5],"09_00":[0.9947,0.5],"09_01":[0.9901,0.5],"09_02":[0.9772,0.5],"09_03":[0.9836,0.5],"09_04":[0.9786,0.5],"09_05":[0.9898,0.5],"09_06":[0.9837,0.5],"09_07":[0.9862,0.5],"09_08":[0.9869,0.5],"09_09":[0.9975,0.5],"09_10":[0.9845,0.5],"09_11":[0.9938,0.5],"09_12":[0.9803,0.5],"09_13":[0.9864,0.5],"09_14":[0.9827,0.5],"09_15":[0.9941,0.5],"10_00":[0.997,0.5],"10_01":[0.9582,0.625],"10_02":[1.0016,0.5],"10_03":[0.9532,0.625],"10_04":[1.002,0.5],"10_05":[0.9419,0.625],"10_06":[0.9775,0.5],"10_07":[0.9401,0.625],"10_08":[0.9847,0.5],"10_09":[0.9459,0.625],"10_10":[0.9913,0.5],"10_11":[0.942,0.625],"10_12":[0.9901,0.5],"10_13":[0.9367,0.625],"10_14":[0.9807,0.5],"10_15":[0.9419,0.625],"11_00":[0.9995,0.625],"11_01":[1.0028,0.625],"11_02":[1.0036,0.625],"11_03":[1.0004,0.625],"11_04":[0.9992,0.625],"11_05":[0.9975,0.625],"11_06":[1.0001,0.625],"11_07":[1.0025,0.625],"11_08":[0.9995,0.625],"11_09":[0.9952,0.625],"11_10":[0.992,0.625],"11_11":[0.9935,0.625],"11_12":[0.9898,0.625],"11_13":[0.9926,0.625],"11_14":[0.9913,0.625],"11_15":[0.9959,0.625],"12_00":[0.9995,0.5],"12_01":[0.8989,0.75],"12_02":[0.9006,0.75],"12_03":[0.8972,0.75],"12_04":[0.9961,0.5],"12_05":[0.9021,0.75],"12_06":[0.9026,0.75],"12_07":[0.9018,0.75],"12_08":[0.9945,0.5],"12_09":[0.8947,0.75],"12_10":[0.8846,0.75],"12_11":[0.8969,0.75],"12_12":[0.9893,0.5],"12_13":[0.9031,0.75],"12_14":[0.9046,0.75],"12_15":[0.9045,0.75],"13_00":[0.9892,0.75],"13_01":[1.0011,0.75],"13_02":[0.998,0.75],"13_03":[1.0034,0.75],"13_04":[1.0026,0.75],"13_05":[1.009,0.75],"13_06":[1.0072,0.75],"13_07":[1.0027,0.75],"13_08":[1.0175,0.75],"13_09":[1.0052,0.75],"13_10":[1.0043,0.75],"13_11":[0.9966,0.75],"13_12":[0.9912,0.75],"13_13":[0.9939,0.75],"13_14":[1.0107,0.75],"13_15":[1.0024,0.75],"14_00":[0.9945,0.75],"14_01":[0.9585,0.875],"14_02":[0.9968,0.75],"14_03":[0.9567,0.875],"14_04":[1.0054,0.75],"14_05":[0.9553,0.875],"14_06":[1.0053,0.75],"14_07":[0.9553,0.875],"14_08":[0.9881,0.75],"14_09":[0.9581,0.875],"14_10":[0.9998,0.75],"14_11":[0.9577,0.875],"14_12":[0.9944,0.75],"14_13":[0.9416,0.875],"14_14":[0.9768,0.75],"14_15":[0.9447,0.875],"15_00":[0.998,0.875],"15_01":[0.9983,0.875],"15_02":[0.9983,0.875],"15_03":[0.994,0.875],"15_04":[0.9956,0.875],"15_05":[1.0048,0.875],"15_06":[0.9897,0.875],"15_07":[1.003,0.875],"15_08":[0.9898,0.875],"15_09":[0.9962,0.875],"15_10":[1.0001,0.875],"15_11":[0.9934,0.875],"15_12":[1.001,0.875],"15_13":[1.0038,0.875],"15_14":[1.0085,0.875],"15_15":[1.0009,0.875],"16_00":[1.0104,0.0],"16_01":[0.7583,1.0],"16_02":[0.7688,1.0],"16_03":[0.7458,1.0],"16_04":[0.7531,1.0],"16_05":[0.7531,1.0],"16_06":[0.7762,1.0],"16_07":[0.7646,1.0],"16_08":[0.8638,1.0],"16_09":[0.7733,1.0],"16_10":[0.7617,1.0],"16_11":[0.7576,1.0],"16_12":[0.7582,1.0],"16_13":[0.7632,1.0],"16_14":[0.7719,1.0],"16_15":[0.7625,1.0]}},"filter":{"u":{"0":{"znzf":28.423,"znzo":10.698,"znzs":28.349},"1":{"znzf":8.864,"znzo":10.691,"znzs":8.82},"4":{"znzf":3.051,"znzo":11.115,"znzs":3.051},"8":{"znzf":1.725,"znzo":11.63,"znzs":1.724},"16":{"znzf":0.996,"znzo":12.614,"znzs":0.997},"32":{"znzf":1.004,"znzo":12.638,"znzs":1.004},"64":{"znzf":1.0,"znzo":13.285,"znzs":0.995},"96":{"znzf":1.0,"znzo":13.002,"znzs":0.992},"128":{"znzf":0.999,"znzo":13.676,"znzs":0.992},"192":{"znzf":0.998,"znzo":13.75,"znzs":0.997},"224":{"znzf":0.997,"znzo":13.653,"znzs":0.998},"240":{"znzf":1.002,"znzo":13.701,"znzs":0.99},"252":{"znzf":3.376,"znzo":13.647,"znzs":1.015},"255":{"znzf":8.668,"znzo":14.168,"znzs":1.004},"256":{"znzf":17.807,"znzo":14.122,"znzs":0.999}},"r":{"0":{"znzf":28.719,"znzo":10.964,"znzs":27.992},"1":{"znzf":8.717,"znzo":10.815,"znzs":8.517},"4":{"znzf":3.351,"znzo":10.437,"znzs":3.368},"8":{"znzf":2.077,"znzo":11.318,"znzs":2.09},"16":{"znzf":1.407,"znzo":11.781,"znzs":1.406},"32":{"znzf":1.086,"znzo":12.258,"znzs":1.084},"64":{"znzf":0.997,"znzo":12.49,"znzs":1.007},"96":{"znzf":1.001,"znzo":13.579,"znzs":1.003},"128":{"znzf":1.016,"znzo":13.709,"znzs":1.01},"192":{"znzf":1.007,"znzo":13.683,"znzs":1.012},"224":{"znzf":1.117,"znzo":13.741,"znzs":1.003},"240":{"znzf":1.519,"znzo":13.853,"znzs":0.998},"252":{"znzf":3.879,"znzo":13.649,"znzs":0.992},"255":{"znzf":8.78,"znzo":14.298,"znzs":0.981},"256":{"znzf":17.643,"znzo":14.516,"znzs":0.981}},"b":{"0":{"znzf":28.3,"znzo":10.731,"znzs":27.997},"1":{"znzf":27.013,"znzo":10.638,"znzs":24.004},"4":{"znzf":27.848,"znzo":10.622,"znzs":17.151},"8":{"znzf":27.426,"znzo":10.766,"znzs":12.66},"16":{"znzf":26.863,"znzo":11.022,"znzs":8.582},"32":{"znzf":25.393,"znzo":10.776,"znzs":5.248},"64":{"znzf":24.1,"znzo":11.364,"znzs":3.016},"96":{"znzf":22.267,"znzo":11.805,"znzs":2.144},"128":{"znzf":20.594,"znzo":12.203,"znzs":1.708},"192":{"znzf":18.907,"znzo":13.267,"znzs":1.251},"224":{"znzf":17.856,"znzo":13.836,"znzs":1.114},"240":{"znzf":17.565,"znzo":14.07,"znzs":1.043},"252":{"znzf":14.939,"znzo":13.873,"znzs":1.002},"255":{"znzf":17.269,"znzo":14.229,"znzs":1.002},"256":{"znzf":17.748,"znzo":14.152,"znzs":1.003}},"g":{"0":{"znzf":28.12,"znzo":10.721,"znzs":28.318},"1":{"znzf":28.208,"znzo":10.512,"znzs":24.637},"4":{"znzf":27.955,"znzo":10.697,"znzs":18.158},"8":{"znzf":27.946,"znzo":10.898,"znzs":13.357},"16":{"znzf":26.863,"znzo":10.841,"znzs":8.888},"32":{"znzf":25.562,"znzo":11.081,"znzs":5.346},"64":{"znzf":24.037,"znzo":11.649,"znzs":3.06},"96":{"znzf":22.276,"znzo":12.025,"znzs":2.189},"128":{"znzf":21.272,"znzo":12.358,"znzs":1.733},"192":{"znzf":18.942,"znzo":13.245,"znzs":1.233},"224":{"znzf":18.191,"znzo":13.849,"znzs":1.109},"240":{"znzf":17.608,"znzo":14.049,"znzs":1.046},"252":{"znzf":15.731,"znzo":13.373,"znzs":1.012},"255":{"znzf":17.243,"znzo":14.189,"znzs":1.008},"256":{"znzf":17.498,"znzo":14.205,"znzs":0.998}}},"fair":{"gccwin":{"avbu_16_128":4.6128,"avbu_256_128":5.4414,"avbu_4096_128":5.1037,"bubu_16_128":1.0046,"bubu_256_128":1.0022,"bubu_4096_128":1.0152,"buop_16_128":1.1187,"buop_256_000":2.1772,"buop_256_001":1.2373,"buop_256_016":1.1819,"buop_256_064":1.2433,"buop_256_128":1.3055,"buop_256_192":1.2426,"buop_256_240":1.1654,"buop_256_256":1.2706,"buop_4096_128":1.25,"buop_65536_128":1.0455,"soop_16_128":4.0901,"soop_256_128":5.3066,"soop_4096_128":5.034,"tobu_16_128":1.0241,"tobu_256_000":0.5551,"tobu_256_001":0.9782,"tobu_256_016":1.0233,"tobu_256_064":0.9963,"tobu_256_128":0.9884,"tobu_256_192":1.0004,"tobu_256_240":1.0067,"tobu_256_256":0.9909,"tobu_4096_128":1.0142,"toop_16_128":1.1302,"toop_256_000":1.1963,"toop_256_001":1.2158,"toop_256_016":1.1882,"toop_256_064":1.2447,"toop_256_128":1.2746,"toop_256_192":1.2833,"toop_256_240":1.1505,"toop_256_256":1.2727,"toop_4096_128":1.2345,"toop_65536_128":1.0609,"tsop_16_128":1.5406,"tsop_256_000":1.9952,"tsop_256_001":1.9658,"tsop_256_016":1.8427,"tsop_256_064":1.916,"tsop_256_128":1.9951,"tsop_256_192":1.981,"tsop_256_240":1.8171,"tsop_256_256":2.1199,"tsop_4096_128":1.9461,"tsop_65536_128":1.5528,"vlop_16_128":1.3759,"vlop_256_000":1.3386,"vlop_256_001":1.3718,"vlop_256_016":1.3518,"vlop_256_064":1.3714,"vlop_256_128":1.4313,"vlop_256_192":1.4539,"vlop_256_240":1.4405,"vlop_256_256":1.6199,"vlop_4096_128":1.3979,"vlop_65536_128":1.065},"gccwsl":{"avbu_16_128":5.8899,"avbu_256_128":5.9763,"avbu_4096_128":5.4383,"bubu_16_128":1.0001,"bubu_256_128":0.9938,"bubu_4096_128":1.0193,"buop_16_128":1.1184,"buop_256_000":1.621,"buop_256_001":1.0774,"buop_256_016":1.095,"buop_256_064":1.1026,"buop_256_128":1.1195,"buop_256_192":1.1131,"buop_256_240":1.1268,"buop_256_256":1.1725,"buop_4096_128":1.1935,"buop_65536_128":1.1277,"soop_16_128":6.6458,"soop_256_128":6.0742,"soop_4096_128":5.2999,"tobu_16_128":1.0616,"tobu_256_000":0.6353,"tobu_256_001":0.9877,"tobu_256_016":1.0219,"tobu_256_064":0.9934,"tobu_256_128":1.0043,"tobu_256_192":0.986,"tobu_256_240":1.0085,"tobu_256_256":1.0059,"tobu_4096_128":0.9623,"toop_16_128":1.1792,"toop_256_000":1.0405,"toop_256_001":1.0583,"toop_256_016":1.1245,"toop_256_064":1.1092,"toop_256_128":1.1405,"toop_256_192":1.1296,"toop_256_240":1.1214,"toop_256_256":1.2088,"toop_4096_128":1.1037,"toop_65536_128":1.1126,"tsop_16_128":1.8939,"tsop_256_000":2.0085,"tsop_256_001":1.951,"tsop_256_016":1.921,"tsop_256_064":1.9248,"tsop_256_128":1.8897,"tsop_256_192":1.9363,"tsop_256_240":1.8839,"tsop_256_256":2.0681,"tsop_4096_128":1.8805,"tsop_65536_128":1.6078,"vlop_16_128":1.4034,"vlop_256_000":1.4263,"vlop_256_001":1.4114,"vlop_256_016":1.4084,"vlop_256_064":1.3713,"vlop_256_128":1.3895,"vlop_256_192":1.354,"vlop_256_240":1.3371,"vlop_256_256":1.4118,"vlop_4096_128":1.2728,"vlop_65536_128":1.0047},"clangwin":{"avbu_16_128":4.5084,"avbu_256_128":4.8803,"avbu_4096_128":4.9857,"bubu_16_128":0.9969,"bubu_256_128":1.0094,"bubu_4096_128":0.9906,"buop_16_128":1.5381,"buop_256_000":1.4823,"buop_256_001":1.2528,"buop_256_016":1.2728,"buop_256_064":1.4811,"buop_256_128":1.5629,"buop_256_192":1.4073,"buop_256_240":1.2647,"buop_256_256":1.3373,"buop_4096_128":1.4591,"buop_65536_128":1.0913,"soop_16_128":3.6373,"soop_256_128":4.3809,"soop_4096_128":4.081,"tobu_16_128":1.0182,"tobu_256_000":0.8135,"tobu_256_001":0.9889,"tobu_256_016":1.0308,"tobu_256_064":0.9931,"tobu_256_128":1.0026,"tobu_256_192":1.0058,"tobu_256_240":1.0025,"tobu_256_256":0.992,"tobu_4096_128":1.0268,"toop_16_128":1.5489,"toop_256_000":1.1909,"toop_256_001":1.2443,"toop_256_016":1.2989,"toop_256_064":1.4469,"toop_256_128":1.5276,"toop_256_192":1.4271,"toop_256_240":1.2663,"toop_256_256":1.3359,"toop_4096_128":1.4405,"toop_65536_128":1.0984,"tsop_16_128":1.8411,"tsop_256_000":2.1907,"tsop_256_001":2.2553,"tsop_256_016":2.1451,"tsop_256_064":2.1797,"tsop_256_128":2.3305,"tsop_256_192":2.281,"tsop_256_240":2.1449,"tsop_256_256":2.5494,"tsop_4096_128":2.1344,"tsop_65536_128":1.5717,"vlop_16_128":1.3306,"vlop_256_000":1.3999,"vlop_256_001":1.4511,"vlop_256_016":1.4232,"vlop_256_064":1.4222,"vlop_256_128":1.5061,"vlop_256_192":1.4483,"vlop_256_240":1.4809,"vlop_256_256":1.5732,"vlop_4096_128":1.4105,"vlop_65536_128":1.0596},"clangwsl":{"avbu_16_128":5.0764,"avbu_256_128":5.0181,"avbu_4096_128":4.6837,"bubu_16_128":1.0026,"bubu_256_128":1.0006,"bubu_4096_128":0.9892,"buop_16_128":1.5725,"buop_256_000":1.6191,"buop_256_001":1.2669,"buop_256_016":1.2844,"buop_256_064":1.4426,"buop_256_128":1.6173,"buop_256_192":1.3759,"buop_256_240":1.2451,"buop_256_256":1.2966,"buop_4096_128":1.4863,"buop_65536_128":1.1435,"soop_16_128":5.1669,"soop_256_128":4.4476,"soop_4096_128":3.8028,"tobu_16_128":0.9808,"tobu_256_000":0.7184,"tobu_256_001":0.9824,"tobu_256_016":1.0263,"tobu_256_064":0.9962,"tobu_256_128":0.9993,"tobu_256_192":1.0172,"tobu_256_240":0.9983,"tobu_256_256":0.9998,"tobu_4096_128":0.9904,"toop_16_128":1.3871,"toop_256_000":1.1611,"toop_256_001":1.2426,"toop_256_016":1.3325,"toop_256_064":1.441,"toop_256_128":1.6543,"toop_256_192":1.3679,"toop_256_240":1.2458,"toop_256_256":1.2944,"toop_4096_128":1.5224,"toop_65536_128":1.124,"tsop_16_128":2.4769,"tsop_256_000":2.2573,"tsop_256_001":2.3808,"tsop_256_016":2.2852,"tsop_256_064":2.2603,"tsop_256_128":2.3395,"tsop_256_192":2.2739,"tsop_256_240":2.3323,"tsop_256_256":2.6124,"tsop_4096_128":2.1719,"tsop_65536_128":1.6657,"vlop_16_128":1.6917,"vlop_256_000":1.44,"vlop_256_001":1.4834,"vlop_256_016":1.5055,"vlop_256_064":1.492,"vlop_256_128":1.5232,"vlop_256_192":1.4455,"vlop_256_240":1.479,"vlop_256_256":1.5908,"vlop_4096_128":1.4403,"vlop_65536_128":1.0677}}},el=s=>document.getElementById('nx-'+s),val=s=>el(s).value,fmt=x=>x.toFixed(3)+'×',idx=i=>String(i).padStart(2,'0');
+function matrix(id,rows,cols,get,info,start){
+const p=el(id);p.innerHTML='';const table=document.createElement('table');p.append(table);
+const tr=table.insertRow();for(const c of ['',...cols]){const h=document.createElement('th');h.textContent=c;tr.append(h)}
+rows.forEach((r,i)=>{const row=table.insertRow(),h=document.createElement('th');h.textContent=r;row.append(h);
+cols.forEach((c,j)=>{let x=get(i,j),t=info(i,j,x),n=Math.round(100*(x-1)),a=Math.min(1,Math.abs(x-1)*(id=='mix'?1:4));
+const b=document.createElement('button');b.textContent=(n>0?'+':'')+n;b.title=t;b.setAttribute('aria-label',t);b.style.background='rgba('+(x<1?'185,68,26,':'0,113,99,')+(.06+.94*a)+')';b.style.color=a>.65?'white':'#102c40';
+const show=()=>el(id=='mix'?'pair':'cell').textContent=t;b.onclick=b.onfocus=show;if(i==start[0]&&j==start[1])show();row.insertCell().append(b)})});
+}
+const labels=Object.keys(data.labels),names=Object.values(data.labels);
+function mix(){const w=val('width');matrix('mix',names,names,(i,j)=>data.mix[w+'_'+labels[Math.min(i,j)]+'_'+labels[Math.max(i,j)]],(i,j,x)=>names[i]+' ＋ '+names[j]+'　交错 / 分段　'+fmt(x),[8,14])}
+function fair(){const a=data.fair[val('env')],s='_'+val('size')+'_128';el('fair').textContent='ZMM 精确压紧 / AVX2 预留尾段　'+fmt(a['buop'+s])+'　　ZMM / 256 位压紧　'+fmt(a['vlop'+s])}
+function grid(){fair();const v=data.grid[val('env')],a=Array.from({length:16},(_,i)=>i),g=(i,j)=>v[idx(i+1)+'_'+idx(j)];
+matrix('grid',a.map(i=>i+1),a.map(i=>i*4),(i,j)=>g(i,j)[0],(i,j,x)=>'每批留 '+(i+1)+' 项，偏移 '+4*j+' B　相对吞吐 '+fmt(x)+'　按地址计算的跨行比例 '+(100*g(i,j)[1])+'%',[7,1])}
+for(const k of Object.keys(data.filter.r))el('rank').add(new Option((100*k/256)+'%',k,false,k=='128'));
+function filt(){const a=data.filter[val('shape')][val('rank')];el('hits').textContent='只跳过全空　'+fmt(a.znzs)+'　　处理全空与全满　'+fmt(a.znzf)+'　　寄存器压紧后整块写（允许覆盖尾部）　'+fmt(a.znzo)}
+el('env').onchange=grid;el('size').onchange=fair;el('shape').onchange=el('rank').onchange=filt;el('width').onchange=mix;grid();filt();mix()
+})()
+</script></article><article id="data" class="no-print" aria-label="实验数据检索">
 <div class="kicker">离线数据表　/　45 套计划</div>
 <h2>查找一个对照</h2>
 <p>从正文页脚点实验名，或输入关键词。每行都是预先配好的 A 与 B。选中标签可以查看两种写法、参数和每次进程启动的倍率。</p>
@@ -425,7 +1291,7 @@ python lab.py demo --cpu 4</pre><p>前三条用 Python 3.10+ 标准库即可，�
  }
  $('print').onclick=()=>window.print();
  $('choose').onchange=e=>show(e.target.value);
- const anchors=$$('#toc a'),sections=$$('.sheet,#data');
+ const anchors=$$('#toc a'),sections=$$('.sheet,#traits,#data');
  let pending=false;
  function sync(){
     pending=false;let id='p1';
