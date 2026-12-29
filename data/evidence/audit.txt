@@ -1,0 +1,6 @@
+ymm objdump YMM-ternary 344 ZMM-ternary 0 ZMM-operands 0
+ymm llvm-objdump YMM-ternary 350 ZMM-ternary 0 ZMM-operands 0
+zmm objdump YMM-ternary 0 ZMM-ternary 599 ZMM-operands 4154
+zmm llvm-objdump YMM-ternary 0 ZMM-ternary 614 ZMM-operands 8056
+duel objdump YMM-ternary 0 ZMM-ternary 0 ZMM-operands 0
+duel llvm-objdump YMM-ternary 0 ZMM-ternary 0 ZMM-operands 0

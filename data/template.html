@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang=zh-CN>
+<meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1">
+<title>256 位还是 512 位？ · 8745H 单线程实测</title>
+<style>
+:root{--ink:#142b38;--muted:#526671;--line:#d7e1e6;--y:#007266;--z:#b74420}
+*{box-sizing:border-box}
+body{margin:0;background:#eaf0f3;color:var(--ink);font:16px/1.7 'Segoe UI','Microsoft Yahei',sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1000px;background:white;margin:auto;padding:clamp(16px,4vw,48px)}
+header{background:#102d3d;padding:clamp(18px,4vw,36px);color:white;border-radius:6px}
+header label{color:#93e6d4;font-size:13px;letter-spacing:2px}
+h1{font-size:clamp(24px,4vw,36px);margin:10px 0}
+h2{font-size:22px;margin:32px 0 10px}
+p,small,footer{color:var(--muted)}
+section{display:flex;gap:12px;flex-wrap:wrap}
+section>div{flex:1;border-top:2px solid currentColor;padding-top:8px;min-width:145px}
+section b{display:block;font-weight:650;font-size:clamp(29px,4vw,42px)}
+section span{color:#e4eff3;font-size:14px}
+.y{color:var(--y)}.z{color:var(--z)}
+header .y{color:#86e3ce}header .z{color:#ffb49c}
+header p{color:#e4eff3;margin:0 0 24px}
+aside{border-left:4px solid teal;background:#eff7f6;padding:14px 18px;margin:18px 0}
+canvas{width:100%;height:260px;display:block;touch-action:pan-y}
+#detail{min-height:33px;font-size:14px;padding:6px 12px;background:#f1f5f6}
+label,select{font:inherit}
+nav{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0}
+select{padding:7px;border:1px solid #a0b3be;color:var(--ink);background:white;border-radius:4px;max-width:100%}
+table{border-collapse:collapse;text-align:right;white-space:nowrap;width:100%;font-size:15px}
+td,th{padding:9px 10px;border-bottom:1px solid var(--line)}
+th{background:#edf3f5}td:first-child,th:first-child{text-align:left}
+.scroll{overflow:auto}details{padding:12px 0}summary{cursor:pointer;color:var(--y)}
+footer{font-size:14px;padding-top:1em;margin-top:2em;border-top:1px solid var(--line)}
+@media print{body,main{background:white;padding:0}*{print-color-adjust:exact}table,canvas{break-inside:avoid}}
+</style>
+<main>
+<header><label>ZEN 4　 /　RYZEN 7 8745H　 /　单线程</label>
+<h1>生命游戏，256 位和 512 位谁快？</h1>
+<p>每组在同一进程、同一逻辑核上运行，初盘相同。各演化一千万代，每十万代核对一次完整棋盘。</p>
+<section><div class=y>256 位 · YMM<b>@yall@</b><span>Gcell/s　·　@yseconds@ 秒</span></div>
+<div class=z>512 位 · ZMM<b>@zall@</b><span>Gcell/s　·　@zseconds@ 秒</span></div></section></header>
+<aside>上方按各自总耗时计算。每两段合成一组，按 YMM、ZMM、ZMM、YMM 的顺序和反向顺序交替运行。50 组里 YMM 赢 @yw@ 组，ZMM 赢 @zw@ 组。配对中位数显示 ZMM 相对 YMM 变化 @gain@%。</aside>
+<h2>长跑里的每一次交手</h2>
+<small><b class=y>● 256 位</b>　 <b class=z>● 512 位</b>　纵轴为 Gcell/s，横轴为组次。移动鼠标、轻触曲线或按左右键查看每组结果。</small>
+<canvas tabindex="0" id=series aria-label="50 组同场演化吞吐变化"></canvas><div id=detail aria-live=polite></div>
+<p>这轮固定在逻辑核 4。YMM 先跑的 25 组，ZMM 的配对中位变化为 @yf@%。ZMM 先跑的 25 组，这个数字为 @zf@%。这些差异和后台负载、调度都有可能相关，不能认定某个位宽在长跑中一定更快。</p>
+<h2>换一个批次长度，结果还一样吗？</h2>
+<nav><select id=variant aria-label="内核选择"><option value=0>各用默认入口</option><option value=1>都分块 · 1 行展开 9 次</option><option value=2>都分块 · 2 行展开 7 次</option><option value=3>都分块 · 保留原展开方式</option></select>
+<select id=cpu aria-label="逻辑核"><option value=0>全部逻辑核</option><option>4</option><option>6</option><option>8</option><option>12</option></select>
+<select id=order aria-label="出场顺序"><option value=0>两种顺序</option><option value=256>YMM 先出场</option><option value=512>ZMM 先出场</option></select></nav>
+<div class=scroll><table><thead><tr><th>每次调用代数</th><th>组数</th><th class=y>YMM</th><th class=z>ZMM</th><th>ZMM 配对变化</th><th>ZMM 胜场</th><th>ZMM 合计变化</th></tr></thead><tbody id=summary></tbody></table></div>
+<p>两列吞吐分别为各自的组中位数，单位 Gcell/s。配对变化先算每组的 ZMM / YMM 吞吐比，再取中位数。合计变化直接用双方总耗时比较，调度停顿会拉低合计吞吐。十万代一行来自上方接力测试，其余各组均从随机初盘开始。</p>
+<p>默认 512 位版在少于 64 代时按行处理，256 位版始终重排棋盘。切换到分块对照可以减小两种实现之间的算法差异。两边各自的分块高度、通道数与边界处理依然不同。</p>
+<p>用默认入口一次跑 1,048,576 代，只有四组。ZMM 按墙钟时间的配对中位变化为 @wall@%，改按 Windows 线程时间算为 @thread@%。后者用于检查调度影响，不能代替实际用时。</p><details><summary>查看四组不分段的百万代对照</summary><div class=scroll><table>
+<thead><tr><th>逻辑核</th><th>首发</th><th class=y>YMM</th><th class=z>ZMM</th><th>ZMM 变化</th><th>整机平均占用</th></tr></thead><tbody id=long></tbody></table></div></details>
+<footer>Conway B3/S23 · 4096 × 512 环面 · Windows x64 · Clang 22.1.8。计时包括布局变换和边界处理。所有样本均保留。原始计时、线程执行时间和校验步骤见实验包。</footer>
+</main>
+<script>
+const rows=(/*DATA*/).map(([t,k,n,c,i,o,y,z,ys,zs,busy,share])=>({t,k,n,c,i,o,y,z,ys,zs,busy,share})), chain=rows.filter(r=>r.t=='chain');
+const $=id=>document.getElementById(id),fmt=n=>n.toFixed(2),pct=v=>(v>1?'+':'')+fmt((v-1)*100)+'%',med=arr=>{arr.sort((a,b)=>a-b);return (arr[(arr.length-1)>>1]+arr[arr.length>>1])/2};
+function table(){
+ const data=rows.filter(r=>r.k==$('variant').value&&(+ $('cpu').value==0||r.c==$('cpu').value)&&(+ $('order').value==0||r.o==$('order').value));
+ let s='';
+ for(const n of [...new Set(data.map(d=>d.n))].sort((a,b)=>a-b)){
+   const a=data.filter(r=>r.n==n),sum=k=>a.reduce((v,x)=>v+x[k],0);
+   const gain=med(a.map(r=>r.ys/r.zs));
+   s+='<tr><td>'+n.toLocaleString('en-US')+'</td><td>'+a.length+'</td><td class=y>'+fmt(med(a.map(r=>r.y)))+'</td><td class=z>'+fmt(med(a.map(r=>r.z)))+'</td><td class='+(gain>1?'z':'y')+'><b>'+pct(gain)+'</b></td><td>'+a.filter(r=>r.zs<r.ys).length+'</td><td>'+pct(sum('ys')/sum('zs'))+'</td></tr>';
+ }
+ $('summary').innerHTML=s;
+}
+document.querySelectorAll('select').forEach(s=>s.onchange=table);table();
+$('long').innerHTML=rows.filter(r=>r.t=='long').map(r=>'<tr><td>'+r.c+'</td><td>'+r.o+' 位</td><td>'+fmt(r.y)+'</td><td>'+fmt(r.z)+'</td><td>'+pct(r.ys/r.zs)+'</td><td>'+fmt(r.busy)+'%</td></tr>').join('');
+let active=0;
+const canvas=$('series');
+function draw(){
+ const w=canvas.clientWidth,h=260,dpr=window.devicePixelRatio||1;
+ canvas.width=Math.round(w*dpr);canvas.height=h*dpr;
+ const ctx=canvas.getContext('2d');ctx.scale(dpr,dpr);
+ let px=i=>36+i*(w-52)/49,py=v=>h-30-v*(h-44)/400;
+ ctx.font='12px Segoe UI, sans-serif';ctx.textAlign='right';
+ for(let t=0;t<=400;t+=100){
+   ctx.fillStyle='#546572';ctx.fillText(t,29,py(t)+4);
+   ctx.strokeStyle='#dae4e8';ctx.beginPath();ctx.moveTo(36,py(t));ctx.lineTo(w-16,py(t));ctx.stroke();
+ }
+ ctx.textAlign='center';for(let i of [0,9,19,29,39,49])ctx.fillText(i+1,px(i),h-8);
+ ctx.strokeStyle='#9aabb5';ctx.beginPath();ctx.moveTo(px(active),14);ctx.lineTo(px(active),h-30);ctx.stroke();
+ for(const [k,c]of [['y','#007266'],['z','#b74420']]){
+   ctx.strokeStyle=c;ctx.lineWidth=2;ctx.beginPath();chain.forEach((r,i)=>ctx.lineTo(px(i),py(r[k])));ctx.stroke();
+   ctx.fillStyle=c;ctx.beginPath();ctx.arc(px(active),py(chain[active][k]),4,0,2*Math.PI);ctx.fill();
+ }
+ const r=chain[active];$('detail').textContent='第 '+(active+1)+' 组　'+r.o+' 位先跑　·　YMM '+fmt(r.y)+'　ZMM '+fmt(r.z)+'　·　ZMM 相对变化 '+pct(r.ys/r.zs)+'　·　整机平均占用 '+fmt(r.busy)+'%';
+}
+canvas.onpointermove=canvas.onpointerdown=e=>{active=Math.max(0,Math.min(49,Math.round((e.clientX-canvas.getBoundingClientRect().left-36)*49/(canvas.clientWidth-52))));draw()};
+canvas.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();active=Math.min(49,Math.max(0,active+(e.key==='ArrowRight'?1:-1)));draw()}};
+window.addEventListener('resize',draw);draw();
+</script></html>
