@@ -12,8 +12,9 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "https://github.com/JDK8u341/zen4-vector-lab/releases/download/"
-VERSIONS = {"traits": "v1.1.0"}
+VERSIONS = {"duel": "v1.2.0", "traits": "v1.1.0"}
 PACKS = {
+    "duel": ("Zen4-Life-Duel.zip",),
     "traits": ("Zen4-Traits-Lab.zip",),
     "guide": ("Zen4-Guide-Lab.zip",),
     "pmc": ("Zen4-PMC-Lab.zip",),

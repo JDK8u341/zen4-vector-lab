@@ -43,5 +43,10 @@
     "tag": "data-traits-v1",
     "files": 935,
     "manifest": "6e2bd3cdc8fba2dc9024d1d68ff91fef16200dabd298f1f4a901e0b8ef84f4ff"
+  },
+  "Zen4-Life-Duel.zip": {
+    "tag": "data-duel-v1",
+    "files": 37,
+    "manifest": "325bc8a65a0c86fd15bc482debc71afaf9f395385e350071a0843a6a321afdf1"
   }
 }

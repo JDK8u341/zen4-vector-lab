@@ -1,6 +1,6 @@
 # 应用案例 · 从 AVX-512 到生命游戏搜索
 
-[返回通用 SIMD 指南](GUIDE.md) · [查看测试代码](experiments/gol) · [复现实验](REPRODUCE.md)
+[返回通用 SIMD 指南](GUIDE.md) · [密集棋盘 256 与 512 位同场对决](GUIDE.md#同场对决) · [查看测试代码](experiments/gol) · [复现实验](REPRODUCE.md)
 
 在 Ryzen 7 8745H 的单线程测试中，Clang 编译的 gol-search 八盘演化内核从 **297.07 提到 344.50 Gcell/s**，完整搜索的配对中位增益为 **1.56%**。分段计时给出了解释。八盘演化只占约 2% 的搜索时间，接近八成的时间花在后续稀疏棋盘的四代更新函数里。
 

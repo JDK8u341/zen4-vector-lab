@@ -13,6 +13,16 @@ python tools/chart.py
 
 第一条读取仓库中的 [7,776 行位宽测量](experiments/initial/outputs/samples.csv)，挑出四个容量、两种编译器的页对齐对照。每项应有 108 对。第二条生成 `assets/width.svg`。两者都不检测当前 CPU。想运行向量代码，见 [C++17 示例](examples/README.md)。
 
+## 同场对决，第 38–41 页
+
+[实验目录](experiments/duel)已经包含 13 份原始 CSV 和 256、512 位两个内核。可在仓库根目录执行下面的命令。程序会核对文件校验值和终盘摘要，用临时目录重建四张表，检查 1,198 组配对与 4,792 段计时。不需要重新跑分。
+
+```sh
+python experiments/duel/verify.py
+```
+
+想在自己的 Windows 机器上重新计时，请先看[硬件要求与构建方法](experiments/duel#自己运行)。交互图表随仓库保存在 [reports](reports/Zen4-Life-Duel.html)，下载后可以离线筛选逻辑核、展开策略和出场顺序。
+
 ## 下载和校验
 
 只想下载文档、代码和小型结果表，可以直接用[主分支 ZIP](https://github.com/JDK8u341/zen4-vector-lab/archive/refs/heads/main.zip)。使用 Git 时建议只取主分支，先不下载独立的数据标签。
@@ -22,10 +32,11 @@ git clone --depth 1 --single-branch --no-tags https://github.com/JDK8u341/zen4-v
 cd zen4-vector-lab
 ```
 
-进阶实验见 [v1.1.0](https://github.com/JDK8u341/zen4-vector-lab/releases/tag/v1.1.0)。前 21 页和独立报告对应的原始数据见 [v1.0.0](https://github.com/JDK8u341/zen4-vector-lab/releases/tag/v1.0.0)。直接克隆仓库、下载 GitHub 自动生成的 Source code，均可获得文档、源码和部分结果表。大型输入另选一行下载即可。
+同场对决见 [v1.2.0](https://github.com/JDK8u341/zen4-vector-lab/releases/tag/v1.2.0)。进阶实验见 [v1.1.0](https://github.com/JDK8u341/zen4-vector-lab/releases/tag/v1.1.0)。前 21 页和独立报告对应的原始数据见 [v1.0.0](https://github.com/JDK8u341/zen4-vector-lab/releases/tag/v1.0.0)。直接克隆仓库、下载 GitHub 自动生成的 Source code，均可获得文档、源码和部分结果表。大型输入另选一行下载即可。
 
 | 代号 | 实验包 | 主要内容 |
 | --- | --- | --- |
+| `duel` | [Zen4-Life-Duel.zip](https://github.com/JDK8u341/zen4-vector-lab/releases/download/v1.2.0/Zen4-Life-Duel.zip) | 第 38–41 页的完整实验目录，含原始计时、反汇编、双版本源码与交互图表 |
 | `traits` | [Zen4-Traits-Lab.zip](https://github.com/JDK8u341/zen4-vector-lab/releases/download/v1.1.0/Zen4-Traits-Lab.zip) | 第 22–37 页的计时、uProf 数值、汇编摘录、头文件与复算程序 |
 | `guide` | [Zen4-Guide-Lab.zip](https://github.com/JDK8u341/zen4-vector-lab/releases/download/v1.0.0/Zen4-Guide-Lab.zip) | 主指南原始计时、汇编、计划、复算程序与上一轮实验包 |
 | `pmc` | [Zen4-PMC-Lab.zip](https://github.com/JDK8u341/zen4-vector-lab/releases/download/v1.0.0/Zen4-PMC-Lab.zip) | uProf 数值导出、进度记录、配置、配对表、统计与报告生成 |
@@ -51,6 +62,7 @@ python tools/fetch.py guide --from-dir downloads --out my-guide
 
 | 实验 | 在线浏览数据 | 下载快照 |
 | --- | --- | --- |
+| 同场对决 | [data-duel-v1](https://github.com/JDK8u341/zen4-vector-lab/tree/data-duel-v1/data) | [ZIP](https://github.com/JDK8u341/zen4-vector-lab/archive/refs/tags/data-duel-v1.zip) |
 | 进阶实验 | [data-traits-v1](https://github.com/JDK8u341/zen4-vector-lab/tree/data-traits-v1/data) | [ZIP](https://github.com/JDK8u341/zen4-vector-lab/archive/refs/tags/data-traits-v1.zip) |
 | 主指南 | [data-guide-v1](https://github.com/JDK8u341/zen4-vector-lab/tree/data-guide-v1/data) | [ZIP](https://github.com/JDK8u341/zen4-vector-lab/archive/refs/tags/data-guide-v1.zip) |
 | uProf 实验 | [data-pmc-v1](https://github.com/JDK8u341/zen4-vector-lab/tree/data-pmc-v1/data) | [ZIP](https://github.com/JDK8u341/zen4-vector-lab/archive/refs/tags/data-pmc-v1.zip) |
